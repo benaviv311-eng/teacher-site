@@ -52,5 +52,32 @@ test('age appropriate safeguards and photo source links are present',()=>{
   assert.match(teacher,/ילדות/);
   assert.match(slides,/credit/);
   assert.equal(d.sections.length*3+d.quiz.length*2+d.sessions.length*2,114);
+  const extended=d.sections.filter(s=>s.session===9);
+  const extraSlides=extended.reduce((n,s)=>n+s.expanded.episodes.length+2,0);
+  assert.equal(extraSlides,20);
+  assert.equal(d.sections.length*3+d.quiz.length*2+d.sessions.length*2+extraSlides,134);
   for(const photo of Object.values(d.images)){assert.ok(photo.src&&photo.credit&&photo.page)}
+});
+
+test('lesson 9 offers documented autobiographical scenes and suitable teacher activities',()=>{
+ const expanded=d.sections.filter(s=>s.session===9);
+ assert.equal(expanded.length,4);
+ assert.equal(expanded.reduce((n,s)=>n+s.expanded.episodes.length,0),12);
+ for(const s of expanded){
+   assert.equal(s.expanded.episodes.length,3);
+   assert.equal(s.expanded.dilemma.options.length,4);
+   assert.ok(s.expanded.dilemma.correct>=0&&s.expanded.dilemma.correct<4);
+   assert.ok(s.expanded.guidedPractice&&s.expanded.teacherScript&&s.expanded.research.summary);
+   for(const ep of s.expanded.episodes){
+     assert.ok(ep.narrative.length>140&&ep.telling&&ep.pause&&ep.meaning,ep.title);
+     for(const src of ep.sourceKeys)assert.ok(d.refs[src],src);
+   }
+ }
+ assert.match(teacher,/function expandedCard/);
+ assert.match(teacher,/dilemma-feedback/);
+ assert.match(slides,/if\(s\.expanded\)/);
+ assert.match(slides,/story-dilemma/);
+ assert.match(slides,/story-answer/);
+ assert.match(slides,/id="compact"/);
+ assert.match(slides,/while\(compact&&slides\[n\]\?\.optional\)/);
 });
