@@ -21,7 +21,8 @@ window.GOGGINS_UNIT={
       "time": 50,
       "focus": "דוגמאות אמת מחייו: מחברת האיום, מכונית שהושחתה, ASVAB, מורה פרטית, תדמית ומכתב בית הספר",
       "hook": "האם מה שאחרים אומרים עלינו הופך להיות מי שאנחנו?",
-      "plan": "5 ד׳ שאלת פתיחה · 12 ד׳ גזענות ושייכות · 13 ד׳ ההעתקות ו-ASVAB · 8 ד׳ מסכות וזהות · 9 ד׳ העבר ותמיכה · 3 ד׳ כרטיס יציאה. סיפורי העמקה ושתי שאלות הבדיקה לבחירת המורה."
+      "plan": "5 ד׳ שאלת פתיחה · 12 ד׳ גזענות ושייכות · 13 ד׳ ההעתקות ו-ASVAB · 8 ד׳ מסכות וזהות · 9 ד׳ העבר ותמיכה · 3 ד׳ כרטיס יציאה. סיפורי העמקה ושתי שאלות הבדיקה לבחירת המורה.",
+      "expanded": true
     },
     {
       "id": 10,
@@ -70,7 +71,7 @@ window.GOGGINS_UNIT={
     "portrait": {
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/DavidGogginsMay08.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:DavidGogginsMay08.jpg",
-      "credit": "צילום: Paul Rudman · CC BY-SA 3.0",
+      "credit": "צילום: Paul Rudman, 2008 · CC BY-SA 3.0 · תמונת גוגינס בבגרותו",
       "caption": "דייוויד גוגינס ב־2008"
     },
     "badwater": {
@@ -94,7 +95,7 @@ window.GOGGINS_UNIT={
     "buffalo": {
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Buffalo%20skyline%20edit1.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Buffalo_skyline_edit1.jpg",
-      "credit": "Wikimedia Commons · נחלת הכלל",
+      "credit": "צילום: John Shillabeer, 2005 · נחלת הכלל · תמונת העיר להמחשה, לא מזמן ילדותו של גוגינס",
       "caption": "נוף העיר באפלו; התמונה אינה מתקופת ילדותו"
     },
     "desert": {
