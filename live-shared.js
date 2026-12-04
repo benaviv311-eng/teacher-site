@@ -4,12 +4,6 @@ const LIVE_CONFIG = {
   functionName: 'live-quiz'
 };
 
-const { createClient } = window.supabase;
-const liveSupabase = createClient(LIVE_CONFIG.supabaseUrl, LIVE_CONFIG.publishableKey, {
-  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-  realtime: { params: { eventsPerSecond: 10 } }
-});
-
 const LIVE_API_URL = `${LIVE_CONFIG.supabaseUrl}/functions/v1/${LIVE_CONFIG.functionName}`;
 
 async function liveApi(action, payload = {}) {
@@ -43,24 +37,6 @@ function liveFormatTimer(endsAt) {
   return String(Math.ceil(diff / 1000));
 }
 
-function liveSubscribeRoom(roomId, onChange) {
-  return liveSupabase
-    .channel(`live-room-${roomId}`)
-    .on('postgres_changes', {
-      event: '*', schema: 'public', table: 'live_room_state', filter: `room_id=eq.${roomId}`
-    }, payload => onChange(payload.new || payload.old))
-    .subscribe();
-}
-
-function liveSubscribeScores(roomId, onChange) {
-  return liveSupabase
-    .channel(`live-scores-${roomId}`)
-    .on('postgres_changes', {
-      event: '*', schema: 'public', table: 'live_player_scores', filter: `room_id=eq.${roomId}`
-    }, payload => onChange(payload))
-    .subscribe();
-}
-
 function liveHostStorageKey(roomId) { return `or_live_host_${roomId}`; }
 function livePlayerStorageKey(roomId) { return `or_live_player_${roomId}`; }
 function liveSetJson(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
@@ -86,12 +62,9 @@ function liveToast(message, type = 'info') {
 
 window.LiveQuiz = {
   config: LIVE_CONFIG,
-  supabase: liveSupabase,
   api: liveApi,
   escape: liveEscape,
   formatTimer: liveFormatTimer,
-  subscribeRoom: liveSubscribeRoom,
-  subscribeScores: liveSubscribeScores,
   hostStorageKey: liveHostStorageKey,
   playerStorageKey: livePlayerStorageKey,
   setJson: liveSetJson,

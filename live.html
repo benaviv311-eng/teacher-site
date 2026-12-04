@@ -4,7 +4,6 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>משחק חי | בית ספר אור</title>
 <link rel="stylesheet" href="live.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 </head>
 <body>
 <main class="live-shell">
@@ -39,7 +38,7 @@
   const codeInput = document.getElementById('roomCode');
   const nickInput = document.getElementById('nickname');
   const resumeBox = document.getElementById('resumeBox');
-  let session = null, roomChannel = null, scoreChannel = null, timerInterval = null, lastStateKey = '';
+  let session = null, timerInterval = null, pollInterval = null, refreshBusy = false, lastStateKey = '';
 
   const params = new URLSearchParams(location.search);
   if (params.get('code')) codeInput.value = params.get('code').replace(/\D/g,'').slice(0,6);
@@ -94,20 +93,25 @@
     joinCard.classList.add('live-hidden'); gameCard.classList.remove('live-hidden');
     document.getElementById('gameTitle').textContent = data.room.title || 'משחק חי';
     document.getElementById('playerName').textContent = session.nickname;
-    subscribe(); renderState(data);
+    startPolling(); renderState(data);
   }
 
-  function subscribe() {
-    roomChannel?.unsubscribe(); scoreChannel?.unsubscribe();
-    roomChannel = L.subscribeRoom(session.roomId, () => refreshState());
-    scoreChannel = L.subscribeScores(session.roomId, () => {
-      if (['leaderboard','finished'].includes(lastStateKey)) refreshState();
-    });
+  function startPolling() {
+    clearInterval(pollInterval);
+    pollInterval = setInterval(refreshState, 850);
   }
 
   async function refreshState() {
+    if (refreshBusy || !session?.roomId) return;
+    refreshBusy = true;
     try { renderState(await L.api('player_state', {roomId:session.roomId, playerToken:session.playerToken})); }
     catch (err) { L.toast(err.message, 'error'); }
+    finally { refreshBusy = false; }
+  }
+
+  function speak(text) {
+    if (!('speechSynthesis' in window) || !text) return L.toast('הקראה אינה זמינה במכשיר הזה','error');
+    speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='he-IL'; u.rate=.95; speechSynthesis.speak(u);
   }
 
   function startTimer(endsAt) {
@@ -138,7 +142,8 @@
   function renderQuestion(data) {
     const q=data.question; if(!q){screen.innerHTML='<div class="live-note">טוען שאלה…</div>';return;}
     const answered = !!data.answer;
-    screen.innerHTML = `<div class="live-muted">שאלה ${q.position} מתוך ${data.room.totalQuestions}</div><div class="live-question">${L.escape(q.questionText)}</div><div class="live-options">${q.options.map((x,i)=>`<button class="live-option ${answered&&data.answer.answerIndex===i?'selected':''}" data-i="${i}" ${answered?'disabled':''}>${L.escape(x)}</button>`).join('')}</div>${answered?`<div class="live-note" style="margin-top:16px">✅ התשובה שלך נקלטה. מחכים לשאר הכיתה…</div>`:''}`;
+    screen.innerHTML = `<div class="live-muted">שאלה ${q.position} מתוך ${data.room.totalQuestions}</div><div class="live-question">${L.escape(q.questionText)}</div><div class="live-actions" style="margin-bottom:12px"><button class="live-button soft" id="speakQuestion" type="button">🔊 הקרא שאלה</button></div><div class="live-options">${q.options.map((x,i)=>`<button class="live-option ${answered&&data.answer.answerIndex===i?'selected':''}" data-i="${i}" ${answered?'disabled':''}>${L.escape(x)}</button>`).join('')}</div>${answered?`<div class="live-note" style="margin-top:16px">✅ התשובה שלך נקלטה. מחכים לשאר הכיתה…</div>`:''}`;
+    const speakBtn=document.getElementById('speakQuestion'); if(speakBtn)speakBtn.onclick=()=>speak([q.questionText,...q.options].join('. '));
     if (!answered) document.querySelectorAll('.live-option').forEach(btn=>btn.onclick=()=>submitAnswer(Number(btn.dataset.i),btn));
   }
 
@@ -152,7 +157,7 @@
 
   function renderReveal(data) {
     const q=data.question, a=data.answer; const correct=a&&a.isCorrect;
-    screen.innerHTML = `<div class="live-question">${correct?'✅ נכון!':'❌ לא הפעם'}</div><div class="live-options">${q.options.map((x,i)=>`<button disabled class="live-option ${i===q.correctIndex?'correct':''} ${a&&a.answerIndex===i&&i!==q.correctIndex?'wrong':''}">${L.escape(x)}</button>`).join('')}</div><div class="live-answerbox ${correct?'':'wrong'}" style="margin-top:16px"><b>התשובה הנכונה: ${L.escape(q.options[q.correctIndex]||'')}</b><br>${L.escape(q.explanation||'')}</div><div class="live-stat" style="margin-top:12px"><b>+${a?.points||0}</b> נקודות בשאלה</div>`;
+    screen.innerHTML = `<div class="live-question">${correct?'✅ נכון!':'❌ לא הפעם'}</div><div class="live-options">${q.options.map((x,i)=>`<button disabled class="live-option ${i===q.correctIndex?'correct':''} ${a&&a.answerIndex===i&&i!==q.correctIndex?'wrong':''}">${L.escape(x)}</button>`).join('')}</div><div class="live-answerbox ${correct?'':'wrong'}" style="margin-top:16px"><b>התשובה הנכונה: ${L.escape(q.options[q.correctIndex]||'')}</b><br>${L.escape(q.explanation||'')}</div><div class="live-stat" style="margin-top:12px"><b>+${a?.points||0}</b> נקודות בשאלה</div><div class="live-actions" style="margin-top:12px"><button class="live-button soft" id="speakExplanation" type="button">🔊 הקרא הסבר</button></div>`; const sb=document.getElementById('speakExplanation'); if(sb)sb.onclick=()=>speak(`${q.options[q.correctIndex]||''}. ${q.explanation||''}`);
   }
 
   function renderLeaderboard(data) {
