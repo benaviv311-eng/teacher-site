@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>משחק חי | בית ספר אור</title>
+<link rel="stylesheet" href="live.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+</head>
+<body>
+<main class="live-shell">
+  <div class="live-top"><div class="live-brand">☀️ בית ספר אור · משחק חי</div><a class="live-link" href="index.html">חזרה לאתר</a></div>
+
+  <section class="live-card live-hero" id="joinHero">
+    <div>🎮 תלמידים</div><h1>נכנסים למשחק</h1><p>כותבים שם או כינוי וקוד חדר. אין צורך בחשבון.</p>
+  </section>
+
+  <section class="live-card" id="joinCard">
+    <form id="joinForm" class="live-grid two">
+      <div class="live-field"><label for="nickname">שם / כינוי</label><input id="nickname" class="live-input" maxlength="24" autocomplete="nickname" required placeholder="למשל: נועם"></div>
+      <div class="live-field"><label for="roomCode">קוד משחק</label><input id="roomCode" class="live-input" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="000000"></div>
+      <div><button class="live-button primary" id="joinBtn" type="submit">הצטרף למשחק</button></div>
+    </form>
+    <div id="resumeBox" class="live-note live-hidden" style="margin-top:14px"></div>
+  </section>
+
+  <section class="live-card live-hidden" id="gameCard">
+    <div class="live-status"><div><b id="gameTitle">משחק חי</b><div class="live-muted" id="playerName"></div></div><div class="live-timer" id="timer"></div></div>
+    <div id="screen"></div>
+  </section>
+</main>
+<script src="live-shared.js"></script>
+<script>
+(() => {
+  const L = window.LiveQuiz;
+  const joinCard = document.getElementById('joinCard');
+  const gameCard = document.getElementById('gameCard');
+  const screen = document.getElementById('screen');
+  const timerEl = document.getElementById('timer');
+  const codeInput = document.getElementById('roomCode');
+  const nickInput = document.getElementById('nickname');
+  const resumeBox = document.getElementById('resumeBox');
+  let session = null, roomChannel = null, scoreChannel = null, timerInterval = null, lastStateKey = '';
+
+  const params = new URLSearchParams(location.search);
+  if (params.get('code')) codeInput.value = params.get('code').replace(/\D/g,'').slice(0,6);
+
+  function saveSession() {
+    if (!session?.roomId) return;
+    L.setJson(L.playerStorageKey(session.roomId), session);
+    localStorage.setItem('or_live_last_player_room', session.roomId);
+  }
+
+  function findSavedSession() {
+    const roomId = localStorage.getItem('or_live_last_player_room');
+    return roomId ? L.getJson(L.playerStorageKey(roomId)) : null;
+  }
+
+  async function tryResume(saved) {
+    if (!saved?.roomId || !saved?.playerToken) return false;
+    try {
+      const data = await L.api('player_state', {roomId:saved.roomId, playerToken:saved.playerToken});
+      session = {...saved, code:data.room.code, nickname:data.player.nickname};
+      saveSession();
+      enterGame(data);
+      return true;
+    } catch { return false; }
+  }
+
+  const saved = findSavedSession();
+  if (saved) {
+    resumeBox.classList.remove('live-hidden');
+    resumeBox.innerHTML = `מצאנו משחק קודם של <b>${L.escape(saved.nickname || 'תלמיד')}</b>. <button class="live-button soft" id="resumeBtn" type="button">המשך במשחק</button>`;
+    document.getElementById('resumeBtn').onclick = async () => {
+      const ok = await tryResume(saved);
+      if (!ok) { resumeBox.innerHTML = 'המשחק הקודם כבר אינו זמין. אפשר להיכנס לחדר חדש.'; }
+    };
+  }
+
+  document.getElementById('joinForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nickname = nickInput.value.trim();
+    const code = codeInput.value.replace(/\D/g,'');
+    if (!nickname || code.length !== 6) return;
+    const btn = document.getElementById('joinBtn'); btn.disabled = true; btn.textContent = 'מצטרף…';
+    try {
+      const data = await L.api('join_room', {code, nickname});
+      session = {roomId:data.room.id, playerId:data.player.id, playerToken:data.playerToken, nickname:data.player.nickname, code:data.room.code};
+      saveSession(); enterGame(data); L.toast('הצטרפת למשחק', 'success');
+    } catch (err) { L.toast(err.message, 'error'); }
+    finally { btn.disabled = false; btn.textContent = 'הצטרף למשחק'; }
+  });
+
+  function enterGame(data) {
+    joinCard.classList.add('live-hidden'); gameCard.classList.remove('live-hidden');
+    document.getElementById('gameTitle').textContent = data.room.title || 'משחק חי';
+    document.getElementById('playerName').textContent = session.nickname;
+    subscribe(); renderState(data);
+  }
+
+  function subscribe() {
+    roomChannel?.unsubscribe(); scoreChannel?.unsubscribe();
+    roomChannel = L.subscribeRoom(session.roomId, () => refreshState());
+    scoreChannel = L.subscribeScores(session.roomId, () => {
+      if (['leaderboard','finished'].includes(lastStateKey)) refreshState();
+    });
+  }
+
+  async function refreshState() {
+    try { renderState(await L.api('player_state', {roomId:session.roomId, playerToken:session.playerToken})); }
+    catch (err) { L.toast(err.message, 'error'); }
+  }
+
+  function startTimer(endsAt) {
+    clearInterval(timerInterval);
+    const draw = () => { const v=L.formatTimer(endsAt); timerEl.textContent=v?`⏱ ${v}`:''; };
+    draw(); if (endsAt) timerInterval=setInterval(draw,250);
+  }
+
+  function renderState(data) {
+    const state = data.room.state; lastStateKey = state; startTimer(data.room.questionEndsAt);
+    if (state === 'lobby') {
+      screen.innerHTML = `<div class="live-code">${L.escape(data.room.code)}</div><div class="live-note">✅ נכנסת. מחכים שהמורה יתחיל…<br><b>${data.room.participantCount}</b> משתתפים בחדר.</div>`;
+      return;
+    }
+    if (state === 'paused') {
+      screen.innerHTML = `<div class="live-question">⏸ המשחק נעצר לרגע</div><div class="live-note">מחכים שהמורה ימשיך.</div>`; return;
+    }
+    if (state === 'question') return renderQuestion(data);
+    if (state === 'results') {
+      screen.innerHTML = `<div class="live-question">✅ ההצבעה הסתיימה</div><div class="live-note">התשובה שלך נקלטה. מחכים לחשיפת התשובה…</div>`; return;
+    }
+    if (state === 'reveal') return renderReveal(data);
+    if (state === 'leaderboard') return renderLeaderboard(data);
+    if (state === 'finished') return renderFinished(data);
+    screen.innerHTML = `<div class="live-note">מחכים לעדכון מהמורה…</div>`;
+  }
+
+  function renderQuestion(data) {
+    const q=data.question; if(!q){screen.innerHTML='<div class="live-note">טוען שאלה…</div>';return;}
+    const answered = !!data.answer;
+    screen.innerHTML = `<div class="live-muted">שאלה ${q.position} מתוך ${data.room.totalQuestions}</div><div class="live-question">${L.escape(q.questionText)}</div><div class="live-options">${q.options.map((x,i)=>`<button class="live-option ${answered&&data.answer.answerIndex===i?'selected':''}" data-i="${i}" ${answered?'disabled':''}>${L.escape(x)}</button>`).join('')}</div>${answered?`<div class="live-note" style="margin-top:16px">✅ התשובה שלך נקלטה. מחכים לשאר הכיתה…</div>`:''}`;
+    if (!answered) document.querySelectorAll('.live-option').forEach(btn=>btn.onclick=()=>submitAnswer(Number(btn.dataset.i),btn));
+  }
+
+  async function submitAnswer(answerIndex, btn) {
+    document.querySelectorAll('.live-option').forEach(b=>b.disabled=true); btn.classList.add('selected');
+    try {
+      const data=await L.api('submit_answer',{roomId:session.roomId,playerToken:session.playerToken,answerIndex});
+      L.toast('התשובה נקלטה','success'); await refreshState();
+    } catch(err) { L.toast(err.message,'error'); document.querySelectorAll('.live-option').forEach(b=>b.disabled=false); btn.classList.remove('selected'); }
+  }
+
+  function renderReveal(data) {
+    const q=data.question, a=data.answer; const correct=a&&a.isCorrect;
+    screen.innerHTML = `<div class="live-question">${correct?'✅ נכון!':'❌ לא הפעם'}</div><div class="live-options">${q.options.map((x,i)=>`<button disabled class="live-option ${i===q.correctIndex?'correct':''} ${a&&a.answerIndex===i&&i!==q.correctIndex?'wrong':''}">${L.escape(x)}</button>`).join('')}</div><div class="live-answerbox ${correct?'':'wrong'}" style="margin-top:16px"><b>התשובה הנכונה: ${L.escape(q.options[q.correctIndex]||'')}</b><br>${L.escape(q.explanation||'')}</div><div class="live-stat" style="margin-top:12px"><b>+${a?.points||0}</b> נקודות בשאלה</div>`;
+  }
+
+  function renderLeaderboard(data) {
+    const rows=(data.leaderboard||[]).map((p,i)=>`<tr><td>${i+1}</td><td>${L.escape(p.nickname)}</td><td><b>${p.score}</b></td></tr>`).join('');
+    screen.innerHTML=`<div class="live-question">🏆 דירוג ביניים</div><table class="live-table"><thead><tr><th>#</th><th>שחקן</th><th>ניקוד</th></tr></thead><tbody>${rows}</tbody></table><div class="live-note" style="margin-top:14px">המקום שלך: <b>${data.playerRank || '—'}</b> מתוך ${data.room.participantCount} · ניקוד: <b>${data.player.score}</b></div>`;
+  }
+
+  function renderFinished(data) {
+    const top=data.leaderboard||[]; const get=i=>top[i]?L.escape(top[i].nickname):'—';
+    screen.innerHTML=`<div class="live-question">🎉 המשחק הסתיים</div><div class="live-podium"><div class="second">🥈<br>${get(1)}<br>${top[1]?.score||''}</div><div class="first">🥇<br>${get(0)}<br>${top[0]?.score||''}</div><div class="third">🥉<br>${get(2)}<br>${top[2]?.score||''}</div></div><div class="live-note" style="margin-top:16px">אתה במקום <b>${data.playerRank||'—'}</b> · ניקוד סופי: <b>${data.player.score}</b></div>`;
+    startTimer(null);
+  }
+})();
+</script>
+</body></html>
