@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Rush — A to Z | Beit Or</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f3f6fb;--card:#fff;--text:#172033;--muted:#6d778b;--blue:#245fd0;--blue2:#183d84;
+  --green:#14875a;--greenbg:#e9f8f1;--red:#c33b3b;--redbg:#fff0f0;--amber:#946200;--amberbg:#fff5d8;
+  --line:#e2e8f2;--purple:#6b46c1;--shadow:0 12px 34px #14213d18;
+}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+button,input{font:inherit}
+.app{max-width:1180px;margin:auto;padding:16px 16px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.brand{font-weight:900}.back{background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:13px;text-decoration:none;color:var(--text);font-weight:800}
+.hero{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;border-radius:28px;padding:25px;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(34px,7vw,58px);margin:0 0 7px;letter-spacing:-1px}.hero p{margin:0;opacity:.94;font-size:17px}
+.category-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:17px}
+.category-chip{background:#ffffff17;border:1px solid #ffffff25;border-radius:14px;padding:10px;text-align:center;font-weight:800}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:900;cursor:pointer}
+.btn.primary{background:#fff;color:var(--blue2)}.btn.secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff45}.btn.danger{background:#fff0f0;color:#a42d2d}
+.game-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.55fr);gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 7px 24px #14213d0d}
+.statusbar{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:15px}
+.stat{background:#f7f9fd;border:1px solid var(--line);border-radius:15px;padding:11px;text-align:center}
+.stat small{display:block;color:var(--muted);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.6px}.stat b{display:block;font-size:22px;margin-top:3px}
+.timer.danger{color:var(--red)}.timer.warn{color:var(--amber)}
+.play{display:none}.play.active{display:block}
+.letter-wrap{text-align:center;padding:5px 0 10px}.letter{display:inline-grid;place-items:center;width:118px;height:118px;border-radius:30px;background:linear-gradient(145deg,#eaf2ff,#fff);border:3px solid #b9d0fa;color:var(--blue2);font-weight:1000;font-size:72px;box-shadow:inset 0 -7px 15px #245fd00c}
+.category-name{text-align:center;font-size:30px;font-weight:1000;margin:9px 0 5px}.category-help{text-align:center;color:var(--muted);margin-bottom:15px}
+.entry-row{display:flex;gap:8px;max-width:720px;margin:0 auto}.entry{flex:1;border:2px solid #ced9eb;border-radius:15px;padding:14px 16px;font-size:22px;outline:none}.entry:focus{border-color:#6e9be8;box-shadow:0 0 0 4px #5e8fe51a}
+.submit{background:var(--blue);color:#fff;min-width:120px}
+.feedback{min-height:74px;margin:14px auto 0;max-width:720px;border-radius:16px;padding:14px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+.feedback.show{display:flex}.feedback.good{background:var(--greenbg);color:#116943;border:1px solid #b8e8d3}.feedback.bad{background:var(--redbg);color:#9e2d2d;border:1px solid #f0c5c5}.feedback.review{background:var(--amberbg);color:#795200;border:1px solid #efd794}
+.translation{font-size:26px;font-weight:1000;direction:rtl}.teacher-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.teacher-actions .btn{padding:9px 12px}
+.progress{display:flex;gap:7px;justify-content:center;margin-top:18px}.dot{width:14px;height:14px;border-radius:999px;background:#d9e0eb}.dot.done{background:var(--green)}.dot.active{background:var(--blue);box-shadow:0 0 0 5px #245fd018}
+.used-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.used-head h2{margin:0}.count{background:#edf3ff;color:#2459af;border-radius:999px;padding:6px 10px;font-weight:900}
+.used-list{display:grid;gap:8px;margin-top:12px;max-height:590px;overflow:auto;padding-right:3px}.used-item{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fafcff}.used-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.used-word{font-weight:1000;font-size:17px}.used-he{direction:rtl;text-align:right;color:#30415f;font-weight:800;margin-top:4px}.tag{font-size:10px;font-weight:900;color:#6b7280;background:#eef1f6;border-radius:999px;padding:4px 7px}
+.empty{color:var(--muted);text-align:center;padding:28px 10px}
+.start-panel{text-align:center;padding:12px 0}.start-panel h2{font-size:28px;margin:0 0 8px}.start-panel p{color:var(--muted);line-height:1.6;max-width:700px;margin:0 auto 16px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:left;margin:18px 0}.rule{border:1px solid var(--line);border-radius:16px;padding:13px;background:#f9fbff}.rule b{display:block;margin-bottom:4px}
+.round-summary{display:none;text-align:center}.round-summary.active{display:block}.summary-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}.summary-item{border:1px solid var(--line);border-radius:14px;padding:11px;background:#fafcff;min-height:95px}.summary-item b{display:block}.summary-word{margin-top:6px;font-size:16px;font-weight:900}.summary-he{direction:rtl;color:#526078;margin-top:4px}
+.history{margin-top:14px}.history h3{margin:0 0 8px}.history-row{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:9px 0;color:#445}
+.small-note{font-size:12px;color:var(--muted);margin-top:9px}
+.modal{position:fixed;inset:0;background:#091322aa;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.show{display:flex}.modal-card{background:#fff;border-radius:22px;padding:20px;max-width:460px;width:100%;box-shadow:var(--shadow)}.modal-card h3{margin:0 0 8px}.modal-card p{color:var(--muted);line-height:1.5}.modal-card input{width:100%;border:2px solid #ced9eb;border-radius:13px;padding:12px;font-size:18px}.modal-actions{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}.modal-actions .btn{background:#eef2f8}.modal-actions .btn.primary{background:var(--blue);color:#fff}
+@media(max-width:850px){.game-grid{grid-template-columns:1fr}.category-strip{grid-template-columns:repeat(2,1fr)}.statusbar{grid-template-columns:repeat(2,1fr)}.rules{grid-template-columns:1fr}.summary-grid{grid-template-columns:1fr 1fr}.used-list{max-height:330px}}
+@media(max-width:540px){.app{padding:10px 10px 80px}.hero{padding:20px}.entry-row{flex-direction:column}.submit{width:100%}.letter{width:96px;height:96px;font-size:60px}.category-name{font-size:25px}.summary-grid{grid-template-columns:1fr}.top{align-items:flex-start}.category-strip{grid-template-columns:1fr 1fr}.hero h1{font-size:38px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top">
+    <div class="brand">☀️ Beit Or · English</div>
+    <a class="back" href="english.html">← Back to English Library</a>
+  </div>
+
+  <section class="hero">
+    <h1>WORD RUSH — A TO Z</h1>
+    <p>One letter. Five categories. Every accepted word is translated into Hebrew and can never be used again.</p>
+    <div class="category-strip">
+      <div class="category-chip">🐾 Animal</div>
+      <div class="category-chip">🌿 Plant</div>
+      <div class="category-chip">📦 Object</div>
+      <div class="category-chip">🧑‍💼 Profession</div>
+      <div class="category-chip">🧠 Personality</div>
+    </div>
+    <div class="controls">
+      <button class="btn primary" id="newGameBtn">New Game</button>
+      <button class="btn secondary" id="pauseBtn" disabled>Pause</button>
+      <button class="btn secondary" id="skipBtn" disabled>Skip Category</button>
+    </div>
+  </section>
+
+  <div class="game-grid">
+    <section class="card">
+      <div class="statusbar">
+        <div class="stat"><small>Round</small><b id="roundNum">1</b></div>
+        <div class="stat"><small>Time / Category</small><b id="roundTime">60s</b></div>
+        <div class="stat"><small>Score</small><b id="score">0</b></div>
+        <div class="stat"><small>Timer</small><b class="timer" id="timer">--</b></div>
+      </div>
+
+      <div class="start-panel" id="startPanel">
+        <h2>Ready?</h2>
+        <p>Press <b>New Game</b>. A letter is chosen for the whole round. You get one answer in each category. Round 1 gives 60 seconds per category; every new round gets faster.</p>
+        <div class="rules">
+          <div class="rule"><b>1. Use the letter</b>Your word must begin with the round letter.</div>
+          <div class="rule"><b>2. Use each word once</b>Accepted words move to the Used Words Bank and are locked for the rest of the game.</div>
+          <div class="rule"><b>3. Learn the meaning</b>Every accepted English word immediately shows its Hebrew translation.</div>
+        </div>
+      </div>
+
+      <div class="play" id="playPanel">
+        <div class="letter-wrap"><div class="letter" id="letter">A</div></div>
+        <div class="category-name" id="categoryName">Animal</div>
+        <div class="category-help" id="categoryHelp">Type one animal that begins with the letter.</div>
+        <div class="entry-row">
+          <input class="entry" id="wordInput" autocomplete="off" spellcheck="false" placeholder="Type your word...">
+          <button class="btn submit" id="submitBtn">SUBMIT</button>
+        </div>
+        <div class="feedback" id="feedback">
+          <div id="feedbackText"></div>
+          <div class="translation" id="translation"></div>
+        </div>
+        <div class="teacher-actions" id="teacherActions" style="display:none">
+          <button class="btn" id="teacherAcceptBtn">Teacher Accept</button>
+          <button class="btn danger" id="teacherRejectBtn">Reject</button>
+        </div>
+        <div class="progress" id="progress"></div>
+        <div class="small-note">Tip: press Enter to submit. A word can be used only once in the entire game.</div>
+      </div>
+
+      <div class="round-summary" id="roundSummary">
+        <h2 id="summaryTitle">Round Complete!</h2>
+        <p id="summarySub"></p>
+        <div class="summary-grid" id="summaryGrid"></div>
+        <button class="btn primary" id="nextRoundBtn" style="background:var(--blue);color:#fff">NEXT ROUND</button>
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="used-head">
+        <h2>USED WORDS</h2>
+        <span class="count" id="usedCount">0</span>
+      </div>
+      <div class="used-list" id="usedList"><div class="empty">No words used yet.</div></div>
+      <div class="history">
+        <h3>Round History</h3>
+        <div id="historyList"><div class="empty">No completed rounds yet.</div></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="modal" id="translationModal">
+  <div class="modal-card">
+    <h3>Teacher Approval</h3>
+    <p id="modalText">This word is not in the built-in dictionary. If it is correct, enter its Hebrew translation and approve it.</p>
+    <input id="manualTranslation" dir="rtl" placeholder="תרגום בעברית">
+    <div class="modal-actions">
+      <button class="btn" id="modalCancel">Cancel</button>
+      <button class="btn primary" id="modalApprove">Approve Word</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  {key:'animal', name:'Animal', icon:'🐾', help:'Type one animal that begins with the letter.'},
+  {key:'plant', name:'Plant', icon:'🌿', help:'Type one plant that begins with the letter.'},
+  {key:'object', name:'Object', icon:'📦', help:'Type one object that begins with the letter.'},
+  {key:'profession', name:'Profession', icon:'🧑‍💼', help:'Type one profession that begins with the letter.'},
+  {key:'personality', name:'Personality', icon:'🧠', help:'Type one personality trait that begins with the letter.'}
+];
+
+const WORDS = {
+A:{
+ animal:{ant:'נמלה',alligator:'תנין',alpaca:'אלפקה'},
+ plant:{'apple tree':'עץ תפוח',aloe:'אלוורה',acacia:'שיטה'},
+ object:{'alarm clock':'שעון מעורר',anchor:'עוגן',arrow:'חץ'},
+ profession:{architect:'אדריכל',artist:'אמן',accountant:'רואה חשבון'},
+ personality:{active:'פעיל',ambitious:'שאפתן',adventurous:'הרפתקן'}
+},
+B:{
+ animal:{bear:'דוב',butterfly:'פרפר',buffalo:'תאו'},
+ plant:{'banana tree':'עץ בננה',bamboo:'במבוק',basil:'בזיליקום'},
+ object:{bottle:'בקבוק',blanket:'שמיכה',brush:'מברשת'},
+ profession:{baker:'אופה',builder:'בנאי',barber:'ספר'},
+ personality:{brave:'אמיץ',bossy:'שתלטן',bold:'נועז'}
+},
+C:{
+ animal:{cat:'חתול',camel:'גמל',crocodile:'תנין'},
+ plant:{cactus:'קקטוס','cherry tree':'עץ דובדבן',clover:'תלתן'},
+ object:{camera:'מצלמה',candle:'נר',chair:'כיסא'},
+ profession:{chef:'שף',carpenter:'נגר',cashier:'קופאי'},
+ personality:{calm:'רגוע',careful:'זהיר',creative:'יצירתי'}
+},
+D:{
+ animal:{dog:'כלב',dolphin:'דולפין',duck:'ברווז'},
+ plant:{daisy:'חיננית','date palm':'דקל תמר',dandelion:'שן הארי'},
+ object:{desk:'שולחן כתיבה',dictionary:'מילון',drum:'תוף'},
+ profession:{doctor:'רופא',dentist:'רופא שיניים',designer:'מעצב'},
+ personality:{determined:'נחוש',dramatic:'דרמטי',dependable:'אמין'}
+},
+F:{
+ animal:{fox:'שועל',frog:'צפרדע',falcon:'בז'},
+ plant:{fern:'שרך','fig tree':'עץ תאנה','fir tree':'עץ אשוח'},
+ object:{fork:'מזלג',flashlight:'פנס',fan:'מאוורר'},
+ profession:{farmer:'חקלאי',firefighter:'כבאי',florist:'שוזר פרחים'},
+ personality:{friendly:'ידידותי',funny:'מצחיק',fearless:'חסר פחד'}
+},
+G:{
+ animal:{goat:'עז',giraffe:'ג׳ירפה',gorilla:'גורילה'},
+ plant:{grapevine:'גפן',grass:'דשא',geranium:'גרניום'},
+ object:{glass:'כוס',glove:'כפפה',guitar:'גיטרה'},
+ profession:{gardener:'גנן',guard:'שומר','graphic designer':'מעצב גרפי'},
+ personality:{generous:'נדיב',gentle:'עדין',grumpy:'זעפן'}
+},
+H:{
+ animal:{horse:'סוס',hamster:'אוגר',hyena:'צבוע'},
+ plant:{hibiscus:'היביסקוס',hazel:'לוז',heather:'אברש'},
+ object:{hammer:'פטיש',helmet:'קסדה',hanger:'קולב'},
+ profession:{hairdresser:'ספר',historian:'היסטוריון',housekeeper:'עובד משק בית'},
+ personality:{helpful:'מועיל',honest:'ישר',humble:'צנוע'}
+},
+M:{
+ animal:{monkey:'קוף',mouse:'עכבר',moose:'אייל קורא'},
+ plant:{mint:'נענע',maple:'אדר',moss:'טחב'},
+ object:{mirror:'מראה',mug:'ספל',marker:'טוש'},
+ profession:{mechanic:'מכונאי',musician:'מוזיקאי',manager:'מנהל'},
+ personality:{modest:'צנוע',mature:'בוגר',moody:'מצוברח'}
+},
+P:{
+ animal:{panda:'פנדה',parrot:'תוכי',penguin:'פינגווין'},
+ plant:{'palm tree':'דקל',parsley:'פטרוזיליה',pine:'אורן'},
+ object:{pencil:'עיפרון',pillow:'כרית',plate:'צלחת'},
+ profession:{pilot:'טייס',plumber:'שרברב',photographer:'צלם'},
+ personality:{patient:'סבלני',polite:'מנומס',positive:'חיובי'}
+},
+S:{
+ animal:{snake:'נחש',shark:'כריש',sheep:'כבשה'},
+ plant:{sunflower:'חמנייה',sage:'מרווה','strawberry plant':'צמח תות'},
+ object:{spoon:'כף',suitcase:'מזוודה',scissors:'מספריים'},
+ profession:{scientist:'מדען',singer:'זמר',soldier:'חייל'},
+ personality:{shy:'ביישן',serious:'רציני',stubborn:'עקשן'}
+},
+T:{
+ animal:{tiger:'נמר',turtle:'צב',turkey:'תרנגול הודו'},
+ plant:{tulip:'צבעוני',thyme:'טימין','tomato plant':'צמח עגבנייה'},
+ object:{table:'שולחן',towel:'מגבת',toothbrush:'מברשת שיניים'},
+ profession:{teacher:'מורה',tailor:'חייט',technician:'טכנאי'},
+ personality:{thoughtful:'מתחשב',talkative:'דברן',trustworthy:'ראוי לאמון'}
+},
+W:{
+ animal:{wolf:'זאב',whale:'לווייתן',wombat:'וומבט'},
+ plant:{willow:'ערבה',wheat:'חיטה','walnut tree':'עץ אגוז'},
+ object:{watch:'שעון',wallet:'ארנק',whistle:'משרוקית'},
+ profession:{waiter:'מלצר',writer:'סופר',welder:'רתך'},
+ personality:{wise:'חכם',warm:'לבבי',witty:'שנון'}
+}
+};
+
+const LETTERS = Object.keys(WORDS);
+const STORAGE_KEY = 'beit-or-word-rush-v1';
+let state = {
+  round:1, score:0, categoryIndex:0, letter:null, used:{}, roundAnswers:[], history:[],
+  running:false, paused:false, secondsLeft:60, letterBag:[]
+};
+let timerId=null;
+let pendingUnknown=null;
+
+const $=id=>document.getElementById(id);
+function normalize(s){return s.trim().toLowerCase().replace(/\s+/g,' ');}
+function roundSeconds(round){return Math.max(20,60-(round-1)*10);}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
+function load(){
+  try{
+    const x=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(x && typeof x==='object') state={...state,...x};
+  }catch(e){}
+}
+function beep(freq=660,dur=.08){
+  try{
+    const A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();
+    o.frequency.value=freq;o.connect(g);g.connect(A.destination);g.gain.value=.05;o.start();o.stop(A.currentTime+dur);
+  }catch(e){}
+}
+function pickLetter(){
+  if(!state.letterBag || !state.letterBag.length){
+    state.letterBag=[...LETTERS].sort(()=>Math.random()-.5);
+  }
+  let l=state.letterBag.shift();
+  if(l===state.letter && state.letterBag.length){state.letterBag.push(l);l=state.letterBag.shift();}
+  return l;
+}
+function resetRound(){
+  state.categoryIndex=0;
+  state.roundAnswers=[];
+  state.letter=pickLetter();
+  state.secondsLeft=roundSeconds(state.round);
+  state.running=true;
+  state.paused=false;
+  save();
+}
+function newGame(){
+  if(timerId) clearInterval(timerId);
+  state={round:1,score:0,categoryIndex:0,letter:null,used:{},roundAnswers:[],history:[],running:false,paused:false,secondsLeft:60,letterBag:[]};
+  localStorage.removeItem(STORAGE_KEY);
+  resetRound();
+  showPlay();
+  startTimer();
+}
+function startTimer(){
+  if(timerId) clearInterval(timerId);
+  timerId=setInterval(()=>{
+    if(!state.running || state.paused) return;
+    state.secondsLeft--;
+    if(state.secondsLeft<=0){
+      state.secondsLeft=0; renderStatus(); beep(220,.18); recordAnswer(null,null,true); return;
+    }
+    renderStatus(); save();
+  },1000);
+}
+function showPlay(){
+  $('startPanel').style.display='none';
+  $('roundSummary').classList.remove('active');
+  $('playPanel').classList.add('active');
+  $('pauseBtn').disabled=false;$('skipBtn').disabled=false;
+  renderAll();setTimeout(()=>$('wordInput').focus(),50);
+}
+function showStart(){
+  $('startPanel').style.display='block';
+  $('playPanel').classList.remove('active');
+  $('roundSummary').classList.remove('active');
+  $('pauseBtn').disabled=true;$('skipBtn').disabled=true;
+}
+function currentCategory(){return CATEGORIES[state.categoryIndex];}
+function renderStatus(){
+  $('roundNum').textContent=state.round;
+  $('roundTime').textContent=roundSeconds(state.round)+'s';
+  $('score').textContent=state.score;
+  $('timer').textContent=state.running?state.secondsLeft+'s':'--';
+  $('timer').classList.toggle('danger',state.secondsLeft<=10 && state.running);
+  $('timer').classList.toggle('warn',state.secondsLeft>10 && state.secondsLeft<=20 && state.running);
+}
+function renderPlay(){
+  if(!state.running)return;
+  const c=currentCategory();
+  $('letter').textContent=state.letter;
+  $('categoryName').textContent=c.icon+' '+c.name;
+  $('categoryHelp').textContent=c.help;
+  $('wordInput').value='';
+  $('wordInput').placeholder='Type one '+c.name.toLowerCase()+'...';
+  $('feedback').className='feedback';
+  $('feedbackText').textContent='';
+  $('translation').textContent='';
+  $('teacherActions').style.display='none';
+  renderProgress();
+}
+function renderProgress(){
+  $('progress').innerHTML=CATEGORIES.map((c,i)=>'<span class="dot '+(i<state.categoryIndex?'done':i===state.categoryIndex?'active':'')+'"></span>').join('');
+}
+function renderUsed(){
+  const vals=Object.values(state.used);
+  $('usedCount').textContent=vals.length;
+  if(!vals.length){$('usedList').innerHTML='<div class="empty">No words used yet.</div>';return;}
+  $('usedList').innerHTML=vals.slice().reverse().map(x=>`
+    <div class="used-item">
+      <div class="used-top"><span class="used-word">${escapeHtml(x.word)}</span><span class="tag">R${x.round} · ${escapeHtml(x.category)}</span></div>
+      <div class="used-he">${escapeHtml(x.hebrew)}</div>
+    </div>`).join('');
+}
+function renderHistory(){
+  if(!state.history.length){$('historyList').innerHTML='<div class="empty">No completed rounds yet.</div>';return;}
+  $('historyList').innerHTML=state.history.slice().reverse().map(h=>`
+    <div class="history-row"><span>Round ${h.round} · Letter ${h.letter}</span><b>${h.correct}/5</b></div>`).join('');
+}
+function renderAll(){renderStatus();renderPlay();renderUsed();renderHistory();}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+function showFeedback(kind,msg,he=''){
+  $('feedback').className='feedback show '+kind;
+  $('feedbackText').innerHTML=msg;
+  $('translation').textContent=he;
+}
+function submitWord(){
+  if(!state.running || state.paused)return;
+  const raw=$('wordInput').value;
+  const word=normalize(raw);
+  if(!word){showFeedback('bad','Type a word first.');return;}
+  if(word[0]!==state.letter.toLowerCase()){showFeedback('bad','Your word must begin with <b>'+state.letter+'</b>.');beep(190,.12);return;}
+  if(state.used[word]){showFeedback('bad','Already used! Try another word.','כבר השתמשתם במילה הזאת');beep(190,.12);return;}
+  const cat=currentCategory();
+  const dict=WORDS[state.letter][cat.key];
+  if(dict[word]){
+    acceptWord(word,dict[word]);
+    return;
+  }
+  pendingUnknown=word;
+  showFeedback('review','Not in the built-in dictionary. Teacher can approve it if it fits <b>'+cat.name+'</b>.');
+  $('teacherActions').style.display='flex';
+}
+function acceptWord(word,hebrew){
+  const cat=currentCategory();
+  state.used[word]={word,hebrew,category:cat.name,round:state.round,letter:state.letter};
+  state.score++;
+  state.roundAnswers.push({category:cat.name,word,hebrew,correct:true});
+  save();beep(720,.1);
+  showFeedback('good','✓ Correct! <b>'+escapeHtml(word.toUpperCase())+'</b>',hebrew);
+  $('teacherActions').style.display='none';
+  renderUsed();renderStatus();
+  setTimeout(nextCategory,650);
+}
+function recordAnswer(word,hebrew,timedOut=false){
+  const cat=currentCategory();
+  state.roundAnswers.push({category:cat.name,word:word||'',hebrew:hebrew||'',correct:false,timedOut});
+  save();nextCategory();
+}
+function nextCategory(){
+  if(state.categoryIndex>=CATEGORIES.length-1){finishRound();return;}
+  state.categoryIndex++;
+  state.secondsLeft=roundSeconds(state.round);
+  save();renderPlay();renderStatus();
+  setTimeout(()=>$('wordInput').focus(),50);
+}
+function finishRound(){
+  state.running=false;state.paused=false;
+  const correct=state.roundAnswers.filter(x=>x.correct).length;
+  state.history.push({round:state.round,letter:state.letter,correct});
+  save();
+  $('playPanel').classList.remove('active');
+  $('roundSummary').classList.add('active');
+  $('pauseBtn').disabled=true;$('skipBtn').disabled=true;
+  $('summaryTitle').textContent='Round '+state.round+' Complete!';
+  $('summarySub').textContent='Letter '+state.letter+' · '+correct+' of 5 categories completed.';
+  $('summaryGrid').innerHTML=CATEGORIES.map(c=>{
+    const a=state.roundAnswers.find(x=>x.category===c.name);
+    return '<div class="summary-item"><b>'+c.icon+' '+c.name+'</b>'+(a&&a.correct?'<div class="summary-word">'+escapeHtml(a.word)+'</div><div class="summary-he">'+escapeHtml(a.hebrew)+'</div>':'<div class="summary-word" style="color:#9aa3b3">—</div>')+'</div>';
+  }).join('');
+  renderHistory();renderStatus();
+}
+function nextRound(){
+  state.round++;
+  resetRound();
+  showPlay();
+  startTimer();
+}
+function togglePause(){
+  if(!state.running)return;
+  state.paused=!state.paused;
+  $('pauseBtn').textContent=state.paused?'Resume':'Pause';
+  $('wordInput').disabled=state.paused;$('submitBtn').disabled=state.paused;$('skipBtn').disabled=state.paused;
+  if(state.paused)showFeedback('review','Game paused.');
+  else {renderPlay();$('wordInput').focus();}
+  save();
+}
+function skipCategory(){
+  if(!state.running||state.paused)return;
+  recordAnswer(null,null,false);
+}
+function openManualApproval(){
+  if(!pendingUnknown)return;
+  $('manualTranslation').value='';
+  $('modalText').textContent='Approve “'+pendingUnknown+'” for '+currentCategory().name+'? Enter the Hebrew translation first.';
+  $('translationModal').classList.add('show');
+  setTimeout(()=>$('manualTranslation').focus(),30);
+}
+function closeModal(){$('translationModal').classList.remove('show');}
+function approveManual(){
+  const he=$('manualTranslation').value.trim();
+  if(!he){$('manualTranslation').focus();return;}
+  const w=pendingUnknown;pendingUnknown=null;closeModal();acceptWord(w,he);
+}
+function rejectUnknown(){
+  pendingUnknown=null;$('teacherActions').style.display='none';showFeedback('bad','Rejected. Try another word.');$('wordInput').focus();
+}
+$('newGameBtn').addEventListener('click',()=>{if(Object.keys(state.used).length && !confirm('Start a new game? The Used Words Bank will be cleared.'))return;newGame();});
+$('submitBtn').addEventListener('click',submitWord);
+$('wordInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitWord();});
+$('pauseBtn').addEventListener('click',togglePause);
+$('skipBtn').addEventListener('click',skipCategory);
+$('nextRoundBtn').addEventListener('click',nextRound);
+$('teacherAcceptBtn').addEventListener('click',openManualApproval);
+$('teacherRejectBtn').addEventListener('click',rejectUnknown);
+$('modalCancel').addEventListener('click',closeModal);
+$('modalApprove').addEventListener('click',approveManual);
+$('manualTranslation').addEventListener('keydown',e=>{if(e.key==='Enter')approveManual();});
+
+load();
+renderUsed();renderHistory();renderStatus();
+if(state.running && state.letter){
+  showPlay();startTimer();
+} else if(state.history.length && state.roundAnswers.length){
+  finishRound();
+} else {
+  showStart();
+}
+</script>
+</body>
+</html>
