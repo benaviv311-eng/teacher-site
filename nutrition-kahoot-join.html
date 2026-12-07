@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join Kahoot Live — דיאטות והרמב״ם</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#4c1d95,#7c3aed);min-height:100vh;color:#182034}.wrap{max-width:760px;margin:auto;padding:16px}.card{background:#fff;border-radius:26px;padding:22px;box-shadow:0 18px 50px #2e106544;margin-top:26px}.logo{text-align:center;color:#5b21b6;font-size:34px;font-weight:1000}.sub{text-align:center;color:#6b7280;margin:5px 0 18px}.joinform{display:grid;gap:10px}.field{border:2px solid #d8deea;border-radius:14px;padding:14px;font-size:20px;text-align:center;font-weight:800}.btn{border:0;border-radius:14px;padding:14px 18px;font-size:18px;font-weight:1000;cursor:pointer}.primary{background:#5b21b6;color:#fff}.hidden{display:none!important}.waiting{text-align:center;padding:22px 0}.code{font-size:44px;font-weight:1000;letter-spacing:5px;color:#5b21b6}.question{font-size:clamp(25px,6vw,36px);font-weight:1000;line-height:1.35;text-align:center;margin:8px 0 18px}.timer{text-align:center;font-size:42px;font-weight:1000;color:#5b21b6;margin-bottom:13px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}.ans{border:0;border-radius:17px;padding:17px;min-height:88px;color:#fff;font-weight:1000;font-size:17px;cursor:pointer;display:flex;align-items:center;gap:9px;text-align:right}.a0{background:#e21b3c}.a1{background:#1368ce}.a2{background:#d89e00}.a3{background:#26890c}.ans:disabled{cursor:default;opacity:.75}.ans.selected{outline:5px solid #111827}.ans.correct{outline:6px solid #22c55e;opacity:1}.ans.wrong{outline:6px solid #111827}.badge{display:inline-block;background:#ede9fe;color:#5b21b6;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}.feedback{margin-top:15px;border-radius:16px;padding:15px;background:#f7f7ff;border:1px solid #e5ddff;line-height:1.55}.bigresult{text-align:center;font-size:30px;font-weight:1000;margin:8px 0}.points{text-align:center;font-size:22px;font-weight:900;color:#5b21b6}.leader{display:grid;gap:8px;margin-top:13px}.rank{display:grid;grid-template-columns:38px 1fr auto;gap:8px;align-items:center;padding:9px;border-bottom:1px solid #edf0f4}.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;margin:18px 0}.pod{background:#ede9fe;border-radius:14px 14px 0 0;text-align:center;padding:12px}.pod:nth-child(2){min-height:145px;background:#fef3c7}.pod:nth-child(1){min-height:115px}.pod:nth-child(3){min-height:95px}.small{text-align:center;color:#6b7280;font-size:13px}.error{background:#fee2e2;color:#991b1b;padding:10px;border-radius:12px;text-align:center;margin-top:10px}.status{text-align:center;margin-bottom:9px}.progress{height:8px;background:#ede9fe;border-radius:999px;overflow:hidden}.progress span{display:block;height:100%;background:#7c3aed}@media(max-width:600px){.answers{grid-template-columns:1fr}.card{padding:17px;margin-top:10px}.wrap{padding:9px}.logo{font-size:28px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="card">
+  <div class="logo">🎯 KAHOOT LIVE</div>
+  <div class="sub">דיאטות והרמב״ם · בית ספר אור</div>
+
+  <div id="joinView">
+    <div class="joinform">
+      <input class="field" id="room" inputmode="numeric" maxlength="6" placeholder="קוד חדר">
+      <input class="field" id="name" maxlength="24" placeholder="השם שלך">
+      <button class="btn primary" id="joinBtn">הצטרף למשחק</button>
+    </div>
+    <div id="joinError" class="error hidden"></div>
+  </div>
+
+  <div id="waitingView" class="hidden waiting">
+    <span class="badge">מחובר לחדר</span>
+    <div class="code" id="waitingCode"></div>
+    <h2 id="hello"></h2>
+    <p>ממתינים שהמורה יתחיל את השאלה הבאה...</p>
+  </div>
+
+  <div id="questionView" class="hidden">
+    <div class="status"><span class="badge" id="qCounter"></span></div>
+    <div class="timer" id="timer"></div>
+    <div class="progress"><span id="timeBar" style="width:100%"></span></div>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div class="small" id="answerStatus">בחר תשובה אחת</div>
+  </div>
+
+  <div id="revealView" class="hidden">
+    <div class="bigresult" id="resultText"></div>
+    <div class="points" id="points"></div>
+    <div class="feedback"><b>הסבר:</b> <span id="explanation"></span></div>
+    <h3>לוח מובילים</h3>
+    <div class="leader" id="leaderboard"></div>
+    <div class="small">ממתינים לשאלה הבאה...</div>
+  </div>
+
+  <div id="finalView" class="hidden">
+    <div class="bigresult">🏆 המשחק הסתיים</div>
+    <div class="podium" id="podium"></div>
+    <div class="leader" id="finalLeader"></div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
+<script src="nutrition-kahoot-live-common.js"></script>
+<script>
+const cfg=window.KAHOOT_LIVE_CONFIG,U=window.KahootLive;
+const sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey);
+const $=id=>document.getElementById(id);
+let playerId=localStorage.getItem('dietKahootPlayerId')||U.id();localStorage.setItem('dietKahootPlayerId',playerId);
+let channel=null,roomCode='',playerName='',currentQIndex=-1,currentQuestion=null,selected=null,endsAt=0,timerId=null;
+
+function setView(id){['joinView','waitingView','questionView','revealView','finalView'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');}
+function showError(s){$('joinError').textContent=s;$('joinError').classList.remove('hidden');}
+function clearError(){$('joinError').classList.add('hidden');}
+function broadcast(event,payload){if(channel)return channel.send({type:'broadcast',event,payload});}
+function connect(){
+  clearError();roomCode=$('room').value.trim();playerName=$('name').value.trim();
+  if(!/^\d{6}$/.test(roomCode)){showError('הכנס קוד חדר בן 6 ספרות.');return;}
+  if(playerName.length<2){showError('הכנס שם.');return;}
+  localStorage.setItem('dietKahootName',playerName);localStorage.setItem('dietKahootRoom',roomCode);
+  if(channel)sb.removeChannel(channel);
+  channel=sb.channel(U.topic(roomCode),{config:{broadcast:{ack:true,self:true},presence:{key:'student-'+playerId},private:false}})
+    .on('broadcast',{event:'state'},({payload})=>handleState(payload))
+    .on('broadcast',{event:'question'},({payload})=>showQuestion(payload))
+    .on('broadcast',{event:'reveal'},({payload})=>showReveal(payload))
+    .on('broadcast',{event:'finished'},({payload})=>showFinished(payload))
+    .subscribe(async status=>{
+      if(status==='SUBSCRIBED'){
+        await channel.track({role:'student',playerId,name:playerName,room:roomCode,onlineAt:new Date().toISOString()});
+        $('waitingCode').textContent=roomCode;$('hello').textContent='שלום '+playerName+'!';setView('waitingView');
+        await broadcast('join',{playerId,name:playerName});
+        await broadcast('state_request',{playerId});
+      }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){showError('לא הצלחנו להתחבר לחדר. בדוק את הקוד ונסה שוב.');setView('joinView');}
+    });
+}
+function handleState(p){if(!p)return;if(p.phase==='lobby')setView('waitingView');}
+function showQuestion(p){
+  if(!p||p.qIndex==null||!p.question)return;
+  clearInterval(timerId);currentQIndex=p.qIndex;currentQuestion=p.question;selected=null;endsAt=p.endsAt;setView('questionView');
+  $('qCounter').textContent='שאלה '+(currentQIndex+1)+' מתוך 20';$('question').textContent=currentQuestion.q;$('answerStatus').textContent='בחר תשובה אחת';
+  $('answers').innerHTML=currentQuestion.a.map((x,i)=>'<button class="ans a'+i+'" data-i="'+i+'"><span>'+['A','B','C','D'][i]+'</span><span>'+U.esc(x)+'</span></button>').join('');
+  [...$('answers').querySelectorAll('.ans')].forEach(b=>b.onclick=()=>answer(Number(b.dataset.i),b));
+  runTimer(currentQuestion.t||20);
+}
+function runTimer(total){const draw=()=>{const ms=Math.max(0,endsAt-Date.now()),left=Math.ceil(ms/1000);$('timer').textContent=left;$('timeBar').style.width=Math.max(0,ms/(total*1000)*100)+'%';if(left<=0){clearInterval(timerId);disableAnswers();$('answerStatus').textContent=selected==null?'הזמן נגמר':'התשובה נשלחה';}};draw();timerId=setInterval(draw,200);}
+function disableAnswers(){[...document.querySelectorAll('.ans')].forEach(b=>b.disabled=true);}
+function answer(i,b){
+  if(selected!==null||Date.now()>endsAt)return;selected=i;disableAnswers();b.classList.add('selected');$('answerStatus').textContent='התשובה נשלחה ✓';
+  broadcast('answer',{playerId,name:playerName,qIndex:currentQIndex,choice:i});
+}
+function showReveal(p){
+  if(!p||p.qIndex!==currentQIndex)return;clearInterval(timerId);setView('revealView');
+  const correct=selected===p.correct,pts=(p.points&&p.points[playerId])||0;
+  $('resultText').textContent=selected==null?'⏱ לא נשלחה תשובה':correct?'✅ נכון!':'❌ לא הפעם';
+  $('points').textContent=pts?('+'+pts+' נקודות'):'0 נקודות';
+  $('explanation').textContent=p.explanation||'';
+  renderLeader(p.leaderboard||[],$('leaderboard'));
+}
+function renderLeader(list,el){el.innerHTML=list.slice(0,8).map((x,i)=>'<div class="rank"><b>#'+(i+1)+'</b><span>'+U.esc(x.name)+(x.id===playerId?' 👤':'')+'</span><strong>'+x.score+'</strong></div>').join('');}
+function showFinished(p){clearInterval(timerId);setView('finalView');const l=(p&&p.leaderboard)||[];const top=l.slice(0,3);$('podium').innerHTML=[top[1],top[0],top[2]].map((x,i)=>x?'<div class="pod"><div>'+(i===1?'🥇':i===0?'🥈':'🥉')+'</div><b>'+U.esc(x.name)+'</b><div>'+x.score+'</div></div>':'<div></div>').join('');renderLeader(l,$('finalLeader'));}
+$('joinBtn').onclick=connect;
+$('room').addEventListener('keydown',e=>{if(e.key==='Enter')$('name').focus();});
+$('name').addEventListener('keydown',e=>{if(e.key==='Enter')connect();});
+const params=new URLSearchParams(location.search);$('room').value=params.get('room')||localStorage.getItem('dietKahootRoom')||'';$('name').value=localStorage.getItem('dietKahootName')||'';
+</script>
+</body></html>
