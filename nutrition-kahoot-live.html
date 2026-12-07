@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kahoot Live — דיאטות והרמב״ם</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#182034}.app{max-width:1180px;margin:auto;padding:16px 14px 90px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.back{background:#fff;border:1px solid #e0e6ef;border-radius:12px;padding:10px 14px;text-decoration:none;color:#182034;font-weight:800}.hero{margin-top:14px;background:linear-gradient(135deg,#4c1d95,#7c3aed);color:#fff;border-radius:26px;padding:24px;box-shadow:0 14px 34px #6d28d922}.hero h1{margin:0 0 7px;font-size:clamp(31px,6vw,50px)}.hero p{margin:0;opacity:.95}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:900;cursor:pointer}.btn.white{background:#fff;color:#4c1d95}.btn.ghost{background:#ffffff18;color:#fff;border:1px solid #ffffff48}.btn.dark{background:#172033;color:#fff}.btn.blue{background:#2563eb;color:#fff}.btn.red{background:#fee2e2;color:#991b1b}.grid{display:grid;grid-template-columns:1.45fr .55fr;gap:14px;margin-top:14px}.card{background:#fff;border:1px solid #e5eaf2;border-radius:22px;padding:20px;box-shadow:0 6px 22px #14213d0b}.room{display:grid;grid-template-columns:1fr 190px;gap:16px;align-items:center}.code{font-size:clamp(48px,10vw,86px);font-weight:1000;letter-spacing:8px;color:#4c1d95}.joinlink{direction:ltr;text-align:left;background:#f7f9fd;border:1px solid #e0e6ef;border-radius:12px;padding:10px;font-size:13px;word-break:break-all}.qr{background:#fff;border-radius:14px;padding:8px;display:grid;place-items:center;min-height:170px}.lobby h2,.players h2{margin:0 0 10px}.playerlist{display:grid;gap:8px;max-height:490px;overflow:auto}.player{display:flex;justify-content:space-between;gap:10px;background:#f8f9fc;border:1px solid #e6e9f0;border-radius:12px;padding:10px 12px}.pill{background:#ede9fe;color:#5b21b6;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:900}.hidden{display:none!important}.qnum{font-weight:900;color:#6b7280}.question{font-size:clamp(26px,4vw,38px);font-weight:1000;line-height:1.35;margin:10px 0 18px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ans{border-radius:18px;padding:18px;min-height:90px;color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;gap:10px}.a0{background:#e21b3c}.a1{background:#1368ce}.a2{background:#d89e00}.a3{background:#26890c}.letter{background:#ffffff25;border-radius:9px;padding:5px 8px}.statusrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.timer{font-size:34px;font-weight:1000;color:#4c1d95}.progress{height:9px;background:#edf1f6;border-radius:999px;overflow:hidden;margin:11px 0 0}.progress span{display:block;height:100%;background:#7c3aed}.feedback{background:#f7f7ff;border:1px solid #e5ddff;border-radius:16px;padding:15px;margin-top:14px}.feedback h3{margin:0 0 5px}.leader{display:grid;gap:8px}.rank{display:grid;grid-template-columns:42px 1fr auto;gap:9px;align-items:center;padding:10px;border-bottom:1px solid #edf0f4}.rank b{font-size:18px}.dist{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.dist div{border-radius:12px;padding:10px;text-align:center;background:#f5f7fb;font-weight:900}.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:10px;margin:18px 0}.pod{border-radius:16px 16px 0 0;padding:14px;text-align:center;background:#ede9fe}.pod:nth-child(2){min-height:155px;background:#fef3c7}.pod:nth-child(1){min-height:125px}.pod:nth-child(3){min-height:105px}.small{font-size:12px;color:#6b7280}@media(max-width:850px){.grid{grid-template-columns:1fr}.room{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.dist{grid-template-columns:1fr 1fr}.qr{display:none}.code{font-size:58px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><strong>☀️ בית ספר אור · מדעי התזונה</strong><a class="back" href="nutrition-science.html">← חזרה</a></div>
+  <section class="hero">
+    <h1>🎯 Kahoot Live — דיאטות והרמב״ם</h1>
+    <p>20 שאלות · תלמידים נכנסים בשם וקוד · ניקוד לפי נכונות ומהירות · הסבר ולוח מובילים אחרי כל שאלה.</p>
+    <div class="toolbar">
+      <button class="btn white" id="newRoom">פתח חדר חדש</button>
+      <button class="btn ghost" id="copyLink" disabled>העתק קישור לתלמידים</button>
+      <button class="btn ghost" id="startGame" disabled>התחל משחק</button>
+      <button class="btn ghost" id="revealBtn" disabled>חשוף תשובה</button>
+      <button class="btn ghost" id="nextBtn" disabled>השאלה הבאה</button>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <div id="emptyState"><h2>פתח חדר כדי להתחיל</h2><p>ברגע שהחדר פתוח יוצגו קוד, QR וקישור לתלמידים.</p></div>
+
+      <div id="lobby" class="hidden">
+        <div class="room">
+          <div>
+            <div class="small">ROOM CODE</div>
+            <div class="code" id="roomCode">------</div>
+            <div class="joinlink" id="joinLink"></div>
+            <p><b>ממתינים לתלמידים...</b> ברגע שהם נכנסים בשמם, הם יופיעו ברשימה.</p>
+          </div>
+          <div class="qr" id="qr"></div>
+        </div>
+      </div>
+
+      <div id="questionView" class="hidden">
+        <div class="statusrow"><span class="qnum" id="qCounter"></span><span>ענו: <b id="answerCount">0</b> / <b id="playerCountQ">0</b></span><span class="timer" id="timer">20</span></div>
+        <div class="progress"><span id="timeBar" style="width:100%"></span></div>
+        <div class="question" id="questionText"></div>
+        <div class="answers" id="answers"></div>
+      </div>
+
+      <div id="revealView" class="hidden">
+        <div class="qnum" id="revealCounter"></div>
+        <div class="question" id="revealQuestion"></div>
+        <div class="answers" id="revealAnswers"></div>
+        <div class="feedback"><h3>הסבר</h3><div id="explanation"></div></div>
+        <div class="dist" id="distribution"></div>
+      </div>
+
+      <div id="finalView" class="hidden">
+        <h2>🏆 המשחק הסתיים</h2>
+        <div class="podium" id="podium"></div>
+        <div class="feedback">אפשר לפתוח חדר חדש ולשחק שוב עם סדר חדש של אותן 20 שאלות.</div>
+      </div>
+    </section>
+
+    <aside class="card players">
+      <h2>תלמידים <span class="pill" id="playerCount">0</span></h2>
+      <div class="playerlist" id="playerList"><div class="small">עדיין אין תלמידים בחדר.</div></div>
+      <hr style="border:0;border-top:1px solid #edf0f4;margin:18px 0">
+      <h2>לוח מובילים</h2>
+      <div class="leader" id="leaderboard"><div class="small">יופיע אחרי השאלה הראשונה.</div></div>
+    </aside>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="nutrition-kahoot-live-common.js"></script>
+<script>
+const QUESTIONS=[
+{q:'הרבה ירקות, פירות, קטניות, דגנים מלאים, אגוזים, שמן זית ודגים. איזו דיאטה זאת?',a:['קיטו','ים־תיכונית','פלאו','צום לסירוגין'],c:1,t:20,e:'התזונה הים־תיכונית היא דפוס מגוון שמבוסס בעיקר על מזונות שלמים ובעל בסיס מחקרי חזק לבריאות קרדיו־מטבולית.'},
+{q:'רוב האנרגיה משומן ומעט מאוד פחמימות. איזו דיאטה זאת?',a:['DASH','צום','קיטו','טבעונות'],c:2,t:20,e:'בקיטו הפחמימות נמוכות מאוד והגוף מגדיל שימוש בשומן ובגופי קטון. היא מגבילה מאוד וקשה לחלק מהאנשים להתמיד בה.'},
+{q:'“אני לא אומר לך מה לאכול. אני אומר לך מתי לאכול.” איזו שיטה זאת?',a:['פלאו','צום לסירוגין','ים־תיכונית','DASH'],c:1,t:20,e:'צום לסירוגין מגדיר בעיקר את חלון האכילה. חלון אכילה לבדו לא קובע את איכות המזון.'},
+{q:'הרבה בשר, דגים, ביצים, אגוזים, ירקות ופירות — בלי דגנים, קטניות ורוב מוצרי החלב. איזו דיאטה זאת?',a:['פלאו','DASH','טבעונות','קיטו'],c:0,t:20,e:'פלאו מנסה לחקות דפוסי אכילה שלפני החקלאות. היא לרוב מפחיתה מזון אולטרה־מעובד אך מוציאה קבוצות מזון מזינות.'},
+{q:'אין בשר, דגים, ביצים או מוצרי חלב. איזו דיאטה זאת?',a:['קיטו','טבעונות','DASH','פלאו'],c:1,t:20,e:'טבעונות יכולה להיות עשירה בקטניות, ירקות, פירות, דגנים מלאים ואגוזים, אבל דורשת תכנון של רכיבים מסוימים, במיוחד B12.'},
+{q:'איזו דיאטה נבנתה במיוחד כדי לסייע בהתמודדות עם לחץ דם גבוה?',a:['קיטו','DASH','פלאו','צום'],c:1,t:20,e:'DASH היא Dietary Approaches to Stop Hypertension — דפוס מאוזן שנבנה סביב מטרה בריאותית מוגדרת.'},
+{q:'“בריאות היא הרגלים, לא מוצר קסם.” למי הרעיון מתאים?',a:['רק לרמב״ם','רק למשפיען','לרמב״ם וגם לרעיון בריאות מודרני','אי אפשר לדעת'],c:2,t:25,e:'הרעיון של שגרה והרגלים מתאים לתפיסה הכללית של הרמב״ם וגם לבריאות מודרנית.'},
+{q:'“מי לימון מנקים רעלים תוך 48 שעות.” מי הכי מתאים למשפט?',a:['רמב״ם','משפיען / פרסומת','שניהם','מדע מודרני'],c:1,t:20,e:'זו טענה עם מונח עמום, זמן קצר והבטחה שלא הוגדרה במדד ברור — דגל אדום שיווקי.'},
+{q:'“תנועה יומיומית חשובה לבריאות.” למי הרעיון מתאים?',a:['רק לרמב״ם','רק למשפיען','לרמב״ם וגם למדע מודרני','לאף אחד'],c:2,t:20,e:'הרמב״ם הדגיש מאמץ גופני, וגם כיום פעילות גופנית היא עיקרון יסוד בבריאות.'},
+{q:'“קנו את האבקה שלי והיא תאפס את חילוף החומרים.” מי הכי מתאים למשפט?',a:['רמב״ם','משפיען / פרסומת','שניהם','הנחיה רפואית'],c:1,t:20,e:'זו טענה שיווקית עם מושג לא מוגדר ותלות במוצר שנמכר.'},
+{q:'“בריאות היא שילוב של אוכל, פעילות ושינה.” איך המדע המודרני היה מדרג את הרעיון?',a:['🟢 מתאים בעיקרון','🟡 דורש דיוק','🟠 אין מספיק בסיס','🔴 אחרת היום'],c:0,t:25,e:'המדע המודרני אכן רואה בריאות כתוצאה של מכלול הרגלים, לא של מזון יחיד.'},
+{q:'“שמונה שעות שינה מספיקות לכל אדם.” איך היינו מדרגים?',a:['🟢 מתאים בדיוק','🟡 דורש דיוק','🟠 אין שום בסיס','🔴 מסוכן תמיד'],c:1,t:25,e:'לבני נוער מקובל לדבר בערך על 8–10 שעות. הצורך משתנה לפי גיל ואדם.'},
+{q:'“לא כדאי לאכול עד שמרגישים מפוצצים.” איך היינו מדרגים?',a:['🟢 חוק מדעי מדויק','🟡 מתאים בעיקרון אבל דורש דיוק','🟠 אין שום בסיס','🔴 צריך תמיד לאכול עד מלאות'],c:1,t:25,e:'תשומת לב לשובע והימנעות מאכילת יתר הן עקרונות סבירים, אבל מספר מדויק כמו “שלושת־רבעי שובע” אינו כלל מדעי.'},
+{q:'“פעילות גופנית היא חלק מרכזי מבריאות.” איך היינו מדרגים?',a:['🟢 מתאים בעיקרון','🟡 כמעט לא רלוונטי','🟠 אין מספיק בסיס','🔴 אחרת היום'],c:0,t:20,e:'זה אחד החיבורים החזקים בין תפיסת הרמב״ם לבין עקרונות בריאות מודרניים.'},
+{q:'“אם עצה נכתבה לפני מאות שנים ועדיין נשמעת הגיונית — היא בוודאות נכונה.”',a:['🟢 נכון','🟡 נכון בדרך כלל','🟠 רק אם היא מפורסמת','🔴 לא — צריך לבדוק ראיות'],c:3,t:25,e:'סמכות היסטורית אינה מחליפה בדיקה מדעית. גם רעיון יפה צריך לעמוד במבחן הראיות.'},
+{q:'כשמישהו אומר “אני בדיאטה”, מה אפשר לדעת בוודאות?',a:['שהוא מנסה לרדת במשקל','שהוא אוכל רק בריא','שהוא נמנע מפחמימות','אי אפשר לדעת בלי עוד מידע'],c:3,t:20,e:'במדעי התזונה דיאטה היא דפוס האכילה של אדם. היא יכולה להיות קשורה לבריאות, ספורט, מצב רפואי, תרבות, מוסר או הרגלים.'},
+{q:'אדם בקיטו ואדם בים־תיכונית ירדו במשקל. מה אפשר להסיק?',a:['פחמימות תמיד הבעיה','ייתכן ששתי השיטות שינו את האכילה בדרך שאפשר להתמיד בה','שתי הדיאטות זהות','אחד מהם בהכרח טועה'],c:1,t:30,e:'דיאטות שונות יכולות לעבוד דרך מנגנונים משותפים כמו כמות, איכות, שובע, מבנה והתמדה. השם של הדיאטה אינו בהכרח הקסם.'},
+{q:'איזו פרסומת הכי חשודה?',a:['תפריט מגוון שמתאים לצרכים שלך','10 קילו ב־10 ימים — מנקה רעלים ומאפס את חילוף החומרים','שינוי הדרגתי בהרגלים','אם יש מצב רפואי, מתייעצים עם איש מקצוע'],c:1,t:20,e:'יש כאן כמה דגלים אדומים: הבטחה קיצונית, “דיטוקס” ומושג עמום כמו “איפוס חילוף החומרים”.'},
+{q:'איזה מהבאים הוא דווקא סימן טוב — ולא דגל אדום?',a:['“מתאים לכולם”','“חייבים לקנות את התוסף שלנו”','“10 קילו ב־10 ימים”','התאמה לאדם ולמטרה'],c:3,t:20,e:'לפני שמאמינים לדיאטה בודקים למי היא מתאימה ומה המטרה. הבטחות מהירות, מוצר חובה ו“מתאים לכולם” הם דגלים אדומים.'},
+{q:'לפני שמכריזים שדיאטה אחת “ניצחה”, מה חייבים להגדיר?',a:['מי המציא אותה','מה המטרה או התוצאה שרוצים לשפר','כמה עוקבים יש לה ברשת','כמה חוקים יש בה'],c:1,t:25,e:'אין “מנצחת” לפני שמגדירים את התוצאה: משקל, לחץ דם, שומני דם, סוכר, ביצועים, שובע, איכות חיים או התמדה.'}
+];
+
+const cfg=window.KAHOOT_LIVE_CONFIG, U=window.KahootLive;
+const sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey);
+const hostId=sessionStorage.getItem('dietKahootHostId')||U.id(); sessionStorage.setItem('dietKahootHostId',hostId);
+let channel=null,code=null,players={},scores={},answers={},qIndex=-1,phase='idle',endsAt=0,timerId=null,locked=false,currentOrder=[];
+
+const $=id=>document.getElementById(id);
+function setView(id){['emptyState','lobby','questionView','revealView','finalView'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');}
+function joinUrl(){const u=new URL('nutrition-kahoot-join.html',location.href);u.searchParams.set('room',code);return u.href;}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function currentQ(){return QUESTIONS[currentOrder[qIndex]];}
+function broadcast(event,payload){if(channel) return channel.send({type:'broadcast',event,payload});}
+function publicQuestion(q){return {q:q.q,a:q.a,t:q.t};}
+function syncPlayers(){
+  if(!channel)return;
+  const st=channel.presenceState(), seen={};
+  Object.values(st).flat().forEach(p=>{if(p.role==='student'&&p.playerId&&p.name)seen[p.playerId]={name:p.name};});
+  players={...players,...seen};
+  Object.keys(players).forEach(id=>{if(!seen[id] && phase==='lobby') delete players[id];});
+  Object.keys(players).forEach(id=>{if(scores[id]==null)scores[id]=0;});
+  renderPlayers();
+}
+function renderPlayers(){
+  const list=Object.entries(players);$('playerCount').textContent=list.length;$('playerCountQ').textContent=list.length;
+  $('playerList').innerHTML=list.length?list.map(([id,p])=>'<div class="player"><b>'+U.esc(p.name)+'</b><span class="pill">'+(scores[id]||0)+'</span></div>').join(''):'<div class="small">עדיין אין תלמידים בחדר.</div>';
+  renderLeaderboard();
+  $('startGame').disabled=!code||list.length===0||phase!=='lobby';
+}
+function renderLeaderboard(){
+  const l=U.leaderboard(scores,players);
+  $('leaderboard').innerHTML=l.length?l.slice(0,10).map((x,i)=>'<div class="rank"><b>#'+(i+1)+'</b><span>'+U.esc(x.name)+'</span><strong>'+x.score+'</strong></div>').join(''):'<div class="small">יופיע אחרי השאלה הראשונה.</div>';
+}
+function saveHost(){if(!code)return;localStorage.setItem('dietKahootHostState',JSON.stringify({code,players,scores,qIndex,phase,currentOrder}));}
+function clearTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function makeRoom(){
+  clearTimer(); if(channel) sb.removeChannel(channel);
+  code=U.roomCode();players={};scores={};answers={};qIndex=-1;phase='lobby';currentOrder=shuffle(QUESTIONS.map((_,i)=>i));
+  connectRoom(); saveHost();
+}
+function connectRoom(){
+  setView('lobby');$('roomCode').textContent=code;$('joinLink').textContent=joinUrl();$('copyLink').disabled=false;$('startGame').disabled=true;$('nextBtn').disabled=true;$('revealBtn').disabled=true;
+  $('qr').innerHTML=''; if(window.QRCode)new QRCode($('qr'),{text:joinUrl(),width:160,height:160});
+  channel=sb.channel(U.topic(code),{config:{broadcast:{ack:true,self:true},presence:{key:'host-'+hostId},private:false}})
+    .on('presence',{event:'sync'},syncPlayers)
+    .on('broadcast',{event:'answer'},({payload})=>handleAnswer(payload))
+    .on('broadcast',{event:'join'},()=>sendState())
+    .on('broadcast',{event:'state_request'},()=>sendState())
+    .subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({role:'host',hostId,room:code,onlineAt:new Date().toISOString()});sendState();}});
+}
+function sendState(){
+  if(!channel)return;
+  if(phase==='lobby')broadcast('state',{phase:'lobby',room:code});
+  else if(phase==='question'){const q=currentQ();broadcast('question',{phase:'question',room:code,qIndex,question:publicQuestion(q),endsAt});}
+  else if(phase==='reveal')sendReveal();
+  else if(phase==='finished')broadcast('finished',{leaderboard:U.leaderboard(scores,players)});
+}
+function startQuestion(nextIndex){
+  clearTimer();locked=false;answers={};qIndex=nextIndex;phase='question';const q=currentQ();endsAt=Date.now()+q.t*1000;
+  setView('questionView');$('qCounter').textContent='שאלה '+(qIndex+1)+' מתוך '+QUESTIONS.length;$('questionText').textContent=q.q;$('answers').innerHTML=q.a.map((x,i)=>'<div class="ans a'+i+'"><span class="letter">'+['A','B','C','D'][i]+'</span><span>'+U.esc(x)+'</span></div>').join('');$('answerCount').textContent='0';$('revealBtn').disabled=false;$('nextBtn').disabled=true;
+  broadcast('question',{phase:'question',room:code,qIndex,question:publicQuestion(q),endsAt}); runTimer(q.t);saveHost();
+}
+function runTimer(total){
+  clearTimer();const draw=()=>{const left=Math.max(0,Math.ceil((endsAt-Date.now())/1000));$('timer').textContent=left;$('timeBar').style.width=Math.max(0,(endsAt-Date.now())/(total*1000)*100)+'%';if(left<=0)reveal();};draw();timerId=setInterval(draw,200);
+}
+function handleAnswer(p){
+  if(phase!=='question'||locked||!p||p.qIndex!==qIndex||!players[p.playerId]||answers[p.playerId])return;
+  answers[p.playerId]={choice:Number(p.choice),receivedAt:Date.now(),name:players[p.playerId].name};$('answerCount').textContent=Object.keys(answers).length;
+  if(Object.keys(players).length>0 && Object.keys(answers).length>=Object.keys(players).length) setTimeout(()=>reveal(),350);
+}
+function reveal(){
+  if(phase!=='question'||locked)return;locked=true;clearTimer();phase='reveal';const q=currentQ();const perQ={};const dist=[0,0,0,0];
+  Object.entries(answers).forEach(([id,a])=>{dist[a.choice]=(dist[a.choice]||0)+1;let pts=0;if(a.choice===q.c){const speed=Math.max(0,Math.min(1,(endsAt-a.receivedAt)/(q.t*1000)));pts=500+Math.round(speed*500);scores[id]=(scores[id]||0)+pts;}perQ[id]=pts;});
+  setView('revealView');$('revealCounter').textContent='שאלה '+(qIndex+1)+' מתוך '+QUESTIONS.length;$('revealQuestion').textContent=q.q;$('revealAnswers').innerHTML=q.a.map((x,i)=>'<div class="ans a'+i+'" style="'+(i===q.c?'outline:6px solid #22c55e;box-shadow:0 0 0 3px #fff inset':'opacity:.72')+'"><span class="letter">'+['A','B','C','D'][i]+'</span><span>'+U.esc(x)+'</span></div>').join('');$('explanation').textContent=q.e;$('distribution').innerHTML=dist.map((n,i)=>'<div>'+['A','B','C','D'][i]+': '+n+'</div>').join('');$('revealBtn').disabled=true;$('nextBtn').disabled=false;renderPlayers();saveHost();
+  const leaderboard=U.leaderboard(scores,players);broadcast('reveal',{phase:'reveal',qIndex,correct:q.c,explanation:q.e,distribution:dist,leaderboard,points:perQ,question:publicQuestion(q)});
+}
+function sendReveal(){const q=currentQ();const dist=[0,0,0,0];Object.values(answers).forEach(a=>dist[a.choice]=(dist[a.choice]||0)+1);broadcast('reveal',{phase:'reveal',qIndex,correct:q.c,explanation:q.e,distribution:dist,leaderboard:U.leaderboard(scores,players),points:{},question:publicQuestion(q)});}
+function finish(){clearTimer();phase='finished';setView('finalView');const l=U.leaderboard(scores,players);const top=l.slice(0,3);$('podium').innerHTML=[top[1],top[0],top[2]].map((x,i)=>x?'<div class="pod"><div>'+(i===1?'🥇':i===0?'🥈':'🥉')+'</div><b>'+U.esc(x.name)+'</b><div>'+x.score+'</div></div>':'<div></div>').join('');$('nextBtn').disabled=true;renderLeaderboard();broadcast('finished',{leaderboard:l});saveHost();}
+$('newRoom').onclick=makeRoom;
+$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copyLink').textContent='הועתק ✓';setTimeout(()=>$('copyLink').textContent='העתק קישור לתלמידים',1200);}catch(e){prompt('העתק את הקישור:',joinUrl());}};
+$('startGame').onclick=()=>{if(phase==='lobby')startQuestion(0);};
+$('revealBtn').onclick=reveal;
+$('nextBtn').onclick=()=>{if(phase!=='reveal')return;if(qIndex>=QUESTIONS.length-1)finish();else startQuestion(qIndex+1);};
+window.addEventListener('beforeunload',saveHost);
+</script>
+</body></html>
