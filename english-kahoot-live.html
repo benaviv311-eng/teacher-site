@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Kahoot Live — Lesson 8</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#182034}.app{max-width:1180px;margin:auto;padding:16px 14px 90px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.back{background:#fff;border:1px solid #e0e6ef;border-radius:12px;padding:10px 14px;text-decoration:none;color:#182034;font-weight:800}.hero{margin-top:14px;background:linear-gradient(135deg,#173b78,#2869d8);color:#fff;border-radius:26px;padding:24px;box-shadow:0 14px 34px #1d4ed822}.hero h1{margin:0 0 7px;font-size:clamp(31px,6vw,50px)}.hero p{margin:0;opacity:.95}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:900;cursor:pointer}.btn.white{background:#fff;color:#173b78}.btn.ghost{background:#ffffff18;color:#fff;border:1px solid #ffffff48}.grid{display:grid;grid-template-columns:1.45fr .55fr;gap:14px;margin-top:14px}.card{background:#fff;border:1px solid #e5eaf2;border-radius:22px;padding:20px;box-shadow:0 6px 22px #14213d0b}.room{display:grid;grid-template-columns:1fr 190px;gap:16px;align-items:center}.code{font-size:clamp(48px,10vw,86px);font-weight:1000;letter-spacing:8px;color:#173b78}.joinlink{direction:ltr;text-align:left;background:#f7f9fd;border:1px solid #e0e6ef;border-radius:12px;padding:10px;font-size:13px;word-break:break-all}.qr{background:#fff;border-radius:14px;padding:8px;display:grid;place-items:center;min-height:170px}.players h2{margin:0 0 10px}.playerlist{display:grid;gap:8px;max-height:490px;overflow:auto}.player{display:flex;justify-content:space-between;gap:10px;background:#f8f9fc;border:1px solid #e6e9f0;border-radius:12px;padding:10px 12px}.pill{background:#eaf2ff;color:#173b78;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:900}.hidden{display:none!important}.qnum{font-weight:900;color:#6b7280}.context{background:#eef5ff;border:1px solid #c7daf8;border-radius:14px;padding:12px 14px;margin:12px 0;line-height:1.55;font-size:15px}.question{font-size:clamp(26px,4vw,38px);font-weight:1000;line-height:1.35;margin:10px 0 18px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ans{border-radius:18px;padding:18px;min-height:90px;color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;gap:10px}.a0{background:#e21b3c}.a1{background:#1368ce}.a2{background:#d89e00}.a3{background:#26890c}.letter{background:#ffffff25;border-radius:9px;padding:5px 8px}.statusrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.timer{font-size:34px;font-weight:1000;color:#173b78}.progress{height:9px;background:#edf1f6;border-radius:999px;overflow:hidden;margin:11px 0 0}.progress span{display:block;height:100%;background:#2869d8}.feedback{background:#f7faff;border:1px solid #d9e6fb;border-radius:16px;padding:15px;margin-top:14px}.feedback h3{margin:0 0 5px}.leader{display:grid;gap:8px}.rank{display:grid;grid-template-columns:42px 1fr auto;gap:9px;align-items:center;padding:10px;border-bottom:1px solid #edf0f4}.rank b{font-size:18px}.dist{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.dist div{border-radius:12px;padding:10px;text-align:center;background:#f5f7fb;font-weight:900}.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:10px;margin:18px 0}.pod{border-radius:16px 16px 0 0;padding:14px;text-align:center;background:#eaf2ff}.pod:nth-child(2){min-height:155px;background:#fef3c7}.pod:nth-child(1){min-height:125px}.pod:nth-child(3){min-height:105px}.small{font-size:12px;color:#6b7280}@media(max-width:850px){.grid{grid-template-columns:1fr}.room{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.dist{grid-template-columns:1fr 1fr}.qr{display:none}.code{font-size:58px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><strong>☀️ Beit Or · English</strong><a class="back" href="english.html">← Back</a></div>
+  <section class="hero">
+    <h1>🎯 English Kahoot Live — Lesson 8</h1>
+    <p>20 questions · Vocabulary · Word Bank · Reading · Speed scoring · Live leaderboard</p>
+    <div class="toolbar">
+      <button class="btn white" id="newRoom">New Room</button>
+      <button class="btn ghost" id="copyLink" disabled>Copy Student Link</button>
+      <button class="btn ghost" id="startGame" disabled>Start Game</button>
+      <button class="btn ghost" id="revealBtn" disabled>Reveal Answer</button>
+      <button class="btn ghost" id="nextBtn" disabled>Next Question</button>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <div id="emptyState"><h2>Open a room to begin</h2><p>A room code, QR code and student link will appear here.</p></div>
+
+      <div id="lobby" class="hidden">
+        <div class="room">
+          <div>
+            <div class="small">ROOM CODE</div>
+            <div class="code" id="roomCode">------</div>
+            <div class="joinlink" id="joinLink"></div>
+            <p><b>Waiting for students...</b></p>
+          </div>
+          <div class="qr" id="qr"></div>
+        </div>
+      </div>
+
+      <div id="questionView" class="hidden">
+        <div class="statusrow"><span class="qnum" id="qCounter"></span><span>Answers: <b id="answerCount">0</b> / <b id="playerCountQ">0</b></span><span class="timer" id="timer">20</span></div>
+        <div class="progress"><span id="timeBar" style="width:100%"></span></div>
+        <div class="context hidden" id="contextBox"></div>
+        <div class="question" id="questionText"></div>
+        <div class="answers" id="answers"></div>
+      </div>
+
+      <div id="revealView" class="hidden">
+        <div class="qnum" id="revealCounter"></div>
+        <div class="context hidden" id="revealContext"></div>
+        <div class="question" id="revealQuestion"></div>
+        <div class="answers" id="revealAnswers"></div>
+        <div class="feedback"><h3>Why?</h3><div id="explanation"></div></div>
+        <div class="dist" id="distribution"></div>
+      </div>
+
+      <div id="finalView" class="hidden">
+        <h2>🏆 Game Complete</h2>
+        <div class="podium" id="podium"></div>
+        <div class="feedback">Open a new room to play again with a new question order.</div>
+      </div>
+    </section>
+
+    <aside class="card players">
+      <h2>Players <span class="pill" id="playerCount">0</span></h2>
+      <div class="playerlist" id="playerList"><div class="small">No players yet.</div></div>
+      <hr style="border:0;border-top:1px solid #edf0f4;margin:18px 0">
+      <h2>Leaderboard</h2>
+      <div class="leader" id="leaderboard"><div class="small">Scores appear after question 1.</div></div>
+    </aside>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="english-kahoot-live-common.js"></script>
+<script>
+const QUESTIONS=[
+{q:'What does VOLUNTEER mean?',a:['Work only for money','Help without being paid','Travel alone','Speak quietly'],c:1,t:18,e:'A volunteer helps or works without being paid.'},
+{q:'Which word means “the opposite of safe”?',a:['Dangerous','Friendly','Careful','Ordinary'],c:0,t:18,e:'Dangerous means something may cause harm or is not safe.'},
+{q:'Which word means “much more than tired”?',a:['Surprised','Exhausted','Polite','Nearby'],c:1,t:18,e:'Exhausted means extremely tired.'},
+{q:'“I did not expect that!” Which adjective fits best?',a:['Surprised','Patient','Dangerous','Friendly'],c:0,t:18,e:'Surprised describes the feeling after something unexpected happens.'},
+{q:'Which word means “an exciting experience or journey”?',a:['Decision','Adventure','Schedule','Postcard'],c:1,t:18,e:'An adventure is an exciting experience or journey.'},
+{q:'Which word means “a choice you make”?',a:['Decision','Donation','Shelter','Trunk'],c:0,t:18,e:'A decision is a choice you make after thinking about options.'},
+{q:'What does WHISPER mean?',a:['Speak very loudly','Speak very quietly','Run quickly','Write carefully'],c:1,t:18,e:'To whisper means to speak very quietly.'},
+{q:'Which animal has long jaws, sharp teeth and a powerful tail?',a:['Giraffe','Rabbit','Crocodile','Elephant'],c:2,t:18,e:'A crocodile is a large reptile with strong jaws and a powerful tail.'},
+{q:'Which verb means “find or learn something new”?',a:['Protect','Discover','Refuse','Borrow'],c:1,t:18,e:'Discover means to find or learn something new.'},
+{q:'A helmet helps ______ your head during a fall.',a:['discover','protect','whisper','expect'],c:1,t:18,e:'Protect means to keep someone or something safe.'},
+
+{q:'The class created a weekend ______ so everyone knew when to help.',a:['schedule','postcard','trunk','shelter'],c:0,t:20,e:'A schedule shows when activities happen.'},
+{q:'They collected food, blankets, toys and other ______ for the animals.',a:['supplies','decisions','adventures','postcards'],c:0,t:20,e:'Supplies are useful items or materials needed for a task.'},
+{q:'The class received more ______ than anyone predicted.',a:['donations','trunks','schedules','whispers'],c:0,t:20,e:'Donations are things or money that people give to help.'},
+{q:'An elephant can use its ______ to drink and spray water.',a:['postcard','trunk','shelter','schedule'],c:1,t:20,e:'An elephant uses its trunk to drink, smell, pick things up and spray water.'},
+{q:'Tom wanted the lions first, but they visited the monkeys ______.',a:['nearby','friendly','instead','expected'],c:2,t:20,e:'Instead means they did the other choice rather than the first plan.'},
+
+{ctx:'Maya does not play with Max as soon as she gets home. Her homework comes first, and only after that do they spend time together in the garden.',q:'What happens before Maya plays with Max in the garden?',a:['She does her homework','She goes to the zoo','She sleeps','She buys a postcard'],c:0,t:28,e:'The passage says her homework comes first.'},
+{ctx:'The park is close enough for Maya to walk there with Max.',q:'What can we understand about the park?',a:['It is far away','Maya can walk there','It is inside the school','Max cannot go there'],c:1,t:28,e:'“Close enough to walk” means the park is within walking distance.'},
+{ctx:'Her homework comes first, and only after that do they spend time together in the garden.',q:'What does “only after that” refer to?',a:['After school ends','After homework is finished','After Friday ends','After Max eats'],c:1,t:28,e:'“That” refers to finishing homework.'},
+{ctx:'An elephant sprayed Tom’s brother with water. The wind was cold, so Tom gave him his jacket.',q:'Why did Tom’s brother need the jacket?',a:['He was wet and cold','He forgot his clothes','He wanted to buy it','The zoo gave it to him'],c:0,t:28,e:'He was wet from the elephant and the wind was cold.'},
+{ctx:'They arrived at 10:00. They visited the monkeys before lunch, ate near the elephants at noon, saw the lions later, and bought a giraffe postcard before going home.',q:'Which order is correct?',a:['Arrive → monkeys → lunch → lions → postcard','Monkeys → arrive → postcard → lunch → lions','Lunch → arrive → monkeys → postcard → lions','Arrive → lions → monkeys → lunch → postcard'],c:0,t:32,e:'The correct timeline is arrival, monkeys, lunch, lions, then the postcard.'}
+];
+
+const cfg=window.ENGLISH_KAHOOT_LIVE_CONFIG,U=window.EnglishKahootLive;
+const sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey);
+const hostId=sessionStorage.getItem('englishKahootHostId')||U.id();sessionStorage.setItem('englishKahootHostId',hostId);
+let channel=null,code=null,players={},scores={},answers={},qIndex=-1,phase='idle',endsAt=0,timerId=null,locked=false,currentOrder=[];
+
+const $=id=>document.getElementById(id);
+function setView(id){['emptyState','lobby','questionView','revealView','finalView'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');}
+function joinUrl(){const u=new URL('english-kahoot-join.html',location.href);u.searchParams.set('room',code);return u.href;}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function currentQ(){return QUESTIONS[currentOrder[qIndex]];}
+function broadcast(event,payload){if(channel)return channel.send({type:'broadcast',event,payload});}
+function publicQuestion(q){return {q:q.q,a:q.a,t:q.t,ctx:q.ctx||''};}
+function syncPlayers(){
+  if(!channel)return;
+  const st=channel.presenceState(),seen={};
+  Object.values(st).flat().forEach(p=>{if(p.role==='student'&&p.playerId&&p.name)seen[p.playerId]={name:p.name};});
+  players={...players,...seen};
+  Object.keys(players).forEach(id=>{if(!seen[id]&&phase==='lobby')delete players[id];});
+  Object.keys(players).forEach(id=>{if(scores[id]==null)scores[id]=0;});
+  renderPlayers();
+}
+function renderPlayers(){
+  const list=Object.entries(players);$('playerCount').textContent=list.length;$('playerCountQ').textContent=list.length;
+  $('playerList').innerHTML=list.length?list.map(([id,p])=>'<div class="player"><b>'+U.esc(p.name)+'</b><span class="pill">'+(scores[id]||0)+'</span></div>').join(''):'<div class="small">No players yet.</div>';
+  renderLeaderboard();$('startGame').disabled=!code||list.length===0||phase!=='lobby';
+}
+function renderLeaderboard(){
+  const l=U.leaderboard(scores,players);
+  $('leaderboard').innerHTML=l.length?l.slice(0,10).map((x,i)=>'<div class="rank"><b>#'+(i+1)+'</b><span>'+U.esc(x.name)+'</span><strong>'+x.score+'</strong></div>').join(''):'<div class="small">Scores appear after question 1.</div>';
+}
+function clearTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function makeRoom(){
+  clearTimer();if(channel)sb.removeChannel(channel);
+  code=U.roomCode();players={};scores={};answers={};qIndex=-1;phase='lobby';currentOrder=shuffle(QUESTIONS.map((_,i)=>i));
+  connectRoom();
+}
+function connectRoom(){
+  setView('lobby');$('roomCode').textContent=code;$('joinLink').textContent=joinUrl();$('copyLink').disabled=false;$('startGame').disabled=true;$('nextBtn').disabled=true;$('revealBtn').disabled=true;
+  $('qr').innerHTML='';if(window.QRCode)new QRCode($('qr'),{text:joinUrl(),width:160,height:160});
+  channel=sb.channel(U.topic(code),{config:{broadcast:{ack:true,self:true},presence:{key:'host-'+hostId},private:false}})
+    .on('presence',{event:'sync'},syncPlayers)
+    .on('broadcast',{event:'answer'},({payload})=>handleAnswer(payload))
+    .on('broadcast',{event:'join'},()=>sendState())
+    .on('broadcast',{event:'state_request'},()=>sendState())
+    .subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({role:'host',hostId,room:code,onlineAt:new Date().toISOString()});sendState();}});
+}
+function sendState(){
+  if(!channel)return;
+  if(phase==='lobby')broadcast('state',{phase:'lobby',room:code});
+  else if(phase==='question'){const q=currentQ();broadcast('question',{phase:'question',room:code,qIndex,question:publicQuestion(q),endsAt});}
+  else if(phase==='reveal')sendReveal();
+  else if(phase==='finished')broadcast('finished',{leaderboard:U.leaderboard(scores,players)});
+}
+function startQuestion(nextIndex){
+  clearTimer();locked=false;answers={};qIndex=nextIndex;phase='question';const q=currentQ();endsAt=Date.now()+q.t*1000;
+  setView('questionView');$('qCounter').textContent='Question '+(qIndex+1)+' of '+QUESTIONS.length;$('questionText').textContent=q.q;
+  if(q.ctx){$('contextBox').textContent=q.ctx;$('contextBox').classList.remove('hidden');}else $('contextBox').classList.add('hidden');
+  $('answers').innerHTML=q.a.map((x,i)=>'<div class="ans a'+i+'"><span class="letter">'+['A','B','C','D'][i]+'</span><span>'+U.esc(x)+'</span></div>').join('');
+  $('answerCount').textContent='0';$('revealBtn').disabled=false;$('nextBtn').disabled=true;
+  broadcast('question',{phase:'question',room:code,qIndex,question:publicQuestion(q),endsAt});runTimer(q.t);
+}
+function runTimer(total){
+  clearTimer();const draw=()=>{const left=Math.max(0,Math.ceil((endsAt-Date.now())/1000));$('timer').textContent=left;$('timeBar').style.width=Math.max(0,(endsAt-Date.now())/(total*1000)*100)+'%';if(left<=0)reveal();};draw();timerId=setInterval(draw,200);
+}
+function handleAnswer(p){
+  if(phase!=='question'||locked||!p||p.qIndex!==qIndex||!players[p.playerId]||answers[p.playerId])return;
+  answers[p.playerId]={choice:Number(p.choice),receivedAt:Date.now(),name:players[p.playerId].name};$('answerCount').textContent=Object.keys(answers).length;
+  if(Object.keys(players).length>0&&Object.keys(answers).length>=Object.keys(players).length)setTimeout(()=>reveal(),350);
+}
+function reveal(){
+  if(phase!=='question'||locked)return;locked=true;clearTimer();phase='reveal';const q=currentQ();const perQ={};const dist=[0,0,0,0];
+  Object.entries(answers).forEach(([id,a])=>{dist[a.choice]=(dist[a.choice]||0)+1;let pts=0;if(a.choice===q.c){const speed=Math.max(0,Math.min(1,(endsAt-a.receivedAt)/(q.t*1000)));pts=500+Math.round(speed*500);scores[id]=(scores[id]||0)+pts;}perQ[id]=pts;});
+  setView('revealView');$('revealCounter').textContent='Question '+(qIndex+1)+' of '+QUESTIONS.length;$('revealQuestion').textContent=q.q;
+  if(q.ctx){$('revealContext').textContent=q.ctx;$('revealContext').classList.remove('hidden');}else $('revealContext').classList.add('hidden');
+  $('revealAnswers').innerHTML=q.a.map((x,i)=>'<div class="ans a'+i+'" style="'+(i===q.c?'outline:6px solid #22c55e;box-shadow:0 0 0 3px #fff inset':'opacity:.72')+'"><span class="letter">'+['A','B','C','D'][i]+'</span><span>'+U.esc(x)+'</span></div>').join('');
+  $('explanation').textContent=q.e;$('distribution').innerHTML=dist.map((n,i)=>'<div>'+['A','B','C','D'][i]+': '+n+'</div>').join('');$('revealBtn').disabled=true;$('nextBtn').disabled=false;renderPlayers();
+  broadcast('reveal',{phase:'reveal',qIndex,correct:q.c,explanation:q.e,distribution:dist,leaderboard:U.leaderboard(scores,players),points:perQ,question:publicQuestion(q)});
+}
+function sendReveal(){const q=currentQ();const dist=[0,0,0,0];Object.values(answers).forEach(a=>dist[a.choice]=(dist[a.choice]||0)+1);broadcast('reveal',{phase:'reveal',qIndex,correct:q.c,explanation:q.e,distribution:dist,leaderboard:U.leaderboard(scores,players),points:{},question:publicQuestion(q)});}
+function finish(){clearTimer();phase='finished';setView('finalView');const l=U.leaderboard(scores,players),top=l.slice(0,3);$('podium').innerHTML=[top[1],top[0],top[2]].map((x,i)=>x?'<div class="pod"><div>'+(i===1?'🥇':i===0?'🥈':'🥉')+'</div><b>'+U.esc(x.name)+'</b><div>'+x.score+'</div></div>':'<div></div>').join('');$('nextBtn').disabled=true;renderLeaderboard();broadcast('finished',{leaderboard:l});}
+$('newRoom').onclick=makeRoom;
+$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copyLink').textContent='Copied ✓';setTimeout(()=>$('copyLink').textContent='Copy Student Link',1200);}catch(e){prompt('Copy this link:',joinUrl());}};
+$('startGame').onclick=()=>{if(phase==='lobby')startQuestion(0);};
+$('revealBtn').onclick=reveal;
+$('nextBtn').onclick=()=>{if(phase!=='reveal')return;if(qIndex>=QUESTIONS.length-1)finish();else startQuestion(qIndex+1);};
+</script>
+</body></html>
