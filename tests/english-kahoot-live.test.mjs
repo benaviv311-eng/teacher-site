@@ -28,3 +28,23 @@ test('English live Kahoot stays linked from lesson 8 and the English library', a
   assert.match(lesson, /english-kahoot-live\.html/);
   assert.match(library, /english-kahoot-live\.html/);
 });
+
+
+test('English Kahoot exposes generator controls for categories, question types, count, difficulty and time', async () => {
+  const html = await read('english-kahoot-live.html');
+  for (const id of ['builderView','categoryChoices','typeChoices','questionCount','difficultySelect','timeSelect','createGame']) {
+    assert.match(html, new RegExp(`id=["']${id}["']`));
+  }
+  for (const category of ['Animals','Food','School','Sports','Jobs','Personality','Family','Home','Travel','Weather']) {
+    assert.match(html, new RegExp(category));
+  }
+});
+
+test('English Kahoot generator supports multiple reusable question types', async () => {
+  const html = await read('english-kahoot-live.html');
+  for (const type of ['Complete the Sentence','Translation','Opposites','Semantic Field','English Definition','Spelling','Word Category','Part of Speech']) {
+    assert.match(html, new RegExp(type));
+  }
+  assert.match(html, /function generateQuestionPool/);
+  assert.match(html, /function buildGeneratedDeck/);
+});
