@@ -48,3 +48,27 @@ test('English Kahoot generator supports multiple reusable question types', async
   assert.match(html, /function generateQuestionPool/);
   assert.match(html, /function buildGeneratedDeck/);
 });
+
+
+test('English Kahoot supports automatic topic mode from free text', async () => {
+  const [html, generator] = await Promise.all([
+    read('english-kahoot-live.html'),
+    read('english-kahoot-generator.js')
+  ]);
+  for (const id of ['autoTopic','autoBuildTopic','autoTopicMsg']) {
+    assert.match(html, new RegExp(`id=["']${id}["']`));
+  }
+  assert.match(generator, /function resolveTopicPrompt/);
+  assert.match(generator, /פעלים/);
+  assert.match(generator, /verbs/);
+  assert.match(generator, /adjectives/);
+  assert.match(generator, /Animals/);
+});
+
+test('Automatic topic mode can filter by part of speech and category', async () => {
+  const generator = await read('english-kahoot-generator.js');
+  assert.match(generator, /wordFilter/);
+  assert.match(generator, /pos===/);
+  assert.match(generator, /category===/);
+  assert.match(generator, /recommendedTypes/);
+});
