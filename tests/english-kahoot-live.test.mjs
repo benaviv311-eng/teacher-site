@@ -69,6 +69,6 @@ test('Automatic topic mode can filter by part of speech and category', async () 
   const generator = await read('english-kahoot-generator.js');
   assert.match(generator, /wordFilter/);
   assert.match(generator, /pos===/);
-  assert.match(generator, /category===/);
+  assert.match(generator, /categories\.includes/);
   assert.match(generator, /recommendedTypes/);
 });
