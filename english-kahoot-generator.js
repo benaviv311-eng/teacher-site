@@ -20,6 +20,9 @@ const WORDS = [
   {word:'library',he:'ספרייה',category:'School',pos:'noun',level:2,definition:'A place where people can read or borrow books.',sentence:'We went to the ___ to find a book.'},
   {word:'schedule',he:'לוח זמנים',category:'School',pos:'noun',level:2,definition:'A plan that shows times and activities.',sentence:'Check the ___ to see when English starts.'},
   {word:'exam',he:'מבחן',category:'School',pos:'noun',level:2,definition:'A test of what you know.',sentence:'We studied hard for the ___.'},
+  {word:'study',he:'ללמוד',category:'School',pos:'verb',level:1,definition:'To spend time learning about a subject.',sentence:'I ___ English before the test.'},
+  {word:'read',he:'לקרוא',category:'School',pos:'verb',level:1,definition:'To look at and understand written words.',sentence:'We ___ a short story in class.'},
+  {word:'write',he:'לכתוב',category:'School',pos:'verb',level:1,definition:'To make words or sentences with letters.',sentence:'Please ___ your answer in the notebook.'},
 
   {word:'volleyball',he:'כדורעף',category:'Sports',pos:'noun',level:1,definition:'A sport where teams hit a ball over a net.',sentence:'We play ___ in the gym.'},
   {word:'coach',he:'מאמן',category:'Sports',pos:'noun',level:1,definition:'A person who trains athletes or a team.',sentence:'The ___ showed us a new exercise.'},
@@ -27,6 +30,9 @@ const WORDS = [
   {word:'serve',he:'להגיש',category:'Sports',pos:'verb',level:2,definition:'To start a point by hitting the ball into play.',sentence:'The player will ___ from behind the line.'},
   {word:'jump',he:'לקפוץ',category:'Sports',pos:'verb',level:1,definition:'To push yourself off the ground.',sentence:'You need to ___ to reach the ball.'},
   {word:'exhausted',he:'מותש',category:'Sports',pos:'adjective',level:2,definition:'Extremely tired.',sentence:'After the long match, I felt ___.'},
+  {word:'run',he:'לרוץ',category:'Sports',pos:'verb',level:1,definition:'To move quickly on foot.',sentence:'We ___ around the court to warm up.'},
+  {word:'swim',he:'לשחות',category:'Sports',pos:'verb',level:1,definition:'To move through water using your body.',sentence:'They ___ in the pool every Friday.'},
+  {word:'play',he:'לשחק',category:'Sports',pos:'verb',level:1,definition:'To take part in a game or sport.',sentence:'We ___ volleyball after school.'},
 
   {word:'doctor',he:'רופא',category:'Jobs',pos:'noun',level:1,definition:'A person who treats sick or injured people.',sentence:'The ___ checked my arm.'},
   {word:'chef',he:'שף',category:'Jobs',pos:'noun',level:1,definition:'A professional cook.',sentence:'The ___ prepared dinner in the restaurant.'},
@@ -55,6 +61,9 @@ const WORDS = [
   {word:'mirror',he:'מראה',category:'Home',pos:'noun',level:1,definition:'A surface that shows your reflection.',sentence:'I looked in the ___ before leaving.'},
   {word:'blanket',he:'שמיכה',category:'Home',pos:'noun',level:2,definition:'A warm covering used on a bed.',sentence:'I used a ___ because the room was cold.'},
   {word:'shelf',he:'מדף',category:'Home',pos:'noun',level:2,definition:'A flat surface used to hold objects.',sentence:'The books are on the ___.'},
+  {word:'cook',he:'לבשל',category:'Home',pos:'verb',level:1,definition:'To prepare food using heat.',sentence:'We ___ dinner in the kitchen.'},
+  {word:'sleep',he:'לישון',category:'Home',pos:'verb',level:1,definition:'To rest with your eyes closed.',sentence:'I usually ___ eight hours at night.'},
+  {word:'clean',he:'לנקות',category:'Home',pos:'verb',level:1,definition:'To remove dirt and make something tidy.',sentence:'We ___ the room before guests arrive.'},
 
   {word:'airport',he:'שדה תעופה',category:'Travel',pos:'noun',level:1,definition:'A place where airplanes arrive and leave.',sentence:'We arrived at the ___ two hours before the flight.'},
   {word:'ticket',he:'כרטיס',category:'Travel',pos:'noun',level:1,definition:'A document that lets you travel or enter somewhere.',sentence:'I showed my ___ before getting on the train.'},
@@ -62,6 +71,9 @@ const WORDS = [
   {word:'passport',he:'דרכון',category:'Travel',pos:'noun',level:2,definition:'An official document used for international travel.',sentence:'Do not forget your ___ at the airport.'},
   {word:'postcard',he:'גלויה',category:'Travel',pos:'noun',level:2,definition:'A card sent or bought during a trip.',sentence:'Tom bought a giraffe ___ at the zoo.'},
   {word:'journey',he:'מסע',category:'Travel',pos:'noun',level:2,definition:'The act of traveling from one place to another.',sentence:'The long ___ took six hours.'},
+  {word:'travel',he:'לטייל / לנסוע',category:'Travel',pos:'verb',level:1,definition:'To go from one place to another.',sentence:'We ___ by train when we visit the city.'},
+  {word:'walk',he:'ללכת',category:'Travel',pos:'verb',level:1,definition:'To move on foot at a normal speed.',sentence:'We ___ from the hotel to the museum.'},
+  {word:'pack',he:'לארוז',category:'Travel',pos:'verb',level:2,definition:'To put things into a bag or suitcase for a trip.',sentence:'I ___ my clothes before the flight.'},
 
   {word:'sunny',he:'שמשי',category:'Weather',pos:'adjective',level:1,definition:'Bright with a lot of sunshine.',sentence:'It is ___ today, so we can go outside.',opposite:'cloudy'},
   {word:'cold',he:'קר',category:'Weather',pos:'adjective',level:1,definition:'Having a low temperature.',sentence:'The wind was very ___.',opposite:'hot'},
@@ -161,16 +173,70 @@ function makeQuestion(type,w,pool,time){
   }
   return null;
 }
+
+const CATEGORY_ALIASES = {
+  Animals:['animals','animal','חיות','בעלי חיים'],
+  Food:['food','foods','אוכל','מזון'],
+  School:['school','בית ספר','לימודים'],
+  Sports:['sports','sport','ספורט'],
+  Jobs:['jobs','job','professions','profession','מקצועות','מקצוע'],
+  Personality:['personality','traits','אופי','תכונות'],
+  Family:['family','משפחה'],
+  Home:['home','house','בית'],
+  Travel:['travel','trip','trips','טיול','טיולים','נסיעות'],
+  Weather:['weather','מזג אוויר']
+};
+const POS_ALIASES = {
+  verb:['verbs','verb','פעלים','פועל'],
+  noun:['nouns','noun','שמות עצם','שם עצם'],
+  adjective:['adjectives','adjective','תארים','שמות תואר','שם תואר']
+};
+function normalizeTopicPrompt(prompt){
+  return String(prompt||'').trim().toLowerCase().replace(/[־–—]/g,'-');
+}
+function wordFilter(words,config){
+  let out=[...words];
+  if(config.categories&&config.categories.length) out=out.filter(w=>config.categories.includes(w.category));
+  if(config.pos) out=out.filter(w=>w.pos===config.pos);
+  return out;
+}
+function resolveTopicPrompt(prompt){
+  const text=normalizeTopicPrompt(prompt);
+  if(!text)return null;
+  const categories=[];
+  for(const [category,aliases] of Object.entries(CATEGORY_ALIASES)){
+    if(aliases.some(alias=>text.includes(alias)))categories.push(category);
+  }
+  let pos=null;
+  for(const [key,aliases] of Object.entries(POS_ALIASES)){
+    if(aliases.some(alias=>text.includes(alias))){pos=key;break;}
+  }
+  if(!categories.length&&!pos)return null;
+  let recommendedTypes;
+  if(pos==='verb') recommendedTypes=['sentence','translation','definition','spelling','pos'];
+  else if(pos==='adjective') recommendedTypes=['sentence','translation','opposite','definition','spelling'];
+  else if(pos==='noun') recommendedTypes=['sentence','translation','semantic','definition','spelling'];
+  else recommendedTypes=['sentence','translation','semantic','definition','spelling','category'];
+  const preview=wordFilter(WORDS,{categories,pos});
+  return {
+    prompt:String(prompt).trim(),
+    categories,
+    pos,
+    recommendedTypes,
+    matchedWords:preview.length,
+    label:[pos?pos+'s':'',...categories].filter(Boolean).join(' · ')
+  };
+}
 function generateQuestionPool(config){
-  const cats=config.categories&&config.categories.length?config.categories:CATEGORIES;
   const types=config.types&&config.types.length?config.types:TYPES.slice(0,5).map(t=>t.key);
-  let pool=WORDS.filter(w=>cats.includes(w.category));
-  pool=difficultyWords(pool,config.difficulty||'mixed');
+  let targets=wordFilter(WORDS,config);
+  targets=difficultyWords(targets,config.difficulty||'mixed');
+  const distractorPool=difficultyWords(WORDS,config.difficulty||'mixed');
   const time=Number(config.time)||20;
   const out=[];
   for(const type of types){
-    for(const w of pool){
-      const q=makeQuestion(type,w,pool,time);
+    for(const w of targets){
+      const q=makeQuestion(type,w,distractorPool,time);
       if(q)out.push(q);
     }
   }
@@ -193,5 +259,5 @@ function buildGeneratedDeck(config){
   return shuffle(deck.slice(0,target));
 }
 
-window.EnglishKahootGenerator={WORDS,TYPES,CATEGORIES,generateQuestionPool,buildGeneratedDeck};
+window.EnglishKahootGenerator={WORDS,TYPES,CATEGORIES,wordFilter,resolveTopicPrompt,generateQuestionPool,buildGeneratedDeck};
 })();
