@@ -5,21 +5,47 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>English Kahoot Live — Lesson 8</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#182034}.app{max-width:1180px;margin:auto;padding:16px 14px 90px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.back{background:#fff;border:1px solid #e0e6ef;border-radius:12px;padding:10px 14px;text-decoration:none;color:#182034;font-weight:800}.hero{margin-top:14px;background:linear-gradient(135deg,#173b78,#2869d8);color:#fff;border-radius:26px;padding:24px;box-shadow:0 14px 34px #1d4ed822}.hero h1{margin:0 0 7px;font-size:clamp(31px,6vw,50px)}.hero p{margin:0;opacity:.95}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:900;cursor:pointer}.btn.white{background:#fff;color:#173b78}.btn.ghost{background:#ffffff18;color:#fff;border:1px solid #ffffff48}.grid{display:grid;grid-template-columns:1.45fr .55fr;gap:14px;margin-top:14px}.card{background:#fff;border:1px solid #e5eaf2;border-radius:22px;padding:20px;box-shadow:0 6px 22px #14213d0b}.room{display:grid;grid-template-columns:1fr 190px;gap:16px;align-items:center}.code{font-size:clamp(48px,10vw,86px);font-weight:1000;letter-spacing:8px;color:#173b78}.joinlink{direction:ltr;text-align:left;background:#f7f9fd;border:1px solid #e0e6ef;border-radius:12px;padding:10px;font-size:13px;word-break:break-all}.qr{background:#fff;border-radius:14px;padding:8px;display:grid;place-items:center;min-height:170px}.players h2{margin:0 0 10px}.playerlist{display:grid;gap:8px;max-height:490px;overflow:auto}.player{display:flex;justify-content:space-between;gap:10px;background:#f8f9fc;border:1px solid #e6e9f0;border-radius:12px;padding:10px 12px}.pill{background:#eaf2ff;color:#173b78;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:900}.hidden{display:none!important}.qnum{font-weight:900;color:#6b7280}.context{background:#eef5ff;border:1px solid #c7daf8;border-radius:14px;padding:12px 14px;margin:12px 0;line-height:1.55;font-size:15px}.question{font-size:clamp(26px,4vw,38px);font-weight:1000;line-height:1.35;margin:10px 0 18px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ans{border-radius:18px;padding:18px;min-height:90px;color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;gap:10px}.a0{background:#e21b3c}.a1{background:#1368ce}.a2{background:#d89e00}.a3{background:#26890c}.letter{background:#ffffff25;border-radius:9px;padding:5px 8px}.statusrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.timer{font-size:34px;font-weight:1000;color:#173b78}.progress{height:9px;background:#edf1f6;border-radius:999px;overflow:hidden;margin:11px 0 0}.progress span{display:block;height:100%;background:#2869d8}.feedback{background:#f7faff;border:1px solid #d9e6fb;border-radius:16px;padding:15px;margin-top:14px}.feedback h3{margin:0 0 5px}.leader{display:grid;gap:8px}.rank{display:grid;grid-template-columns:42px 1fr auto;gap:9px;align-items:center;padding:10px;border-bottom:1px solid #edf0f4}.rank b{font-size:18px}.dist{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.dist div{border-radius:12px;padding:10px;text-align:center;background:#f5f7fb;font-weight:900}.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:10px;margin:18px 0}.pod{border-radius:16px 16px 0 0;padding:14px;text-align:center;background:#eaf2ff}.pod:nth-child(2){min-height:155px;background:#fef3c7}.pod:nth-child(1){min-height:125px}.pod:nth-child(3){min-height:105px}.small{font-size:12px;color:#6b7280}@media(max-width:850px){.grid{grid-template-columns:1fr}.room{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.dist{grid-template-columns:1fr 1fr}.qr{display:none}.code{font-size:58px}}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#182034}.app{max-width:1180px;margin:auto;padding:16px 14px 90px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.back{background:#fff;border:1px solid #e0e6ef;border-radius:12px;padding:10px 14px;text-decoration:none;color:#182034;font-weight:800}.hero{margin-top:14px;background:linear-gradient(135deg,#173b78,#2869d8);color:#fff;border-radius:26px;padding:24px;box-shadow:0 14px 34px #1d4ed822}.hero h1{margin:0 0 7px;font-size:clamp(31px,6vw,50px)}.hero p{margin:0;opacity:.95}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:900;cursor:pointer}.btn.white{background:#fff;color:#173b78}.btn.ghost{background:#ffffff18;color:#fff;border:1px solid #ffffff48}.grid{display:grid;grid-template-columns:1.45fr .55fr;gap:14px;margin-top:14px}.card{background:#fff;border:1px solid #e5eaf2;border-radius:22px;padding:20px;box-shadow:0 6px 22px #14213d0b}.room{display:grid;grid-template-columns:1fr 190px;gap:16px;align-items:center}.code{font-size:clamp(48px,10vw,86px);font-weight:1000;letter-spacing:8px;color:#173b78}.joinlink{direction:ltr;text-align:left;background:#f7f9fd;border:1px solid #e0e6ef;border-radius:12px;padding:10px;font-size:13px;word-break:break-all}.qr{background:#fff;border-radius:14px;padding:8px;display:grid;place-items:center;min-height:170px}.players h2{margin:0 0 10px}.playerlist{display:grid;gap:8px;max-height:490px;overflow:auto}.player{display:flex;justify-content:space-between;gap:10px;background:#f8f9fc;border:1px solid #e6e9f0;border-radius:12px;padding:10px 12px}.pill{background:#eaf2ff;color:#173b78;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:900}.hidden{display:none!important}.qnum{font-weight:900;color:#6b7280}.context{background:#eef5ff;border:1px solid #c7daf8;border-radius:14px;padding:12px 14px;margin:12px 0;line-height:1.55;font-size:15px}.question{font-size:clamp(26px,4vw,38px);font-weight:1000;line-height:1.35;margin:10px 0 18px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ans{border-radius:18px;padding:18px;min-height:90px;color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;gap:10px}.a0{background:#e21b3c}.a1{background:#1368ce}.a2{background:#d89e00}.a3{background:#26890c}.letter{background:#ffffff25;border-radius:9px;padding:5px 8px}.statusrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.timer{font-size:34px;font-weight:1000;color:#173b78}.progress{height:9px;background:#edf1f6;border-radius:999px;overflow:hidden;margin:11px 0 0}.progress span{display:block;height:100%;background:#2869d8}.feedback{background:#f7faff;border:1px solid #d9e6fb;border-radius:16px;padding:15px;margin-top:14px}.feedback h3{margin:0 0 5px}.leader{display:grid;gap:8px}.rank{display:grid;grid-template-columns:42px 1fr auto;gap:9px;align-items:center;padding:10px;border-bottom:1px solid #edf0f4}.rank b{font-size:18px}.dist{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.dist div{border-radius:12px;padding:10px;text-align:center;background:#f5f7fb;font-weight:900}.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:10px;margin:18px 0}.pod{border-radius:16px 16px 0 0;padding:14px;text-align:center;background:#eaf2ff}.pod:nth-child(2){min-height:155px;background:#fef3c7}.pod:nth-child(1){min-height:125px}.pod:nth-child(3){min-height:105px}.small{font-size:12px;color:#6b7280}.builder{margin-top:14px}.builder h2{margin:0 0 6px}.builder p{margin:0 0 14px;color:#6b7280}.builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.builder-box{border:1px solid #e2e8f2;border-radius:18px;padding:15px;background:#fafcff}.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.choice{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e1e7f0;border-radius:12px;padding:9px;font-weight:800}.choice input{width:18px;height:18px}.settings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.setting label{display:block;font-size:12px;font-weight:900;color:#667085;margin-bottom:5px}.setting select{width:100%;border:1px solid #cfd8e6;border-radius:12px;padding:11px;background:#fff;font-weight:800}.builder-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px}.builder-note{font-size:13px;color:#526078}.builder-error{color:#a52a2a;font-weight:900}@media(max-width:850px){.builder-grid,.settings{grid-template-columns:1fr}.choice-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.room{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.dist{grid-template-columns:1fr 1fr}.qr{display:none}.code{font-size:58px}}
 </style>
 </head>
 <body>
 <main class="app">
   <div class="top"><strong>☀️ Beit Or · English</strong><a class="back" href="english.html">← Back</a></div>
   <section class="hero">
-    <h1>🎯 English Kahoot Live — Lesson 8</h1>
-    <p>20 questions · Complete the Sentence · Translation · Opposites · Semantic Field · English Definition</p>
+    <h1>🎯 English Kahoot Generator</h1>
+    <p>Choose categories, question types, difficulty and time — then open a live room for the class.</p>
     <div class="toolbar">
-      <button class="btn white" id="newRoom">New Room</button>
+      <button class="btn white" id="newRoom" disabled>New Room — Same Settings</button>
       <button class="btn ghost" id="copyLink" disabled>Copy Student Link</button>
       <button class="btn ghost" id="startGame" disabled>Start Game</button>
       <button class="btn ghost" id="revealBtn" disabled>Reveal Answer</button>
       <button class="btn ghost" id="nextBtn" disabled>Next Question</button>
+    </div>
+  </section>
+
+  <section class="card builder" id="builderView">
+    <h2>Build Your Game</h2>
+    <p>Select the content and question styles. The generator creates a new mixed deck every time.</p>
+    <div class="builder-grid">
+      <div class="builder-box">
+        <strong>Categories</strong>
+        <div class="choice-grid" id="categoryChoices"></div>
+      </div>
+      <div class="builder-box">
+        <strong>Question Types</strong>
+        <div class="choice-grid" id="typeChoices"></div>
+      </div>
+    </div>
+    <div class="settings">
+      <div class="setting"><label for="questionCount">QUESTIONS</label><select id="questionCount"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option><option>40</option></select></div>
+      <div class="setting"><label for="difficultySelect">DIFFICULTY</label><select id="difficultySelect"><option value="mixed" selected>Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div>
+      <div class="setting"><label for="timeSelect">TIME / QUESTION</label><select id="timeSelect"><option value="15">15 seconds</option><option value="20" selected>20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option></select></div>
+    </div>
+    <div class="builder-actions">
+      <button class="btn blue" id="createGame">CREATE LIVE GAME</button>
+      <button class="btn" id="selectAllCategories">All Categories</button>
+      <button class="btn" id="coreTypes">Core 5 Types</button>
+      <span class="builder-note" id="builderMsg">Default: all categories + the 5 core question types.</span>
     </div>
   </section>
 
@@ -76,6 +102,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="english-kahoot-live-common.js"></script>
+<script src="english-kahoot-generator.js"></script>
 <script>
 const QUESTIONS=[
 {type:'translation',d:1,q:'What is the Hebrew meaning of POSTCARD?',a:['גלויה','מזוודה','שמיכה','תרומה'],c:0,t:18,e:'POSTCARD = גלויה. It is a card you can send or buy during a trip.'},
@@ -106,7 +133,7 @@ const QUESTIONS=[
 const cfg=window.ENGLISH_KAHOOT_LIVE_CONFIG,U=window.EnglishKahootLive;
 const sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey);
 const hostId=sessionStorage.getItem('englishKahootHostId')||U.id();sessionStorage.setItem('englishKahootHostId',hostId);
-let channel=null,code=null,players={},scores={},answers={},qIndex=-1,phase='idle',endsAt=0,timerId=null,locked=false,currentDeck=[];
+let channel=null,code=null,players={},scores={},answers={},qIndex=-1,phase='idle',endsAt=0,timerId=null,locked=false,currentDeck=[],generatedConfig=null;
 
 const $=id=>document.getElementById(id);
 function setView(id){['emptyState','lobby','questionView','revealView','finalView'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');}
@@ -144,7 +171,20 @@ function renderLeaderboard(){
 function clearTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
 function makeRoom(){
   clearTimer();if(channel)sb.removeChannel(channel);
-  code=U.roomCode();players={};scores={};answers={};qIndex=-1;phase='lobby';currentDeck=buildDeck();
+  if(generatedConfig){
+    currentDeck=window.EnglishKahootGenerator.buildGeneratedDeck(generatedConfig);
+  }else{
+    currentDeck=buildDeck();
+  }
+  if(!currentDeck.length){
+    $('builderMsg').textContent='No questions can be built from this combination. Add another category or question type.';
+    $('builderMsg').className='builder-note builder-error';
+    return;
+  }
+  code=U.roomCode();players={};scores={};answers={};qIndex=-1;phase='lobby';
+  $('builderMsg').className='builder-note';
+  $('builderMsg').textContent=currentDeck.length+' questions ready.';
+  $('newRoom').disabled=false;
   connectRoom();
 }
 function connectRoom(){
@@ -166,7 +206,7 @@ function sendState(){
 }
 function startQuestion(nextIndex){
   clearTimer();locked=false;answers={};qIndex=nextIndex;phase='question';const q=currentQ();endsAt=Date.now()+q.t*1000;
-  setView('questionView');$('qCounter').textContent='Question '+(qIndex+1)+' of '+QUESTIONS.length;$('questionText').textContent=q.q;
+  setView('questionView');$('qCounter').textContent='Question '+(qIndex+1)+' of '+currentDeck.length;$('questionText').textContent=q.q;
   if(q.ctx){$('contextBox').textContent=q.ctx;$('contextBox').classList.remove('hidden');}else $('contextBox').classList.add('hidden');
   $('answers').innerHTML=q.a.map((x,i)=>'<div class="ans a'+i+'"><span class="letter">'+['A','B','C','D'][i]+'</span><span>'+U.esc(x)+'</span></div>').join('');
   $('answerCount').textContent='0';$('revealBtn').disabled=false;$('nextBtn').disabled=true;
@@ -183,7 +223,7 @@ function handleAnswer(p){
 function reveal(){
   if(phase!=='question'||locked)return;locked=true;clearTimer();phase='reveal';const q=currentQ();const perQ={};const dist=[0,0,0,0];
   Object.entries(answers).forEach(([id,a])=>{dist[a.choice]=(dist[a.choice]||0)+1;let pts=0;if(a.choice===q.c){const speed=Math.max(0,Math.min(1,(endsAt-a.receivedAt)/(q.t*1000)));pts=500+Math.round(speed*500);scores[id]=(scores[id]||0)+pts;}perQ[id]=pts;});
-  setView('revealView');$('revealCounter').textContent='Question '+(qIndex+1)+' of '+QUESTIONS.length;$('revealQuestion').textContent=q.q;
+  setView('revealView');$('revealCounter').textContent='Question '+(qIndex+1)+' of '+currentDeck.length;$('revealQuestion').textContent=q.q;
   if(q.ctx){$('revealContext').textContent=q.ctx;$('revealContext').classList.remove('hidden');}else $('revealContext').classList.add('hidden');
   $('revealAnswers').innerHTML=q.a.map((x,i)=>'<div class="ans a'+i+'" style="'+(i===q.c?'outline:6px solid #22c55e;box-shadow:0 0 0 3px #fff inset':'opacity:.72')+'"><span class="letter">'+['A','B','C','D'][i]+'</span><span>'+U.esc(x)+'</span></div>').join('');
   $('explanation').textContent=q.e;$('distribution').innerHTML=dist.map((n,i)=>'<div>'+['A','B','C','D'][i]+': '+n+'</div>').join('');$('revealBtn').disabled=true;$('nextBtn').disabled=false;renderPlayers();
@@ -191,10 +231,48 @@ function reveal(){
 }
 function sendReveal(){const q=currentQ();const dist=[0,0,0,0];Object.values(answers).forEach(a=>dist[a.choice]=(dist[a.choice]||0)+1);broadcast('reveal',{phase:'reveal',qIndex,correct:q.c,explanation:q.e,distribution:dist,leaderboard:U.leaderboard(scores,players),points:{},question:publicQuestion(q)});}
 function finish(){clearTimer();phase='finished';setView('finalView');const l=U.leaderboard(scores,players),top=l.slice(0,3);$('podium').innerHTML=[top[1],top[0],top[2]].map((x,i)=>x?'<div class="pod"><div>'+(i===1?'🥇':i===0?'🥈':'🥉')+'</div><b>'+U.esc(x.name)+'</b><div>'+x.score+'</div></div>':'<div></div>').join('');$('nextBtn').disabled=true;renderLeaderboard();broadcast('finished',{leaderboard:l});}
+function renderBuilder(){
+  const G=window.EnglishKahootGenerator;
+  $('categoryChoices').innerHTML=G.CATEGORIES.map(cat=>'<label class="choice"><input type="checkbox" name="kahootCategory" value="'+U.esc(cat)+'" checked> '+U.esc(cat)+'</label>').join('');
+  const core=new Set(['sentence','translation','opposite','semantic','definition']);
+  $('typeChoices').innerHTML=G.TYPES.map(t=>'<label class="choice"><input type="checkbox" name="kahootType" value="'+U.esc(t.key)+'" '+(core.has(t.key)?'checked':'')+'> '+U.esc(t.label)+'</label>').join('');
+}
+function selectedValues(name){return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(x=>x.value);}
+function readBuilderConfig(){
+  return {
+    categories:selectedValues('kahootCategory'),
+    types:selectedValues('kahootType'),
+    count:Number($('questionCount').value),
+    difficulty:$('difficultySelect').value,
+    time:Number($('timeSelect').value)
+  };
+}
+function createGeneratedGame(){
+  const config=readBuilderConfig();
+  if(!config.categories.length){$('builderMsg').textContent='Choose at least one category.';$('builderMsg').className='builder-note builder-error';return;}
+  if(!config.types.length){$('builderMsg').textContent='Choose at least one question type.';$('builderMsg').className='builder-note builder-error';return;}
+  generatedConfig=config;
+  localStorage.setItem('englishKahootGeneratorConfig',JSON.stringify(config));
+  makeRoom();
+}
+$('createGame').onclick=createGeneratedGame;
+$('selectAllCategories').onclick=()=>{document.querySelectorAll('input[name="kahootCategory"]').forEach(x=>x.checked=true);};
+$('coreTypes').onclick=()=>{const core=new Set(['sentence','translation','opposite','semantic','definition']);document.querySelectorAll('input[name="kahootType"]').forEach(x=>x.checked=core.has(x.value));};
+renderBuilder();
+try{
+  const saved=JSON.parse(localStorage.getItem('englishKahootGeneratorConfig'));
+  if(saved){
+    document.querySelectorAll('input[name="kahootCategory"]').forEach(x=>x.checked=(saved.categories||[]).includes(x.value));
+    document.querySelectorAll('input[name="kahootType"]').forEach(x=>x.checked=(saved.types||[]).includes(x.value));
+    if(saved.count)$('questionCount').value=String(saved.count);
+    if(saved.difficulty)$('difficultySelect').value=saved.difficulty;
+    if(saved.time)$('timeSelect').value=String(saved.time);
+  }
+}catch(e){}
 $('newRoom').onclick=makeRoom;
 $('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copyLink').textContent='Copied ✓';setTimeout(()=>$('copyLink').textContent='Copy Student Link',1200);}catch(e){prompt('Copy this link:',joinUrl());}};
 $('startGame').onclick=()=>{if(phase==='lobby')startQuestion(0);};
 $('revealBtn').onclick=reveal;
-$('nextBtn').onclick=()=>{if(phase!=='reveal')return;if(qIndex>=QUESTIONS.length-1)finish();else startQuestion(qIndex+1);};
+$('nextBtn').onclick=()=>{if(phase!=='reveal')return;if(qIndex>=currentDeck.length-1)finish();else startQuestion(qIndex+1);};
 </script>
 </body></html>
