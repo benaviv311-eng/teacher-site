@@ -3,24 +3,30 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
+const getQuestionBlock = (html) => html.slice(
+  html.indexOf('const QUESTIONS=['),
+  html.indexOf('];', html.indexOf('const QUESTIONS=['))
+);
 
-test('English live Kahoot has 20 questions split evenly across five question types', async () => {
+test('English live Kahoot keeps the original 20-question preset split evenly across five core types', async () => {
   const html = await read('english-kahoot-live.html');
-  assert.equal((html.match(/type:'sentence'/g) ?? []).length, 4);
-  assert.equal((html.match(/type:'translation'/g) ?? []).length, 4);
-  assert.equal((html.match(/type:'opposite'/g) ?? []).length, 4);
-  assert.equal((html.match(/type:'semantic'/g) ?? []).length, 4);
-  assert.equal((html.match(/type:'definition'/g) ?? []).length, 4);
-  assert.equal((html.match(/\{type:'/g) ?? []).length, 20);
+  const questionBlock = getQuestionBlock(html);
+  assert.equal((questionBlock.match(/type:'sentence'/g) ?? []).length, 4);
+  assert.equal((questionBlock.match(/type:'translation'/g) ?? []).length, 4);
+  assert.equal((questionBlock.match(/type:'opposite'/g) ?? []).length, 4);
+  assert.equal((questionBlock.match(/type:'semantic'/g) ?? []).length, 4);
+  assert.equal((questionBlock.match(/type:'definition'/g) ?? []).length, 4);
+  assert.equal((questionBlock.match(/\{type:'/g) ?? []).length, 20);
+  assert.equal((questionBlock.match(/a:\[/g) ?? []).length, 20);
 });
 
-test('English live Kahoot exposes the five learning modes and four-option answers', async () => {
-  const html = await read('english-kahoot-live.html');
-  for (const label of ['Complete the Sentence','Translation','Opposites','Semantic Field','English Definition']) {
-    assert.match(html, new RegExp(label));
+test('English Kahoot generator defines all reusable question modes', async () => {
+  const generator = await read('english-kahoot-generator.js');
+  for (const label of ['Complete the Sentence','Translation','Opposites','Semantic Field','English Definition','Spelling','Word Category','Part of Speech']) {
+    assert.match(generator, new RegExp(label));
   }
-  const questionBlock = html.slice(html.indexOf('const QUESTIONS=['), html.indexOf('];', html.indexOf('const QUESTIONS=[')));
-  assert.equal((questionBlock.match(/a:\[/g) ?? []).length, 20);
+  assert.match(generator, /function generateQuestionPool/);
+  assert.match(generator, /function buildGeneratedDeck/);
 });
 
 test('English live Kahoot stays linked from lesson 8 and the English library', async () => {
@@ -29,26 +35,18 @@ test('English live Kahoot stays linked from lesson 8 and the English library', a
   assert.match(library, /english-kahoot-live\.html/);
 });
 
-
 test('English Kahoot exposes generator controls for categories, question types, count, difficulty and time', async () => {
-  const html = await read('english-kahoot-live.html');
+  const [html, generator] = await Promise.all([
+    read('english-kahoot-live.html'),
+    read('english-kahoot-generator.js')
+  ]);
   for (const id of ['builderView','categoryChoices','typeChoices','questionCount','difficultySelect','timeSelect','createGame']) {
     assert.match(html, new RegExp(`id=["']${id}["']`));
   }
   for (const category of ['Animals','Food','School','Sports','Jobs','Personality','Family','Home','Travel','Weather']) {
-    assert.match(html, new RegExp(category));
+    assert.match(generator, new RegExp(`category:'${category}'`));
   }
 });
-
-test('English Kahoot generator supports multiple reusable question types', async () => {
-  const html = await read('english-kahoot-live.html');
-  for (const type of ['Complete the Sentence','Translation','Opposites','Semantic Field','English Definition','Spelling','Word Category','Part of Speech']) {
-    assert.match(html, new RegExp(type));
-  }
-  assert.match(html, /function generateQuestionPool/);
-  assert.match(html, /function buildGeneratedDeck/);
-});
-
 
 test('English Kahoot supports automatic topic mode from free text', async () => {
   const [html, generator] = await Promise.all([
@@ -67,8 +65,17 @@ test('English Kahoot supports automatic topic mode from free text', async () => 
 
 test('Automatic topic mode can filter by part of speech and category', async () => {
   const generator = await read('english-kahoot-generator.js');
-  assert.match(generator, /wordFilter/);
-  assert.match(generator, /pos===/);
-  assert.match(generator, /categories\.includes/);
+  assert.match(generator, /function wordFilter/);
+  assert.match(generator, /w\.pos===config\.pos/);
+  assert.match(generator, /config\.categories\.includes\(w\.category\)/);
   assert.match(generator, /recommendedTypes/);
+});
+
+test('Verb auto-topic has enough source words for a full generated game', async () => {
+  const generator = await read('english-kahoot-generator.js');
+  const verbs = generator.match(/pos:'verb'/g) ?? [];
+  assert.ok(verbs.length >= 12, `expected at least 12 verbs, found ${verbs.length}`);
+  for (const word of ['run','swim','play','study','read','write','cook','sleep','clean','travel','walk','pack']) {
+    assert.match(generator, new RegExp(`word:'${word}'`));
+  }
 });
