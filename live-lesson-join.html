@@ -95,6 +95,7 @@ function renderHanukkah(p){
   }
   if(s.type==='word_search'){renderWordSearch(c,p);return;}
   if(s.type==='speed_translation'){renderTranslation(c,p,false);return;}
+  if(s.type==='true_false'||s.type==='find_mistake'||s.type==='mystery_word'){renderEnglishChallenge(c,p);return;}
   if(s.type==='listen_translate'){renderTranslation(c,p,true);return;}
   if(s.type==='sentence_scramble'){renderScramble(c,p);return;}
 }
@@ -116,6 +117,27 @@ function renderTranslation(c,p,isListen){
     feedback.className='feedback '+(correct?'good':'bad');
     feedback.textContent=correct?'✓ Correct!':'✗ Not correct';
   });c.appendChild(choices);const f=document.createElement('div');f.className='feedback';c.appendChild(f);if(answeredKey===key)lockChoices(key);
+}
+function renderEnglishChallenge(c,p){
+  const g=p.game||{},s=p.stage,item=s.items[g.itemIndex||0];
+  c.innerHTML='<div class="timer" id="studentTimer">'+(g.active?formatMs(g.endsAt-Date.now()):g.completed?'Finished':'Waiting for teacher')+'</div>';
+  if(!g.active||!item){c.innerHTML+='<div class="sync">Your teacher will start the game.</div>';return;}
+  const key=stageKey();
+  const prompt=s.type==='mystery_word'?item.clue:item.prompt;
+  c.innerHTML+='<div class="prompt">'+U.esc(prompt)+'</div>';
+  const choices=renderChoices(item.options,(opt,b)=>{
+    if(answeredKey===key)return;
+    const correct=opt===item.answer;
+    b.classList.add(correct?'correct':'wrong');
+    lockChoices(key);
+    sendResult({kind:'answer',answer:opt,questionIndex:g.itemIndex,stageType:s.type});
+    const feedback=$('gameContent').querySelector('.feedback');
+    feedback.className='feedback '+(correct?'good':'bad');
+    feedback.textContent=correct?'✓ Correct!':'✗ Not correct';
+  });
+  c.appendChild(choices);
+  const f=document.createElement('div');f.className='feedback';c.appendChild(f);
+  if(answeredKey===key)lockChoices(key);
 }
 function speakListenItem(item,key){
   if(lastAudioKey===key)return;lastAudioKey=key;
