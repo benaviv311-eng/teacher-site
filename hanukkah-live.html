@@ -78,12 +78,17 @@ function blanks(text,count){
   let n=0;return U.esc(text).replace(/\[\[([^\]]+)\]\]/g,(m,w)=>{n++;return n<=count?'<span class="answer">'+U.esc(w)+'</span>':'<span class="blank">'+U.esc(w)+'</span>';});
 }
 function countAnswers(text){return (String(text).match(/\[\[/g)||[]).length;}
+function visibleBank(bank,text,count){
+  const revealed=[...String(text).matchAll(/\[\[([^\]]+)\]\]/g)].slice(0,count).map(m=>m[1].trim().toLowerCase());
+  return bank.filter(word=>!revealed.includes(String(word).trim().toLowerCase()));
+}
 function renderStageBar(){$('stageBar').innerHTML=H.stages.map((s,i)=>'<span class="pill '+(i===stageIndex?'current':'')+'">'+(i+1)+'</span>').join('');}
 function renderTeacher(){
   renderStageBar();const s=stage();$('stageCounter').textContent='שלב '+(stageIndex+1)+' מתוך '+H.stages.length;$('stageTitle').textContent=s.title;
   const c=$('teacherContent'),controls=$('stageControls');controls.innerHTML='';
   if(s.type==='word_bank'){
-    c.innerHTML='<div class="wordbank">'+blanks(s.paragraph,revealCount)+'</div><div class="bank">'+s.bank.map(x=>'<span>'+U.esc(x)+'</span>').join('')+'</div>';
+    const bank=visibleBank(s.bank,s.paragraph,revealCount);
+    c.innerHTML='<div class="wordbank">'+blanks(s.paragraph,revealCount)+'</div><div class="bank">'+bank.map(x=>'<span>'+U.esc(x)+'</span>').join('')+'</div>';
     const total=countAnswers(s.paragraph),b=document.createElement('button');b.className='btn primary';b.textContent=revealCount<total?'חשוף תשובה הבאה':'כל התשובות נחשפו ✓';b.disabled=revealCount>=total;b.onclick=()=>{revealCount++;renderTeacher();sendState();};controls.appendChild(b);
     const all=document.createElement('button');all.className='btn soft';all.textContent='חשוף הכול';all.disabled=revealCount>=total;all.onclick=()=>{revealCount=total;renderTeacher();sendState();};controls.appendChild(all);
   }else if(s.type==='word_search'){
