@@ -72,6 +72,10 @@ function startLocalTimer(){
 function blanks(text,count){
   let n=0;return U.esc(text).replace(/\[\[([^\]]+)\]\]/g,(m,w)=>{n++;return n<=count?'<span class="answer">'+U.esc(w)+'</span>':'<span class="blank">'+U.esc(w)+'</span>';});
 }
+function visibleBank(bank,text,count){
+  const revealed=[...String(text).matchAll(/\[\[([^\]]+)\]\]/g)].slice(0,count).map(m=>m[1].trim().toLowerCase());
+  return bank.filter(word=>!revealed.includes(String(word).trim().toLowerCase()));
+}
 function stageKey(){return currentState?currentState.stageIndex+'|'+(currentState.game?currentState.game.itemIndex:0):'';}
 function sendResult(payload){return broadcast('student_result',{...payload,studentId,name:studentName,stageIndex:currentState.stageIndex});}
 function lockChoices(key){
@@ -86,7 +90,8 @@ function renderHanukkah(p){
   currentState=p;$('gameLessonTitle').textContent=p.lessonTitle||H.title;$('gameStageCounter').textContent='STAGE '+(p.stageIndex+1)+' / '+p.totalStages;$('gameTitle').textContent=p.stage.title;$('myScore').textContent=myScore;setView('gameView');
   const c=$('gameContent'),s=p.stage,g=p.game||{};c.innerHTML='';
   if(s.type==='word_bank'){
-    c.innerHTML='<div class="wordbank">'+blanks(s.paragraph,p.revealCount||0)+'</div><div class="bank">'+s.bank.map(x=>'<span>'+U.esc(x)+'</span>').join('')+'</div><div class="sync">Your teacher reveals the answers.</div>';return;
+    const bank=visibleBank(s.bank,s.paragraph,p.revealCount||0);
+    c.innerHTML='<div class="wordbank">'+blanks(s.paragraph,p.revealCount||0)+'</div><div class="bank">'+bank.map(x=>'<span>'+U.esc(x)+'</span>').join('')+'</div><div class="sync">Your teacher reveals the answers.</div>';return;
   }
   if(s.type==='word_search'){renderWordSearch(c,p);return;}
   if(s.type==='speed_translation'){renderTranslation(c,p,false);return;}
