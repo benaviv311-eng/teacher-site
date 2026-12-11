@@ -1,0 +1,157 @@
+(function(){
+  const vocabulary = [
+    {word:'gather', he:'להתאסף', group:'verb'},
+    {word:'prepare', he:'להכין', group:'verb'},
+    {word:'grate', he:'לגרר', group:'verb'},
+    {word:'fry', he:'לטגן', group:'verb'},
+    {word:'serve', he:'להגיש', group:'verb'},
+    {word:'prefer', he:'להעדיף', group:'verb'},
+    {word:'pack', he:'לארוז', group:'verb'},
+    {word:'refill', he:'למלא מחדש', group:'verb'},
+    {word:'crispy', he:'פריך', group:'food'},
+    {word:'greasy', he:'שמנוני', group:'food'},
+    {word:'filling', he:'משביע', group:'food'},
+    {word:'starving', he:'רעב מאוד', group:'state'},
+    {word:'satisfied', he:'שבע / מסופק', group:'state'},
+    {word:'uncomfortable', he:'לא בנוח', group:'state'},
+    {word:'leftovers', he:'שאריות', group:'meal'},
+    {word:'traditions', he:'מסורות', group:'meal'}
+  ];
+
+  const optionMap = {
+    gather:['להתאסף','להגיש','לארוז','לטגן'],
+    prepare:['להכין','להעדיף','לגרר','למלא מחדש'],
+    grate:['לגרר','לטגן','לארוז','להתאסף'],
+    fry:['לטגן','להגיש','להכין','להעדיף'],
+    serve:['להגיש','לארוז','להתאסף','לגרר'],
+    prefer:['להעדיף','להכין','למלא מחדש','לטגן'],
+    pack:['לארוז','להגיש','לגרר','להתאסף'],
+    refill:['למלא מחדש','להכין','לטגן','להעדיף'],
+    crispy:['פריך','שמנוני','משביע','שבע / מסופק'],
+    greasy:['שמנוני','פריך','רעב מאוד','לא בנוח'],
+    filling:['משביע','שמנוני','שבע / מסופק','פריך'],
+    starving:['רעב מאוד','שבע / מסופק','לא בנוח','משביע'],
+    satisfied:['שבע / מסופק','רעב מאוד','שמנוני','פריך'],
+    uncomfortable:['לא בנוח','משביע','רעב מאוד','שמנוני'],
+    leftovers:['שאריות','מסורות','מרכיבים','מנות'],
+    traditions:['מסורות','שאריות','מרכיבים','מנות']
+  };
+
+  const listenSentenceMap = {
+    gather:'We gather around the table for Hanukkah dinner.',
+    prepare:'We prepare the meal before the guests arrive.',
+    grate:'My uncle grates the potatoes for the latkes.',
+    fry:'My aunt fries the latkes in hot oil.',
+    serve:'Grandma serves the latkes while they are warm.',
+    prefer:'I prefer savory latkes to sweet doughnuts.',
+    pack:'We pack the leftovers after dinner.',
+    refill:'Dad refills our drinks during the meal.',
+    crispy:'The latkes are hot and crispy.',
+    greasy:'Too much oil can make the latkes greasy.',
+    filling:'The soup and latkes are very filling.',
+    starving:'I was starving before the Hanukkah meal.',
+    satisfied:'After dinner, I felt satisfied.',
+    uncomfortable:'I felt uncomfortable after eating too much.',
+    leftovers:'We put the leftovers in the fridge.',
+    traditions:'Lighting candles is one of our family traditions.'
+  };
+
+  const wordBanks = [
+    {
+      title:'Word Bank 1 — Getting Ready for Hanukkah',
+      paragraph:'On Hanukkah evening, my family [[gathers]] at my grandparents’ house for a special celebration. Everyone helps to [[prepare]] the meal. My uncle [[grates]] the potatoes, my aunt [[fries]] them in hot oil, and my grandmother prepares several traditional dishes. The kitchen smells amazing. The latkes are [[crispy]] on the outside, but a little [[greasy]] because of the oil. By the time dinner is ready, I am absolutely [[starving]].',
+      bank:['gathers','prepare','grates','fries','crispy','greasy','starving','satisfied','decorate','salty']
+    },
+    {
+      title:'Word Bank 2 — Around the Table',
+      paragraph:'When all the food is ready, we [[gather]] around the table and begin the meal. My grandfather [[serves]] the latkes while my mother brings a fresh salad and warm bread. I usually [[prefer]] savory food, so I choose the latkes before the doughnuts. My cousin says the latkes are too [[greasy]] for him, but I think they are delicious and very [[filling]]. After two latkes, some salad and a bowl of soup, I already feel quite [[satisfied]], but everyone keeps telling me to taste one more dish.',
+      bank:['gather','serves','prefer','greasy','filling','satisfied','sweet','refill','exhausted','decorate']
+    },
+    {
+      title:'Word Bank 3 — After the Celebration',
+      paragraph:'After the meal, the table is still covered with plates, serving dishes and [[leftovers]]. Some people are completely [[satisfied]] because they ate too much, while others are still tasting the desserts. My grandmother carefully [[packs]] the remaining food into containers so nothing is wasted. My father [[refills]] everyone’s drinks, and my cousins begin to clean the table. Even though I feel slightly [[uncomfortable]] after such a rich meal, I still join them. We talk about family [[traditions]], laugh about old stories and finish the evening together by the candlelight.',
+      bank:['leftovers','satisfied','packs','refills','uncomfortable','traditions','gathering','savory','energetic','ingredients']
+    }
+  ];
+
+  const wordSearchWords = [
+    'hanukkah','menorah','candles','dreidel','miracle','traditions','celebration','family',
+    'latkes','doughnuts','potatoes','oil','dinner','dessert','leftovers','ingredients',
+    'crispy','greasy','starving','filling'
+  ];
+
+  const finalRounds = [
+    {sentence:'She carefully grates the potatoes.', scrambled:['potatoes','carefully','the','grates','She']},
+    {sentence:'We gather around the table for dinner.', scrambled:['table','dinner','We','the','around','for','gather']},
+    {sentence:'The latkes are crispy and filling.', scrambled:['filling','latkes','and','are','The','crispy']},
+    {sentence:'My grandmother packs the leftovers after the meal.', scrambled:['leftovers','the','My','meal','packs','after','grandmother','the']},
+    {sentence:'After dinner we pack the leftovers and clean together.', scrambled:['together','leftovers','After','clean','we','dinner','and','pack','the'], multiplier:2}
+  ];
+
+  const speedItems = vocabulary.map(v=>({term:v.word, answer:v.he, options:optionMap[v.word]}));
+  const listenItems = vocabulary.map(v=>({term:v.word, answer:v.he, options:optionMap[v.word], sentence:listenSentenceMap[v.word]}));
+
+  const stages = [
+    ...wordBanks.map((b,i)=>({id:'wordbank-'+(i+1),type:'word_bank',title:b.title,paragraph:b.paragraph,bank:b.bank})),
+    {id:'speed-translation',type:'speed_translation',title:'Speed Translation',durationMs:10000,items:speedItems},
+    {id:'word-search',type:'word_search',title:'Hanukkah Word Search',durationMs:120000,words:wordSearchWords},
+    {id:'listen-translate',type:'listen_translate',title:'Listen & Translate',durationMs:12000,items:listenItems},
+    {id:'sentence-scramble',type:'sentence_scramble',title:'Hanukkah Final Challenge',durationMs:20000,rounds:finalRounds}
+  ];
+
+  function hashSeed(value){
+    let h=2166136261>>>0;
+    for(const ch of String(value||'')){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}
+    return h>>>0;
+  }
+  function rng(seed){
+    let x=seed||123456789;
+    return ()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296;};
+  }
+  function buildWordSearch(words,size=18,seed='hanukkah'){
+    const clean=words.map(w=>String(w).toUpperCase().replace(/[^A-Z]/g,'')).filter(Boolean);
+    const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]];
+    for(let pass=0;pass<12;pass++){
+      const random=rng(hashSeed(seed+'|'+pass+'|'+clean.join('|')));
+      const grid=Array.from({length:size},()=>Array(size).fill(''));
+      const placements={};
+      let ok=true;
+      for(const word of [...clean].sort((a,b)=>b.length-a.length)){
+        let placed=false;
+        for(let attempt=0;attempt<1500&&!placed;attempt++){
+          const [dx,dy]=dirs[Math.floor(random()*dirs.length)];
+          const x=Math.floor(random()*size),y=Math.floor(random()*size);
+          const ex=x+dx*(word.length-1),ey=y+dy*(word.length-1);
+          if(ex<0||ey<0||ex>=size||ey>=size)continue;
+          let fits=true;
+          for(let i=0;i<word.length;i++){
+            const c=grid[y+dy*i][x+dx*i];
+            if(c&&c!==word[i]){fits=false;break;}
+          }
+          if(!fits)continue;
+          for(let i=0;i<word.length;i++)grid[y+dy*i][x+dx*i]=word[i];
+          placements[word]={x1:x,y1:y,x2:ex,y2:ey};
+          placed=true;
+        }
+        if(!placed){ok=false;break;}
+      }
+      if(!ok)continue;
+      const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!grid[y][x])grid[y][x]=letters[Math.floor(random()*letters.length)];
+      return {size,grid,placements};
+    }
+    throw new Error('Could not build word search');
+  }
+
+  function normalizeSentence(s){
+    return String(s||'').toLowerCase().replace(/[.,!?;:'"’]/g,'').replace(/\s+/g,' ').trim();
+  }
+
+  window.HanukkahLesson = Object.freeze({
+    title:'Hanukkah Live Challenge',
+    vocabulary,
+    stages,
+    buildWordSearch,
+    normalizeSentence
+  });
+})();
