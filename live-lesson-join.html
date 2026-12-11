@@ -103,6 +103,9 @@ function renderHanukkah(p){
     const bank=visibleBank(s.bank,s.paragraph,p.revealCount||0);
     c.innerHTML='<div class="wordbank">'+blanks(s.paragraph,p.revealCount||0)+'</div><div class="bank">'+bank.map(x=>'<span>'+U.esc(x)+'</span>').join('')+'</div><div class="sync">Your teacher reveals the answers.</div>';return;
   }
+  if(s.type==='text_review'){
+    c.innerHTML=s.sections.map(sec=>'<div class="wordbank" style="margin-bottom:12px"><b>'+U.esc(sec.title)+'</b><div style="margin-top:8px">'+U.esc(sec.english)+'</div>'+((p.revealCount||0)>=1?'<div class="solution" dir="rtl" style="text-align:right">'+U.esc(sec.translation)+'</div>':'')+((p.revealCount||0)>=2?'<div class="bank">'+sec.notes.map(n=>'<span>'+U.esc(n)+'</span>').join('')+'</div>':'')+'</div>').join('')+'<div class="sync">Your teacher controls the translation and explanations.</div>';return;
+  }
   if(g.completed){renderGameReview(c,p);return;}
   if(s.type==='word_search'){renderWordSearch(c,p);return;}
   if(s.type==='speed_translation'){renderTranslation(c,p,false);return;}
