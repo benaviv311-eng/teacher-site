@@ -91,6 +91,12 @@ function sendResult(payload){return broadcast('student_result',{...payload,stude
 function lockChoices(key){
   answeredKey=key;document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;b.classList.add('locked');});
 }
+function shuffleOptions(options,key){
+  const out=[...options];let seed=2166136261>>>0;
+  for(const ch of String(key||'')){seed^=ch.charCodeAt(0);seed=Math.imul(seed,16777619)>>>0;}
+  for(let i=out.length-1;i>0;i--){seed=(Math.imul(1664525,seed)+1013904223)>>>0;const j=seed%(i+1);[out[i],out[j]]=[out[j],out[i]];}
+  return out;
+}
 function renderChoices(options,onPick){
   const box=document.createElement('div');box.className='choices';
   options.forEach(opt=>{const b=document.createElement('button');b.className='choice';b.type='button';b.textContent=opt;b.onclick=()=>onPick(opt,b);box.appendChild(b);});
@@ -141,7 +147,7 @@ function renderTranslation(c,p,isListen){
     c.innerHTML+='<div class="prompt">🔊 Listen carefully</div><div class="sync">You will hear the word once, then one sentence. No replay.</div>';
     speakListenItem(item,key);
   }else c.innerHTML+='<div class="prompt">'+U.esc(item.term)+'</div>';
-  const choices=renderChoices(item.options,(opt,b)=>{
+  const choices=renderChoices(shuffleOptions(item.options,roomCode+'|'+p.stageIndex+'|'+g.itemIndex+'|'+s.type),(opt,b)=>{
     if(answeredKey===key)return;
     const correct=opt===item.answer;
     b.classList.add(correct?'correct':'wrong');
@@ -159,7 +165,7 @@ function renderEnglishChallenge(c,p){
   const key=stageKey();
   const prompt=s.type==='mystery_word'?item.clue:item.prompt;
   c.innerHTML+='<div class="prompt">'+U.esc(prompt)+'</div>';
-  const choices=renderChoices(item.options,(opt,b)=>{
+  const choices=renderChoices(shuffleOptions(item.options,roomCode+'|'+p.stageIndex+'|'+g.itemIndex+'|'+s.type),(opt,b)=>{
     if(answeredKey===key)return;
     const correct=opt===item.answer;
     b.classList.add(correct?'correct':'wrong');
