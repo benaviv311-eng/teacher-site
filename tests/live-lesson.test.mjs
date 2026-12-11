@@ -38,6 +38,19 @@ test('Live Lesson student receives teacher-controlled lesson state', async () =>
   assert.match(student, /autojoin/);
 });
 
+test('Hanukkah lesson has a pre-game lobby with player names and teacher start control', async () => {
+  const [host, student] = await Promise.all([
+    read('hanukkah-live.html'),
+    read('live-lesson-join.html')
+  ]);
+  assert.match(host, /id="lobbyPlayerList"/);
+  assert.match(host, /id="startLesson"/);
+  assert.match(host, /lessonStarted/);
+  assert.match(host, /phase:lessonStarted\?'lesson':'lobby'/);
+  assert.match(student, /renderLobby/);
+  assert.match(student, /Players joined/);
+});
+
 test('Hanukkah live lesson contains the locked vocabulary and game sequence', async () => {
   const [host, lesson] = await Promise.all([
     read('hanukkah-live.html'),
