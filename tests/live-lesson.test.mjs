@@ -114,6 +114,13 @@ test('Hanukkah lesson adds three fast English challenge formats', async () => {
   assert.match(student, /mystery_word/);
 });
 
+test('Timed Hanukkah questions shuffle answer positions consistently within a room', async () => {
+  const student = await read('live-lesson-join.html');
+  assert.match(student, /shuffleOptions/);
+  assert.match(student, /roomCode\+'\|'\+p\.stageIndex\+'\|'\+g\.itemIndex/);
+  assert.match(student, /renderChoices\(shuffleOptions\(item\.options/);
+});
+
 test('Every scored Hanukkah game ends with answer review and a score leaderboard', async () => {
   const [host, student, lesson] = await Promise.all([
     read('hanukkah-live.html'),
