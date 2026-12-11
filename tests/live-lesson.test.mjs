@@ -23,7 +23,7 @@ test('Live Lesson teacher can build slide sections and control a synced room', a
     assert.match(teacher, new RegExp(`id=["']${id}["']`));
   }
   assert.match(teacher, /split\(\/\\n\\s\*---\\s\*\\n\//);
-  assert.match(teacher, /event:'lesson_state'/);
+  assert.match(teacher, /broadcast\('lesson_state'/);
   assert.match(teacher, /event:'state_request'/);
   assert.match(teacher, /presenceState\(\)/);
 });
