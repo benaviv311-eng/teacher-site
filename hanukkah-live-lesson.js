@@ -74,6 +74,27 @@
     }
   ];
 
+  const textReviewSections = [
+    {
+      title:'Paragraph 1 — Getting Ready for Hanukkah',
+      english:wordBanks[0].paragraph.replace(/\[\[|\]\]/g,''),
+      translation:'בערב חנוכה, המשפחה שלי מתאספת בבית סבא וסבתא לחגיגה מיוחדת. כולם עוזרים להכין את הארוחה. דוד שלי מגרר את תפוחי האדמה, דודה שלי מטגנת אותם בשמן חם, וסבתא שלי מכינה כמה מאכלים מסורתיים. המטבח מריח נהדר. הלביבות פריכות מבחוץ, אבל מעט שמנוניות בגלל השמן. עד שהארוחה מוכנה, אני כבר רעב מאוד.',
+      notes:['gather = להתאסף יחד','crispy = פריך מבחוץ','greasy = שמנוני בגלל הרבה שמן','starving = רעב מאוד, חזק יותר מ-hungry']
+    },
+    {
+      title:'Paragraph 2 — Around the Table',
+      english:wordBanks[1].paragraph.replace(/\[\[|\]\]/g,''),
+      translation:'כשכל האוכל מוכן, אנחנו מתאספים סביב השולחן ומתחילים בארוחה. סבא שלי מגיש את הלביבות בזמן שאמא שלי מביאה סלט טרי ולחם חם. אני בדרך כלל מעדיף אוכל מלוח, ולכן בוחר בלביבות לפני הסופגניות. בן הדוד שלי אומר שהלביבות שמנוניות מדי בשבילו, אבל לדעתי הן טעימות ומשביעות מאוד. אחרי שתי לביבות, סלט וקערת מרק, אני כבר מרגיש שבע ומסופק, אבל כולם ממשיכים להגיד לי לטעום עוד מנה.',
+      notes:['prefer = להעדיף דבר אחד על אחר','savory = מלוח / לא מתוק','filling = משביע','satisfied = שבע ומסופק']
+    },
+    {
+      title:'Paragraph 3 — After the Celebration',
+      english:wordBanks[2].paragraph.replace(/\[\[|\]\]/g,''),
+      translation:'אחרי הארוחה, השולחן עדיין מכוסה בצלחות, כלי הגשה ושאריות. חלק מהאנשים שבעים לגמרי כי אכלו יותר מדי, בזמן שאחרים עדיין טועמים את הקינוחים. סבתא שלי אורזת בזהירות את האוכל שנשאר בקופסאות כדי ששום דבר לא יתבזבז. אבא שלי ממלא מחדש לכולם את השתייה, ובני הדודים שלי מתחילים לנקות את השולחן. למרות שאני מרגיש מעט לא בנוח אחרי ארוחה כל כך כבדה, אני עדיין מצטרף אליהם. אנחנו מדברים על מסורות משפחתיות, צוחקים על סיפורים ישנים ומסיימים את הערב יחד לאור הנרות.',
+      notes:['leftovers = אוכל שנשאר אחרי הארוחה','pack = לארוז לשימוש מאוחר יותר','refill = למלא מחדש','uncomfortable = לא בנוח','traditions = מנהגים שחוזרים שוב ושוב במשפחה']
+    }
+  ];
+
   const wordSearchWords = [
     'hanukkah','menorah','candles','dreidel','miracle','traditions','celebration','family',
     'latkes','doughnuts','potatoes','oil','dinner','dessert','leftovers','ingredients',
@@ -120,6 +141,7 @@
 
   const stages = [
     ...wordBanks.map((b,i)=>({id:'wordbank-'+(i+1),type:'word_bank',title:b.title,paragraph:b.paragraph,bank:b.bank})),
+    {id:'text-review',type:'text_review',title:'Understand the Text',sections:textReviewSections},
     {id:'speed-translation',type:'speed_translation',title:'Speed Translation',durationMs:10000,items:speedItems},
     {id:'word-search',type:'word_search',title:'Hanukkah Word Search',durationMs:120000,words:wordSearchWords},
     {id:'true-false',type:'true_false',title:'True or False',durationMs:10000,items:trueFalseItems},
