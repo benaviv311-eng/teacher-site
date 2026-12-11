@@ -137,6 +137,20 @@ test('Every scored Hanukkah game ends with answer review and a score leaderboard
   assert.match(lesson, /explanation:/);
 });
 
+test('Hanukkah answer explanations include Hebrew translations', async () => {
+  const [lesson, host, student] = await Promise.all([
+    read('hanukkah-live-lesson.js'),
+    read('hanukkah-live.html'),
+    read('live-lesson-join.html')
+  ]);
+  assert.match(lesson, /explanationHe:/);
+  assert.match(lesson, /sentenceHe:/);
+  assert.match(lesson, /clueHe:/);
+  assert.match(lesson, /translation:/);
+  assert.match(host, /detailHe/);
+  assert.match(student, /detailHe/);
+});
+
 test('Hanukkah leaderboard is Kahoot-style and interactive without changing game flow', async () => {
   const [host, student] = await Promise.all([
     read('hanukkah-live.html'),
