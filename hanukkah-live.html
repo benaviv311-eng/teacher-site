@@ -63,7 +63,7 @@ let students={},scores={},stageScores={},answered=new Set(),foundWords={},timerH
 function joinUrl(){const u=new URL('play.html',location.href);u.searchParams.set('mode','lesson');u.searchParams.set('room',code);return u.href;}
 function broadcast(event,payload){if(channel)return channel.send({type:'broadcast',event,payload});}
 function stage(){return H.stages[stageIndex];}
-function currentPayload(){return {phase:lessonStarted?'lesson':'lobby',lessonType:'hanukkah',lessonTitle:H.title,room:code,stageIndex,totalStages:H.stages.length,stage:stage(),revealCount,game:{...game},leaderboard:getLeaderboard()};}
+function currentPayload(){return {phase:lessonStarted?'lesson':'lobby',lessonType:'hanukkah',lessonTitle:H.title,room:code,players:Object.values(students),stageIndex,totalStages:H.stages.length,stage:stage(),revealCount,game:{...game},leaderboard:getLeaderboard()};}
 function sendState(){if(channel)broadcast('lesson_state',currentPayload());}
 function getLeaderboard(){
   const current=stageScores[stageIndex]||{};
