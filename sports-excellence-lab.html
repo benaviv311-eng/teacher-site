@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="מעבדת המצוינות: משחק בחירות אינטראקטיבי עם סיפורי דייוויד גוגינס, שאלות ספורט, דילמות ותוכנית אישית.">
+<title>מעבדת המצוינות | בית ספר אור</title>
+<style>
+:root{color-scheme:dark;--bg:#07131e;--panel:#112536;--panel2:#163447;--line:#325163;--light:#ecf6fa;--mute:#b7ccd7;--teal:#78e2ce;--amber:#ffcc80;--pale:#c5f7e9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 Arial,"Noto Sans Hebrew",system-ui,sans-serif;background:radial-gradient(circle at 88% 10%,#1a4850,transparent 38%),radial-gradient(circle at 5% 43%,#182b4b,transparent 44%),var(--bg);color:var(--light);min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+a{color:var(--teal)}.hidden{display:none!important}.wrap{width:min(1200px,calc(100% - 30px));margin:auto;padding-bottom:105px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;flex-wrap:wrap}.logo{font-weight:950;font-size:18px;display:flex;gap:9px;align-items:center}.logo em{display:grid;place-items:center;background:#f0c47b;color:#152b30;border-radius:10px;width:36px;height:36px;font-style:normal}.top nav{display:flex;gap:8px;flex-wrap:wrap}.top a{color:var(--light);font-size:13px;font-weight:800;text-decoration:none;border:1px solid var(--line);padding:9px 13px;border-radius:11px;background:#ffffff10}
+.eyebrow{font-weight:900;letter-spacing:.06em;color:var(--teal);font-size:12px}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin:18px 0 24px}.hero-copy{padding:34px 36px;border:1px solid #436771;border-radius:24px;background:linear-gradient(130deg,#164454,#0a2234 80%);position:relative;overflow:hidden}.hero-copy:after{content:"";position:absolute;left:-65px;bottom:-150px;width:320px;height:320px;border:1px solid #95d5cd2d;border-radius:50%;box-shadow:0 0 0 55px #7bc8bb09,0 0 0 110px #7bc8bb07;pointer-events:none}
+.hero h1{font-size:clamp(33px,4.3vw,56px);line-height:1.13;margin:13px 0}.hero p{color:#d3e8ed;max-width:600px;margin:0 0 20px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:1px solid var(--line);border-radius:12px;padding:11px 17px;background:#213f52;color:var(--light);font-weight:850;min-height:45px;transition:background .15s,transform .15s}.btn:hover:not(:disabled){background:#32586b;transform:translateY(-1px)}.btn.primary{background:var(--teal);color:#062a2b;border-color:var(--teal)}.btn.primary:hover{background:#a0f5e3}.btn.ghost{background:#ffffff12}.hero-art{position:relative;overflow:hidden;min-height:325px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,#275668,#0e1b2d)}.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 30%;position:absolute;inset:0}.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#081b2bdd,transparent 65%)}.art-credit{position:absolute;left:14px;right:14px;bottom:12px;font-size:11px;color:#e9f1f3;z-index:2}.art-credit a{color:inherit}
+.metas{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.meta{border:1px solid #72acaf5e;border-radius:16px;padding:4px 10px;background:#a6e9dd16;font-size:12px;color:#c8efeb;font-weight:750}
+.heading{font-size:25px;margin:28px 0 7px}.sub{color:var(--mute);margin:0 0 17px}.mission-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{background:#102a3b;border:1px solid #39586a;border-radius:18px;padding:20px;position:relative;min-height:180px}.tile .num{font-size:12px;color:var(--teal);font-weight:900}.tile h3{font-size:19px;line-height:1.25;margin:20px 0 9px}.tile p{font-size:13px;line-height:1.5;color:var(--mute);margin:0}.tile .corner{position:absolute;top:15px;left:16px;font-size:25px}.notice{background:#163340;border:1px solid #42636c;border-radius:15px;padding:13px 18px;color:#d7e5e8;font-size:13px;margin:20px 0}
+.game{border:1px solid #436778;background:#0c2333;border-radius:23px;overflow:hidden;margin:20px 0 40px;box-shadow:0 16px 60px #0004}.gamebar{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}.gamebar b{font-size:14px}.stepcount{color:var(--mute);font-size:13px}.track{height:5px;background:#285062;overflow:hidden}.track span{display:block;background:var(--teal);height:100%;width:0%;transition:width .25s}.game-body{padding:25px 28px 28px;min-height:500px}.game-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{background:#24534d;border-radius:999px;padding:5px 12px;color:var(--pale);font-size:12px;font-weight:900}.game h2{font-size:clamp(25px,3vw,39px);line-height:1.18;margin:13px 0 9px}.lead{color:#cadfe6;font-size:17px;max-width:800px;margin:0 0 18px}
+.scenario{display:grid;grid-template-columns:1fr 235px;gap:18px;background:#102d41;border:1px solid #3d5e6f;border-radius:16px;padding:17px;margin-bottom:18px}.scenario p{margin:0;line-height:1.8}.scenario figure{margin:0;min-width:0}.scenario img{display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;background:#0a1d2c}.scenario figcaption{font-size:10px;line-height:1.4;color:#c4d6dd;margin-top:7px}
+.question{font-size:22px;font-weight:900;line-height:1.35;margin:17px 0}.choices{display:grid;gap:10px;margin:14px 0 20px}.choice{color:#f4f9fa;text-align:right;font-weight:800;border:2px solid #426375;background:#17374b;border-radius:12px;padding:15px 19px;line-height:1.5;display:flex;gap:14px;align-items:start}.choice .letter{width:29px;height:29px;border-radius:9px;background:#2b5262;color:#dafff4;display:grid;place-items:center;flex-shrink:0}.choice:hover{border-color:#76bfb9}.choice.chosen{border-color:#ffcd80;background:#3b4d53}.choice[aria-pressed="true"] .letter{background:#ffd28b;color:#25323a}
+.buttons{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.buttons .right{display:flex;gap:9px;flex-wrap:wrap}
+.reveal{border-radius:17px;border:1px solid #4c8990;background:#123d49;padding:21px;margin:19px 0}.reveal h3{font-size:23px;margin:0 0 10px}.feedback{border-right:4px solid var(--amber);padding:10px 14px;background:#f5c67d14;border-radius:8px}.reveal p{line-height:1.7}.source-list{display:flex;gap:12px;flex-wrap:wrap;margin-top:11px}.source-list a{font-size:12px}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0}.principle{background:#ffffff0e;border:1px solid #ffffff23;border-radius:13px;padding:15px}.principle strong{display:block;color:var(--teal);margin-bottom:6px}.principle p{margin:0;color:#d8e5e9;font-size:14px}
+.sports{margin-top:17px;border:1px dashed #95ccc25e;padding:16px 17px;border-radius:13px;background:#0f2f3c}.sports h4{margin:0 0 8px;color:#ffe0a8}.sports .sport-options{display:grid;gap:7px}.sport-options button{background:#254b57;border:1px solid #62838a;border-radius:9px;color:#fff;text-align:right;padding:10px 13px}.sport-options button.selected{border-color:var(--amber);background:#465752}.sport-answer{background:#244c45;border-radius:10px;padding:12px 15px;margin-top:12px}
+.summary{background:#0f2c3b;border:1px solid #4a6b79;border-radius:24px;padding:29px;margin:26px 0}.summary h2{font-size:34px;margin:10px 0}.summary .four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:19px 0}.result{background:#1c4052;border-radius:12px;border:1px solid #446f7b;padding:15px}.result b{display:block;color:var(--amber)}.result p{color:#d3e5e9;font-size:13px;margin:8px 0 0}.summary textarea{width:100%;resize:vertical;min-height:95px;border-radius:12px;background:#152e41;border:1px solid #6c8997;color:#f0faff;padding:12px}.summary label{font-weight:800;display:block;margin:16px 0 9px}
+.teacher-dock{position:fixed;inset:0;z-index:100;background:#050d18bc;display:flex;justify-content:flex-end}.teacher-inner{height:100%;overflow:auto;width:min(550px,100%);background:#102b3d;border-left:1px solid #53707f;padding:25px 24px 55px;box-shadow:0 0 60px #0006}.teacher-inner h2{font-size:30px;margin:12px 0}.teacher-inner .teacher-card{border:1px solid #4e7181;background:#18384a;border-radius:13px;padding:17px;margin:13px 0}.teacher-card h3{margin:4px 0 10px}.teacher-card p{font-size:14px;color:#d5e5ea}.teacher-card button{width:100%;margin-top:8px}
+.teacher-inner .teacher-close{float:left}.teacher-empty{color:#bdcfd8}.footer{color:#a7bdc9;font-size:12px;padding:27px 0}
+@media(max-width:900px){.mission-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr 280px}.scenario{grid-template-columns:1fr 175px}}
+@media(max-width:680px){.wrap{width:min(100% - 18px,1200px)}.hero{grid-template-columns:1fr}.hero-art{min-height:160px;order:-1}.hero-copy{padding:24px}.mission-grid{grid-template-columns:1fr 1fr}.tile{min-height:155px;padding:15px}.tile h3{font-size:16px}.game-body{padding:19px 14px}.scenario{grid-template-columns:1fr}.scenario figure{display:none}.principles,.summary .four{grid-template-columns:1fr 1fr}.gamebar{padding:12px 14px}.buttons{align-items:stretch}.buttons .right{width:100%}.buttons .right .btn{flex:1}.summary{padding:22px 17px}.question{font-size:20px}}
+@media(max-width:420px){.mission-grid{grid-template-columns:1fr}.principles,.summary .four{grid-template-columns:1fr}.hero h1{font-size:34px}}
+@media print{body{background:#fff;color:#111}.top,.hero,.mission-grid,.game,.teacher-dock,.notice,.footer,.btn{display:none!important}.summary{color:#111;background:#fff;border:1px solid #999;display:block!important}.summary p,.summary .result p{color:#333}.summary .result{color:#111;background:#fff}.summary textarea{color:#111;background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="logo"><em>✦</em> בית ספר אור <span aria-hidden="true">/</span> מעבדת המצוינות</div>
+  <nav><a href="sports-excellence.html">ספריית הקורס</a><a href="sports-excellence-goggins.html#lesson-10">מערך המורה</a><a href="sports-excellence-goggins-slides.html?lesson=10">המצגת</a></nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">מצוינות וספורט · אבטיפוס ראשון · שיעור 10</div>
+    <h1>ההחלטה שלך.<br>הדרך שלך.</h1>
+    <p>מה היית עושה בנעליו של דייוויד גוגינס? תתמודד עם ארבעה רגעים מחייו, תגלה מה קרה באמת ותחבר כל בחירה לעקרונות של מצוינות בספורט ובחיים.</p>
+    <div class="hero-actions">
+      <button id="startBtn" type="button" class="btn primary">▶ התחילו במסע</button>
+      <button id="teacherBtn" type="button" class="btn ghost">♧ מסך מורה</button>
+    </div>
+    <div class="metas"><span class="meta">4 תחנות</span><span class="meta">8 החלטות</span><span class="meta">ללא חשבון משתמש</span><span class="meta">ללא דירוג פומבי</span></div>
+  </div>
+  <div class="hero-art"><img id="heroImage" alt="דייוויד גוגינס כרץ סיבולת; צילום ארכיון" loading="eager"><div class="art-credit" id="heroCredit">צילום ארכיוני; הקרדיט המלא זמין במקור</div></div>
+</section>
+<section id="homeMissions" aria-labelledby="missionTitle">
+<h2 id="missionTitle" class="heading">ארבע החלטות בדרך למצוינות</h2>
+<p class="sub">בכל תחנה תמצאו סיפור מהאוטוביוגרפיה, דילמה, עיקרון של גוגינס וחיבור לשיעורי מצוינות וספורט.</p>
+<div class="mission-grid" id="missionGrid"></div>
+<div class="notice">זו פעילות אישית על המחשב שלכם. אין כאן הצבעות חיות של הכיתה או נתונים שנשלחים למורה. אין צורך להזדהות, והתשובות לא נשלחות לשרת. ההתקדמות תתאפס בעת רענון העמוד.</div>
+</section>
+<section id="game" class="game hidden" aria-label="מסע הבחירות">
+  <div class="gamebar"><div><span class="eyebrow">מסע הבחירות</span> <b id="progressText">תחנה 1 מתוך 4</b></div><div class="stepcount" id="statusText">עוד לא בחרתם תשובה</div><button type="button" class="btn ghost" id="homeBtn">חזרה לפתיחה</button></div>
+  <div class="track" aria-hidden="true"><span id="trackFill"></span></div>
+  <div class="game-body">
+    <div class="game-head"><span id="missionTag" class="pill">עיקרון</span><span id="courseTag" class="pill">מצוינות וספורט</span></div>
+    <h2 id="gameTitle"></h2><p class="lead" id="gameLead"></p>
+    <div class="scenario"><p id="gameScenario"></p><figure><img id="gamePhoto" alt="תמונת המחשה" loading="lazy"><figcaption id="photoCaption">צילום להמחשה</figcaption></figure></div>
+    <div class="question" id="gameQuestion"></div>
+    <div id="gameChoices" class="choices" role="group" aria-label="בחירת פעולה"></div>
+    <div id="revealArea" class="reveal hidden" aria-live="polite"></div>
+    <div class="buttons">
+      <button id="prevBtn" class="btn ghost" type="button">→ תחנה קודמת</button>
+      <div class="right">
+        <button type="button" id="readBtn" class="btn ghost">🔊 הקרא את הסיפור</button>
+        <button type="button" id="revealBtn" class="btn primary" disabled>חשפו מה קרה באמת</button>
+        <button type="button" id="nextBtn" class="btn primary hidden">לתחנה הבאה ←</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="complete" class="summary hidden">
+  <div class="eyebrow">סיום התחנה הראשונה במעבדת המצוינות</div>
+  <h2>ארבע החלטות. ארבעה עקרונות.</h2>
+  <p>המסע לא מודד מי ״קשוח״ יותר. הוא עוזר לזהות מצבים, לבחור דרכי פעולה וללמוד מן התוצאות.</p>
+  <div class="four" id="earned"></div>
+  <label for="planField">כרטיס יציאה: מהי פעולה אחת קטנה שתוכלו לבצע השבוע?</label>
+  <textarea maxlength="220" id="planField" placeholder="למשל: אחרי ארוחת ערב אקדיש עשר דקות לתרגול אנגלית בשלושה ימים השבוע."></textarea>
+  <p class="sub">התוכנית נשארת בדפדפן הזה עד רענון העמוד. אפשר להדפיס אותה או להעתיק למחברת.</p>
+  <div class="hero-actions"><button type="button" id="printBtn" class="btn ghost">הדפס כרטיס יציאה</button><button id="restartBtn" type="button" class="btn primary">התחל מחדש</button><button id="showTeacherEnd" type="button" class="btn ghost">מסך המורה</button></div>
+</section>
+</main>
+<footer class="footer">בית ספר אור · הפעילות מבוססת על מאגר האוטוביוגרפיה באתר. החלטות התלמיד הן תרחישים חינוכיים; הן אינן מוצגות כדברים שגוגינס אמר או עשה. · אין לחקות אימונים מסוכנים.</footer>
+</div>
+<aside id="teacherDock" class="teacher-dock hidden" aria-label="לוח עזר למורה">
+ <div class="teacher-inner">
+   <button class="btn ghost teacher-close" type="button" id="closeTeacher">סגור ✕</button>
+   <div class="eyebrow">למורה · תצוגה מקומית</div>
+   <h2>מדריך להפעלת המשחק</h2>
+   <p>המורה יכול לבחור תחנה, להקרין את הדילמה, לאסוף תשובות בעל פה ולחשוף את הסיפור האמיתי. לא מדובר בלוח נתונים כיתתי חי.</p>
+   <div class="notice">הצעה ל־50 דקות: 5 ד׳ פתיחה · 20 ד׳ ארבע דילמות · 12 ד׳ הסבר ודיון · 8 ד׳ יישום בספורט · 5 ד׳ כרטיס יציאה.</div>
+   <div id="teacherMissions"></div>
+   <div class="teacher-card"><h3>הצעד הבא בפיתוח</h3><p>לאחר ניסוי כיתתי נוכל להוסיף כניסה באמצעות קוד כיתה, תשובות מסונכרנות ולוח מורה אמיתי. הגרסה הנוכחית אינה שומרת פרטי תלמידים בשרת.</p></div>
+ </div>
+</aside>
+<script src="sports-excellence-goggins-data.js"></script>
+<script src="sports-excellence-lab.js"></script>
+<script src="site-nav.js"></script>
+</body>
+</html>
