@@ -26,7 +26,9 @@
       <span class="badge">CONNECTED</span>
       <div class="code" id="waitingCode"></div>
       <h2 id="hello"></h2>
-      <p>Waiting for your teacher to show the lesson...</p>
+      <p>Waiting for your teacher to start the lesson...</p>
+      <h3 style="margin:24px 0 8px">Players joined</h3>
+      <div class="leaderboard" id="lobbyPlayers"></div>
     </div>
 
     <div id="lessonView" class="hidden">
@@ -58,6 +60,14 @@ const foundByStage={},scrambleByStage={};
 function setView(id){['joinView','waitingView','lessonView','gameView','endView'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');}
 function error(s){$('joinError').textContent=s;$('joinError').classList.remove('hidden');}
 function broadcast(event,payload){if(channel)return channel.send({type:'broadcast',event,payload});}
+function renderLobby(p){
+  currentState=p;
+  $('waitingCode').textContent=p.room||roomCode;
+  $('hello').textContent='Hi, '+studentName+'!';
+  const list=p.leaderboard||[];
+  $('lobbyPlayers').innerHTML=list.length?list.map((x,i)=>'<div class="rank"><span>'+(i+1)+'. '+U.esc(x.name)+'</span><b>✓</b></div>').join(''):'<div class="sync">Waiting for more players...</div>';
+  setView('waitingView');
+}
 function showLesson(p){
   if(!p||p.phase!=='lesson'||!p.slide)return;
   currentState=p;$('lessonTitle').textContent=p.lessonTitle||'Live Lesson';$('slideCounter').textContent='Step '+(Number(p.index)+1)+' of '+p.total;$('slideTitle').textContent=p.slide.title||'';$('slideBody').textContent=p.slide.body||'';setView('lessonView');
@@ -254,7 +264,7 @@ function connect(){
   localStorage.setItem('liveLessonRoom',roomCode);localStorage.setItem('liveLessonName',studentName);
   if(channel)sb.removeChannel(channel);
   channel=sb.channel(U.topic(roomCode),{config:{broadcast:{ack:true,self:false},presence:{key:'student-'+studentId},private:false}})
-    .on('broadcast',{event:'lesson_state'},({payload})=>{if(payload&&payload.lessonType==='hanukkah')renderHanukkah(payload);else showLesson(payload);})
+    .on('broadcast',{event:'lesson_state'},({payload})=>{if(payload&&payload.lessonType==='hanukkah'){if(payload.phase==='lobby')renderLobby(payload);else renderHanukkah(payload);}else showLesson(payload);})
     .on('broadcast',{event:'score_update'},({payload})=>updateScore(payload))
     .on('broadcast',{event:'lesson_end'},({payload})=>showEnd(payload))
     .subscribe(async status=>{
