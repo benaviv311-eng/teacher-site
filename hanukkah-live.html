@@ -100,16 +100,16 @@ function visibleBank(bank,text,count){
 }
 function reviewItems(s){
   if(s.type==='word_search')return s.words.map(w=>({main:w.toUpperCase(),detail:'Word Search'}));
-  if(s.type==='speed_translation')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:'Translation'}));
-  if(s.type==='listen_translate')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:x.sentence||''}));
-  if(s.type==='true_false')return s.items.map(x=>({main:x.prompt+' — '+x.answer,detail:x.explanation||''}));
-  if(s.type==='find_mistake')return s.items.map(x=>({main:x.prompt,detail:'Correction: '+x.answer+' → '+x.correction}));
-  if(s.type==='mystery_word')return s.items.map(x=>({main:x.clue,detail:'Answer: '+x.answer}));
-  if(s.type==='sentence_scramble')return s.rounds.map(x=>({main:x.sentence,detail:x.multiplier?'Final Boss ×2':''}));
+  if(s.type==='speed_translation')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:'Translation',detailHe:'תרגום: '+x.answer}));
+  if(s.type==='listen_translate')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:x.sentence||'',detailHe:x.sentenceHe||''}));
+  if(s.type==='true_false')return s.items.map(x=>({main:x.prompt+' — '+x.answer,detail:x.explanation||'',detailHe:x.explanationHe||''}));
+  if(s.type==='find_mistake')return s.items.map(x=>({main:x.prompt,detail:'Correction: '+x.answer+' → '+x.correction,detailHe:x.translation||''}));
+  if(s.type==='mystery_word')return s.items.map(x=>({main:x.clue,detail:'Answer: '+x.answer,detailHe:x.clueHe||''}));
+  if(s.type==='sentence_scramble')return s.rounds.map(x=>({main:x.sentence,detail:x.multiplier?'Final Boss ×2':'',detailHe:x.translation||''}));
   return [];
 }
 function renderGameReview(s){
-  const answers=reviewItems(s).map((x,i)=>'<div class="solution"><b>'+(i+1)+'. '+U.esc(x.main)+'</b>'+(x.detail?'<div style="margin-top:4px;font-size:14px;font-weight:700">'+U.esc(x.detail)+'</div>':'')+'</div>').join('');
+  const answers=reviewItems(s).map((x,i)=>'<div class="solution"><b>'+(i+1)+'. '+U.esc(x.main)+'</b>'+(x.detail?'<div style="margin-top:4px;font-size:14px;font-weight:700">'+U.esc(x.detail)+'</div>':'')+(x.detailHe?'<div dir="rtl" style="margin-top:6px;font-size:14px;font-weight:800;text-align:right;color:#334155">עברית: '+U.esc(x.detailHe)+'</div>':'')+'</div>').join('');
   const board=getLeaderboard(),top=board.slice(0,5),climber=board.filter(x=>x.rankChange>0).sort((a,b)=>b.rankChange-a.rankChange||b.stageScore-a.stageScore)[0];
   const ranks=top.length?top.map((x,i)=>{const move=x.rankChange>0?'<span class="move-up">↑ '+x.rankChange+'</span>':x.rankChange<0?'<span class="move-down">↓ '+Math.abs(x.rankChange)+'</span>':'<span class="move-flat">—</span>';const gap=x.rank===1?'🥇 מוביל':x.behindLeader+' נק׳ מהמקום הראשון';const streak=x.streak>=2?'<span class="streak">🔥 '+x.streak+' ברצף</span>':'';return '<div class="leader-row '+(x.rank===1?'first':'')+'" style="--delay:'+(i*90)+'ms"><div class="leader-rank">#'+x.rank+'</div><div><div class="leader-name">'+U.esc(x.name)+' '+move+streak+'</div><div class="leader-meta">במשחק: '+x.stageScore+' · '+gap+'</div></div><div class="leader-score">'+x.score+'</div></div>';}).join(''):'<div class="empty">אין עדיין ניקוד.</div>';
   const climberHtml=climber?'<div class="climber">🚀 Biggest Climber: '+U.esc(climber.name)+' עלה '+climber.rankChange+' מקומות</div>':'';
