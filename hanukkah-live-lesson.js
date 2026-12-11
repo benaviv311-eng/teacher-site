@@ -56,6 +56,25 @@
     traditions:'Lighting candles is one of our family traditions.'
   };
 
+  const listenSentenceHeMap = {
+    gather:'אנחנו מתאספים סביב השולחן לארוחת חנוכה.',
+    prepare:'אנחנו מכינים את הארוחה לפני שהאורחים מגיעים.',
+    grate:'דוד שלי מגרר את תפוחי האדמה ללביבות.',
+    fry:'דודה שלי מטגנת את הלביבות בשמן חם.',
+    serve:'סבתא מגישה את הלביבות כשהן חמות.',
+    prefer:'אני מעדיף לביבות מלוחות על פני סופגניות מתוקות.',
+    pack:'אנחנו אורזים את השאריות אחרי ארוחת הערב.',
+    refill:'אבא ממלא מחדש את השתייה שלנו במהלך הארוחה.',
+    crispy:'הלביבות חמות ופריכות.',
+    greasy:'יותר מדי שמן יכול להפוך את הלביבות לשמנוניות.',
+    filling:'המרק והלביבות מאוד משביעים.',
+    starving:'הייתי רעב מאוד לפני ארוחת החנוכה.',
+    satisfied:'אחרי ארוחת הערב הרגשתי שבע ומסופק.',
+    uncomfortable:'הרגשתי לא בנוח אחרי שאכלתי יותר מדי.',
+    leftovers:'אנחנו שמים את השאריות במקרר.',
+    traditions:'הדלקת נרות היא אחת המסורות המשפחתיות שלנו.'
+  };
+
   const wordBanks = [
     {
       title:'Word Bank 1 — Getting Ready for Hanukkah',
@@ -102,41 +121,41 @@
   ];
 
   const finalRounds = [
-    {sentence:'She carefully grates the potatoes.', scrambled:['potatoes','carefully','the','grates','She']},
-    {sentence:'We gather around the table for dinner.', scrambled:['table','dinner','We','the','around','for','gather']},
-    {sentence:'The latkes are crispy and filling.', scrambled:['filling','latkes','and','are','The','crispy']},
-    {sentence:'My grandmother packs the leftovers after the meal.', scrambled:['leftovers','the','My','meal','packs','after','grandmother','the']},
-    {sentence:'After dinner we pack the leftovers and clean together.', scrambled:['together','leftovers','After','clean','we','dinner','and','pack','the'], multiplier:2}
+    {sentence:'She carefully grates the potatoes.', translation:'היא מגררת בזהירות את תפוחי האדמה.', scrambled:['potatoes','carefully','the','grates','She']},
+    {sentence:'We gather around the table for dinner.', translation:'אנחנו מתאספים סביב השולחן לארוחת הערב.', scrambled:['table','dinner','We','the','around','for','gather']},
+    {sentence:'The latkes are crispy and filling.', translation:'הלביבות פריכות ומשביעות.', scrambled:['filling','latkes','and','are','The','crispy']},
+    {sentence:'My grandmother packs the leftovers after the meal.', translation:'סבתא שלי אורזת את השאריות אחרי הארוחה.', scrambled:['leftovers','the','My','meal','packs','after','grandmother','the']},
+    {sentence:'After dinner we pack the leftovers and clean together.', translation:'אחרי ארוחת הערב אנחנו אורזים את השאריות ומנקים יחד.', scrambled:['together','leftovers','After','clean','we','dinner','and','pack','the'], multiplier:2}
   ];
 
   const speedItems = vocabulary.map(v=>({term:v.word, answer:v.he, options:optionMap[v.word]}));
-  const listenItems = vocabulary.map(v=>({term:v.word, answer:v.he, options:optionMap[v.word], sentence:listenSentenceMap[v.word]}));
+  const listenItems = vocabulary.map(v=>({term:v.word, answer:v.he, options:optionMap[v.word], sentence:listenSentenceMap[v.word], sentenceHe:listenSentenceHeMap[v.word]}));
 
   const trueFalseItems = [
-    {prompt:'Latkes are usually fried in oil.', answer:'True', options:['True','False'], explanation:'Latkes are traditionally fried in oil, connecting to the Hanukkah oil story.'},
-    {prompt:'Leftovers are food that has not been eaten yet.', answer:'True', options:['True','False'], explanation:'Leftovers are food that remains after a meal and can be saved for later.'},
-    {prompt:'If you are starving, you are completely full.', answer:'False', options:['True','False'], explanation:'Starving means extremely hungry, not full.'},
-    {prompt:'Crispy food is usually soft and wet on the outside.', answer:'False', options:['True','False'], explanation:'Crispy describes food that is pleasantly firm or crunchy on the outside.'},
-    {prompt:'Families can have different Hanukkah traditions.', answer:'True', options:['True','False'], explanation:'Traditions are repeated customs, and different families can celebrate in different ways.'},
-    {prompt:'To refill a drink means to empty the glass.', answer:'False', options:['True','False'], explanation:'To refill means to fill something again after some or all of it has been used.'}
+    {prompt:'Latkes are usually fried in oil.', answer:'True', options:['True','False'], explanation:'Latkes are traditionally fried in oil, connecting to the Hanukkah oil story.', explanationHe:'לביבות מטוגנות באופן מסורתי בשמן, כחלק מהקשר של חנוכה לסיפור נס השמן.'},
+    {prompt:'Leftovers are food that has not been eaten yet.', answer:'True', options:['True','False'], explanation:'Leftovers are food that remains after a meal and can be saved for later.', explanationHe:'שאריות הן אוכל שנשאר אחרי הארוחה ואפשר לשמור אותו לאחר כך.'},
+    {prompt:'If you are starving, you are completely full.', answer:'False', options:['True','False'], explanation:'Starving means extremely hungry, not full.', explanationHe:'Starving פירושו רעב מאוד, ולא שבע.'},
+    {prompt:'Crispy food is usually soft and wet on the outside.', answer:'False', options:['True','False'], explanation:'Crispy describes food that is pleasantly firm or crunchy on the outside.', explanationHe:'Crispy מתאר אוכל שהוא פריך או קראנצ׳י מבחוץ.'},
+    {prompt:'Families can have different Hanukkah traditions.', answer:'True', options:['True','False'], explanation:'Traditions are repeated customs, and different families can celebrate in different ways.', explanationHe:'מסורות הן מנהגים שחוזרים על עצמם, ומשפחות שונות יכולות לחגוג בדרכים שונות.'},
+    {prompt:'To refill a drink means to empty the glass.', answer:'False', options:['True','False'], explanation:'To refill means to fill something again after some or all of it has been used.', explanationHe:'To refill פירושו למלא משהו מחדש אחרי שהשתמשו בחלק ממנו או בכולו.'}
   ];
 
   const mistakeItems = [
-    {prompt:'My grandmother pack the leftovers after dinner.', answer:'pack', correction:'packs', options:['My grandmother','pack','the leftovers','after dinner']},
-    {prompt:'We gathers around the table for the meal.', answer:'gathers', correction:'gather', options:['We','gathers','around the table','for the meal']},
-    {prompt:'The latkes is crispy and filling.', answer:'is', correction:'are', options:['The latkes','is','crispy','and filling']},
-    {prompt:'My uncle grate the potatoes carefully.', answer:'grate', correction:'grates', options:['My uncle','grate','the potatoes','carefully']},
-    {prompt:'Dad refill everyone’s drinks during dinner.', answer:'refill', correction:'refills', options:['Dad','refill','everyone’s drinks','during dinner']},
-    {prompt:'I prefers savory food to sweet doughnuts.', answer:'prefers', correction:'prefer', options:['I','prefers','savory food','to sweet doughnuts']}
+    {prompt:'My grandmother pack the leftovers after dinner.', answer:'pack', correction:'packs', translation:'סבתא שלי אורזת את השאריות אחרי ארוחת הערב.', options:['My grandmother','pack','the leftovers','after dinner']},
+    {prompt:'We gathers around the table for the meal.', answer:'gathers', correction:'gather', translation:'אנחנו מתאספים סביב השולחן לארוחה.', options:['We','gathers','around the table','for the meal']},
+    {prompt:'The latkes is crispy and filling.', answer:'is', correction:'are', translation:'הלביבות פריכות ומשביעות.', options:['The latkes','is','crispy','and filling']},
+    {prompt:'My uncle grate the potatoes carefully.', answer:'grate', correction:'grates', translation:'דוד שלי מגרר את תפוחי האדמה בזהירות.', options:['My uncle','grate','the potatoes','carefully']},
+    {prompt:'Dad refill everyone’s drinks during dinner.', answer:'refill', correction:'refills', translation:'אבא ממלא מחדש את השתייה של כולם במהלך ארוחת הערב.', options:['Dad','refill','everyone’s drinks','during dinner']},
+    {prompt:'I prefers savory food to sweet doughnuts.', answer:'prefers', correction:'prefer', translation:'אני מעדיף אוכל מלוח על פני סופגניות מתוקות.', options:['I','prefers','savory food','to sweet doughnuts']}
   ];
 
   const mysteryItems = [
-    {clue:'You feel this when you have not eaten for a long time.', answer:'starving', options:['starving','crispy','satisfied','greasy']},
-    {clue:'Food that makes you feel full for a long time.', answer:'filling', options:['filling','uncomfortable','leftovers','traditions']},
-    {clue:'Food that is crunchy on the outside.', answer:'crispy', options:['crispy','greasy','starving','satisfied']},
-    {clue:'Food that remains after the meal is finished.', answer:'leftovers', options:['leftovers','traditions','ingredients','dessert']},
-    {clue:'Things a family does again every holiday or year.', answer:'traditions', options:['traditions','leftovers','dinner','potatoes']},
-    {clue:'To put food into containers or bags for later.', answer:'pack', options:['pack','serve','grate','refill']}
+    {clue:'You feel this when you have not eaten for a long time.', clueHe:'כך מרגישים כשלא אכלתם הרבה זמן.', answer:'starving', options:['starving','crispy','satisfied','greasy']},
+    {clue:'Food that makes you feel full for a long time.', clueHe:'אוכל שגורם לכם להרגיש שבעים לאורך זמן.', answer:'filling', options:['filling','uncomfortable','leftovers','traditions']},
+    {clue:'Food that is crunchy on the outside.', clueHe:'אוכל שהוא פריך מבחוץ.', answer:'crispy', options:['crispy','greasy','starving','satisfied']},
+    {clue:'Food that remains after the meal is finished.', clueHe:'אוכל שנשאר אחרי שהארוחה הסתיימה.', answer:'leftovers', options:['leftovers','traditions','ingredients','dessert']},
+    {clue:'Things a family does again every holiday or year.', clueHe:'דברים שמשפחה עושה שוב בכל חג או בכל שנה.', answer:'traditions', options:['traditions','leftovers','dinner','potatoes']},
+    {clue:'To put food into containers or bags for later.', clueHe:'לשים אוכל בקופסאות או בשקיות כדי לשמור אותו לאחר כך.', answer:'pack', options:['pack','serve','grate','refill']}
   ];
 
   const stages = [
