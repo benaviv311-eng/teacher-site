@@ -15,7 +15,7 @@
 
   <section class="card" id="startView">
     <div class="start">
-      <div><h2>השיעור מוכן</h2><div>10 שלבים · 16 מילות ליבה · תפזורת · True or False · Find the Mistake · Mystery Word · האזנה · גמר</div></div>
+      <div><h2>השיעור מוכן</h2><div>11 שלבים · 3 פסקאות · הבנת הטקסט ותרגום · 16 מילות ליבה · משחקים · האזנה · גמר</div></div>
       <button class="btn primary" id="openRoom">פתח חדר לשיעור</button>
     </div>
   </section>
@@ -118,6 +118,10 @@ function renderTeacher(){
     c.innerHTML='<div class="wordbank">'+blanks(s.paragraph,revealCount)+'</div><div class="bank">'+bank.map(x=>'<span>'+U.esc(x)+'</span>').join('')+'</div>';
     const total=countAnswers(s.paragraph),b=document.createElement('button');b.className='btn primary';b.textContent=revealCount<total?'חשוף תשובה הבאה':'כל התשובות נחשפו ✓';b.disabled=revealCount>=total;b.onclick=()=>{revealCount++;renderTeacher();sendState();};controls.appendChild(b);
     const all=document.createElement('button');all.className='btn soft';all.textContent='חשוף הכול';all.disabled=revealCount>=total;all.onclick=()=>{revealCount=total;renderTeacher();sendState();};controls.appendChild(all);
+  }else if(s.type==='text_review'){
+    c.innerHTML=s.sections.map(sec=>'<div class="wordbank" style="margin-bottom:12px"><b>'+U.esc(sec.title)+'</b><div style="margin-top:8px">'+U.esc(sec.english)+'</div>'+(revealCount>=1?'<div class="solution" dir="rtl" style="text-align:right">'+U.esc(sec.translation)+'</div>':'')+(revealCount>=2?'<div class="bank">'+sec.notes.map(n=>'<span>'+U.esc(n)+'</span>').join('')+'</div>':'')+'</div>').join('');
+    const tr=document.createElement('button');tr.className='btn primary';tr.textContent=revealCount>=1?'התרגום נחשף ✓':'חשוף תרגום';tr.disabled=revealCount>=1;tr.onclick=()=>{revealCount=1;renderTeacher();sendState();};controls.appendChild(tr);
+    const ex=document.createElement('button');ex.className='btn soft';ex.textContent=revealCount>=2?'ההסברים נחשפו ✓':'חשוף הסבר מילים';ex.disabled=revealCount<1||revealCount>=2;ex.onclick=()=>{revealCount=2;renderTeacher();sendState();};controls.appendChild(ex);
   }else if(game.completed){
     c.innerHTML=renderGameReview(s);
   }else if(s.type==='word_search'){
