@@ -50,6 +50,9 @@ test('Hanukkah live lesson contains the locked vocabulary and game sequence', as
   assert.match(lesson, /traditions/);
   assert.match(lesson, /speed_translation/);
   assert.match(lesson, /word_search/);
+  assert.match(lesson, /true_false/);
+  assert.match(lesson, /find_mistake/);
+  assert.match(lesson, /mystery_word/);
   assert.match(lesson, /listen_translate/);
   assert.match(lesson, /sentence_scramble/);
   assert.match(lesson, /durationMs:\s*10000/);
@@ -65,6 +68,22 @@ test('Hanukkah word search uses classic straight-line marking with a word bank',
   assert.match(student, /word_found/);
   assert.match(student, /selectionToWord/);
   assert.doesNotMatch(student, /wordSearchInput/);
+});
+
+
+test('Hanukkah lesson adds three fast English challenge formats', async () => {
+  const [student, lesson] = await Promise.all([
+    read('live-lesson-join.html'),
+    read('hanukkah-live-lesson.js')
+  ]);
+  assert.match(lesson, /title:'True or False'/);
+  assert.match(lesson, /title:'Find the Mistake'/);
+  assert.match(lesson, /title:'Mystery Word'/);
+  assert.match(lesson, /correction:/);
+  assert.match(lesson, /clue:/);
+  assert.match(student, /true_false/);
+  assert.match(student, /find_mistake/);
+  assert.match(student, /mystery_word/);
 });
 
 test('Listening game plays the word once and then its sentence once', async () => {
