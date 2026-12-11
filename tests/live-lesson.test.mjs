@@ -38,6 +38,42 @@ test('Live Lesson student receives teacher-controlled lesson state', async () =>
   assert.match(student, /autojoin/);
 });
 
+test('Hanukkah live lesson contains the locked vocabulary and game sequence', async () => {
+  const [host, lesson] = await Promise.all([
+    read('hanukkah-live.html'),
+    read('hanukkah-live-lesson.js')
+  ]);
+  assert.match(host, /Hanukkah Live Challenge/);
+  assert.match(host, /student_result/);
+  assert.match(host, /score_update/);
+  assert.match(lesson, /gather/);
+  assert.match(lesson, /traditions/);
+  assert.match(lesson, /speed_translation/);
+  assert.match(lesson, /word_search/);
+  assert.match(lesson, /listen_translate/);
+  assert.match(lesson, /sentence_scramble/);
+  assert.match(lesson, /durationMs:\s*10000/);
+  assert.match(lesson, /durationMs:\s*120000/);
+  assert.equal((lesson.match(/word:\s*'/g) || []).length, 16);
+});
+
+test('Hanukkah word search is typing-only and supports automatic line highlighting', async () => {
+  const student = await read('live-lesson-join.html');
+  assert.match(student, /wordSearchInput/);
+  assert.match(student, /renderWordLines/);
+  assert.match(student, /word_found/);
+  assert.doesNotMatch(student, /dragstart|pointerdown[^\n]*wordSearch/i);
+});
+
+test('Listening game plays the word once and then its sentence once', async () => {
+  const student = await read('live-lesson-join.html');
+  const lesson = await read('hanukkah-live-lesson.js');
+  assert.match(student, /speakListenItem/);
+  assert.match(student, /lastAudioKey/);
+  assert.match(lesson, /sentence:/);
+  assert.match(student, /speechSynthesis/);
+});
+
 test('BenAviv Games portal offers both Game and Live Lesson modes', async () => {
   const play = await read('play.html');
   assert.match(play, /Join a game/);
@@ -47,14 +83,15 @@ test('BenAviv Games portal offers both Game and Live Lesson modes', async () => 
   assert.match(play, /english-kahoot-join\.html/);
 });
 
-
-test('BenAviv Games teacher hub exposes quiz, live lesson and student entry', async () => {
+test('BenAviv Games teacher hub exposes quiz, live lesson, Hanukkah lesson and student entry', async () => {
   const [hub, nav] = await Promise.all([
     read('benaviv-games.html'),
     read('site-nav.js')
   ]);
   assert.match(hub, /English Kahoot Generator/);
   assert.match(hub, /Live Lesson Builder/);
+  assert.match(hub, /Hanukkah Live Challenge/);
+  assert.match(hub, /hanukkah-live\.html/);
   assert.match(hub, /play\.html/);
   assert.match(hub, /live-lesson\.html/);
   assert.match(nav, /benaviv-games\.html/);
