@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Join English Kahoot Live</title>
+<title>BenAviv Games — Join</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#173b78,#2869d8);min-height:100vh;color:#182034}.wrap{max-width:760px;margin:auto;padding:16px}.card{background:#fff;border-radius:26px;padding:22px;box-shadow:0 18px 50px #102a5644;margin-top:26px}.logo{text-align:center;color:#173b78;font-size:34px;font-weight:1000}.sub{text-align:center;color:#6b7280;margin:5px 0 18px}.joinform{display:grid;gap:10px}.field{border:2px solid #d8deea;border-radius:14px;padding:14px;font-size:20px;text-align:center;font-weight:800}.btn{border:0;border-radius:14px;padding:14px 18px;font-size:18px;font-weight:1000;cursor:pointer}.primary{background:#173b78;color:#fff}.hidden{display:none!important}.waiting{text-align:center;padding:22px 0}.code{font-size:44px;font-weight:1000;letter-spacing:5px;color:#173b78}.question{font-size:clamp(25px,6vw,36px);font-weight:1000;line-height:1.35;text-align:center;margin:8px 0 18px}.context{background:#eef5ff;border:1px solid #c7daf8;border-radius:14px;padding:12px 14px;margin:12px 0;line-height:1.55;font-size:14px}.timer{text-align:center;font-size:42px;font-weight:1000;color:#173b78;margin-bottom:13px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}.ans{border:0;border-radius:17px;padding:17px;min-height:88px;color:#fff;font-weight:1000;font-size:17px;cursor:pointer;display:flex;align-items:center;gap:9px;text-align:left}.a0{background:#e21b3c}.a1{background:#1368ce}.a2{background:#d89e00}.a3{background:#26890c}.ans:disabled{cursor:default;opacity:.75}.ans.selected{outline:5px solid #111827}.badge{display:inline-block;background:#eaf2ff;color:#173b78;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}.feedback{margin-top:15px;border-radius:16px;padding:15px;background:#f7faff;border:1px solid #d9e6fb;line-height:1.55}.bigresult{text-align:center;font-size:30px;font-weight:1000;margin:8px 0}.points{text-align:center;font-size:22px;font-weight:900;color:#173b78}.leader{display:grid;gap:8px;margin-top:13px}.rank{display:grid;grid-template-columns:38px 1fr auto;gap:8px;align-items:center;padding:9px;border-bottom:1px solid #edf0f4}.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;margin:18px 0}.pod{background:#eaf2ff;border-radius:14px 14px 0 0;text-align:center;padding:12px}.pod:nth-child(2){min-height:145px;background:#fef3c7}.pod:nth-child(1){min-height:115px}.pod:nth-child(3){min-height:95px}.small{text-align:center;color:#6b7280;font-size:13px}.error{background:#fee2e2;color:#991b1b;padding:10px;border-radius:12px;text-align:center;margin-top:10px}.status{text-align:center;margin-bottom:9px}.progress{height:8px;background:#eaf2ff;border-radius:999px;overflow:hidden}.progress span{display:block;height:100%;background:#2869d8}@media(max-width:600px){.answers{grid-template-columns:1fr}.card{padding:17px;margin-top:10px}.wrap{padding:9px}.logo{font-size:28px}}
 </style>
@@ -11,8 +11,8 @@
 <body>
 <main class="wrap">
 <section class="card">
-  <div class="logo">🎯 ENGLISH KAHOOT LIVE</div>
-  <div class="sub">Lesson 8 · Beit Or</div>
+  <div class="logo">🎮 BenAviv Games</div>
+  <div class="sub">Live Learning Games · English</div>
 
   <div id="joinView">
     <div class="joinform">
@@ -109,6 +109,6 @@ function showReveal(p){
 function renderLeader(list,el){el.innerHTML=list.slice(0,8).map((x,i)=>'<div class="rank"><b>#'+(i+1)+'</b><span>'+U.esc(x.name)+(x.id===playerId?' 👤':'')+'</span><strong>'+x.score+'</strong></div>').join('');}
 function showFinished(p){clearInterval(timerId);setView('finalView');const l=(p&&p.leaderboard)||[],top=l.slice(0,3);$('podium').innerHTML=[top[1],top[0],top[2]].map((x,i)=>x?'<div class="pod"><div>'+(i===1?'🥇':i===0?'🥈':'🥉')+'</div><b>'+U.esc(x.name)+'</b><div>'+x.score+'</div></div>':'<div></div>').join('');renderLeader(l,$('finalLeader'));}
 $('joinBtn').onclick=connect;$('room').addEventListener('keydown',e=>{if(e.key==='Enter')$('name').focus();});$('name').addEventListener('keydown',e=>{if(e.key==='Enter')connect();});
-const params=new URLSearchParams(location.search);$('room').value=params.get('room')||localStorage.getItem('englishKahootRoom')||'';$('name').value=localStorage.getItem('englishKahootName')||'';
+const params=new URLSearchParams(location.search);$('room').value=params.get('room')||localStorage.getItem('englishKahootRoom')||'';$('name').value=params.get('name')||localStorage.getItem('englishKahootName')||'';if(params.get('autojoin')==='1'&&/^\\d{6}$/.test($('room').value.trim())&&$('name').value.trim().length>=2)setTimeout(connect,80);
 </script>
 </body></html>
