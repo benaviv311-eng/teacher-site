@@ -92,12 +92,12 @@
   const listenItems = vocabulary.map(v=>({term:v.word, answer:v.he, options:optionMap[v.word], sentence:listenSentenceMap[v.word]}));
 
   const trueFalseItems = [
-    {prompt:'Latkes are usually fried in oil.', answer:'True', options:['True','False']},
-    {prompt:'Leftovers are food that has not been eaten yet.', answer:'True', options:['True','False']},
-    {prompt:'If you are starving, you are completely full.', answer:'False', options:['True','False']},
-    {prompt:'Crispy food is usually soft and wet on the outside.', answer:'False', options:['True','False']},
-    {prompt:'Families can have different Hanukkah traditions.', answer:'True', options:['True','False']},
-    {prompt:'To refill a drink means to empty the glass.', answer:'False', options:['True','False']}
+    {prompt:'Latkes are usually fried in oil.', answer:'True', options:['True','False'], explanation:'Latkes are traditionally fried in oil, connecting to the Hanukkah oil story.'},
+    {prompt:'Leftovers are food that has not been eaten yet.', answer:'True', options:['True','False'], explanation:'Leftovers are food that remains after a meal and can be saved for later.'},
+    {prompt:'If you are starving, you are completely full.', answer:'False', options:['True','False'], explanation:'Starving means extremely hungry, not full.'},
+    {prompt:'Crispy food is usually soft and wet on the outside.', answer:'False', options:['True','False'], explanation:'Crispy describes food that is pleasantly firm or crunchy on the outside.'},
+    {prompt:'Families can have different Hanukkah traditions.', answer:'True', options:['True','False'], explanation:'Traditions are repeated customs, and different families can celebrate in different ways.'},
+    {prompt:'To refill a drink means to empty the glass.', answer:'False', options:['True','False'], explanation:'To refill means to fill something again after some or all of it has been used.'}
   ];
 
   const mistakeItems = [
