@@ -168,6 +168,22 @@ test('Hanukkah leaderboard is Kahoot-style and interactive without changing game
   assert.match(student, /leader-row/);
 });
 
+test('Hanukkah reviews show each student answer, class most-missed items and personal vocabulary review', async () => {
+  const [host, student] = await Promise.all([
+    read('hanukkah-live.html'),
+    read('live-lesson-join.html')
+  ]);
+  assert.match(host, /stageStats/);
+  assert.match(host, /Most Missed Questions/);
+  assert.match(host, /mostMissedItems/);
+  assert.match(student, /myAnswersByStage/);
+  assert.match(student, /Your answer:/);
+  assert.match(student, /Correct answer:/);
+  assert.match(student, /missedWords/);
+  assert.match(student, /Personal Review/);
+  assert.match(student, /Your words to review/);
+});
+
 test('Listening game plays the word once and then its sentence once', async () => {
   const student = await read('live-lesson-join.html');
   const lesson = await read('hanukkah-live-lesson.js');
