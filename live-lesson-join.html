@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BenAviv Games — Live Lesson</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(145deg,#0f2f66,#2869d8);color:#172033}.wrap{max-width:960px;margin:auto;padding:16px}.brand{text-align:center;color:#fff;padding:8px 0 2px}.brand h1{margin:0;font-size:30px}.brand p{margin:6px 0 0;opacity:.85}.card{background:#fff;border-radius:28px;padding:24px;box-shadow:0 18px 50px #071a3d55;margin-top:20px}.hidden{display:none!important}.joinform{display:grid;gap:11px;max-width:480px;margin:auto}.field{border:2px solid #d8deea;border-radius:15px;padding:14px;font-size:20px;text-align:center;font-weight:900}.btn{border:0;border-radius:15px;padding:14px 18px;font-size:18px;font-weight:1000;cursor:pointer;background:#173b78;color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}.error{background:#fee2e2;color:#991b1b;padding:10px;border-radius:12px;text-align:center;margin-top:10px}.waiting{text-align:center;padding:35px 10px}.badge{display:inline-block;background:#eaf2ff;color:#173b78;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}.code{font-size:44px;font-weight:1000;letter-spacing:5px;color:#173b78;margin:12px 0}.lesson-head{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#667085;font-weight:900;font-size:13px;border-bottom:1px solid #edf0f4;padding-bottom:12px}.lesson{min-height:520px;display:flex;flex-direction:column;justify-content:center;max-width:820px;margin:auto}.lesson h2{font-size:clamp(34px,7vw,58px);line-height:1.15;color:#173b78;margin:0 0 24px;text-align:center}.body{font-size:clamp(20px,3vw,28px);line-height:1.65;white-space:pre-wrap;text-align:center}.sync{text-align:center;color:#7c8799;font-size:12px;margin-top:28px}.done{text-align:center;padding:40px 10px}.done h2{font-size:38px;color:#173b78}.scorebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #edf0f4}.score{font-size:22px;font-weight:1000;color:#173b78}.game{min-height:540px;padding:20px 0}.game h2{text-align:center;color:#173b78;font-size:clamp(28px,6vw,46px);margin:5px 0 16px}.timer{text-align:center;font-size:42px;font-weight:1000;color:#173b78;margin:8px}.prompt{text-align:center;font-size:clamp(26px,5vw,40px);font-weight:1000;margin:20px 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:720px;margin:18px auto}.choice{border:2px solid #dce4ef;background:#f8fafc;color:#172033;border-radius:16px;padding:18px;font-size:20px;font-weight:900;cursor:pointer}.choice:hover{border-color:#8eb3ef}.choice.locked{opacity:.55}.choice.correct{border-color:#16a34a;background:#dcfce7;color:#166534;opacity:1}.choice.wrong{border-color:#dc2626;background:#fee2e2;color:#991b1b;opacity:1}.feedback{text-align:center;font-weight:1000;min-height:28px;margin-top:10px}.feedback.good{color:#15803d}.feedback.bad{color:#b91c1c}.wordbank{direction:ltr;text-align:left;font-size:19px;line-height:1.8;background:#f8fafc;border:1px solid #e4e9f1;border-radius:16px;padding:16px}.bank{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;direction:ltr}.bank span{background:#eef4ff;color:#173b78;border-radius:999px;padding:6px 9px;font-weight:900}.answer{background:#dff7e8;border-radius:6px;padding:1px 4px;font-weight:1000}.blank{display:inline-block;min-width:70px;border-bottom:3px solid #173b78;color:transparent}.search-wrap{max-width:760px;margin:auto}.word-search-bank{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:10px auto 14px;direction:ltr}.word-search-bank span{background:#eef4ff;color:#173b78;border-radius:999px;padding:6px 9px;font-weight:900}.word-search-bank span.found{text-decoration:line-through;opacity:.38;background:#e5e7eb;color:#475569}.search-board{position:relative;width:min(100%,680px);aspect-ratio:1;margin:14px auto;touch-action:none;user-select:none}.letter-grid{position:absolute;inset:0;display:grid;z-index:1}.cell{display:grid;place-items:center;font-weight:1000;font-size:clamp(10px,2.2vw,21px);border:1px solid #e5e9f0;background:#fff;cursor:crosshair}.cell.selecting{background:#dbeafe}.word-lines{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.word-lines line{stroke:#2b6ee5;stroke-width:.62;stroke-linecap:round;opacity:.32}.found-list{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:8px}.found-list span{background:#dff7e8;border-radius:999px;padding:5px 8px;font-weight:900}.scramble{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px auto;max-width:760px}.token{border:2px solid #cfd8e6;background:#fff;border-radius:12px;padding:10px 12px;font-weight:900;font-size:18px;cursor:pointer}.sentence-line{min-height:60px;border:2px dashed #a7b8cf;border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center;max-width:760px;margin:auto}.sentence-line span{background:#eef4ff;border-radius:9px;padding:8px 10px;font-weight:900}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.smallbtn{border:0;border-radius:12px;padding:10px 13px;font-weight:900;cursor:pointer}.soft{background:#eef4ff;color:#173b78}.leaderboard{display:grid;gap:7px;max-width:520px;margin:20px auto;text-align:left}.rank{display:flex;justify-content:space-between;background:#f7f9fc;border:1px solid #e4e9f1;border-radius:12px;padding:10px 12px;font-weight:900}.leaderboard-showcase{display:grid;gap:10px;max-width:680px;margin:12px auto}.leader-row{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:13px 15px;border:1px solid #dfe6ef;border-radius:16px;background:#fff;animation:leaderIn .42s ease both;animation-delay:var(--delay,0ms)}.leader-row.first{background:#fff9db;border-color:#f4d35e}.leader-rank{font-size:22px;font-weight:1000;text-align:center}.leader-name{font-weight:1000}.leader-meta,.leader-gap{font-size:12px;color:#667085;margin-top:3px}.leader-score{text-align:right;font-size:20px;font-weight:1000}.move-up{color:#15803d;font-weight:1000}.move-down{color:#b91c1c;font-weight:1000}.move-flat{color:#98a2b3}.climber{max-width:680px;margin:12px auto;padding:12px 14px;border-radius:14px;background:#ecfdf3;border:1px solid #bbf7d0;font-weight:1000;text-align:center}.streak{display:inline-block;margin-left:6px;font-weight:1000}.personal-rank{max-width:680px;margin:14px auto;padding:14px 16px;border-radius:14px;background:#eef4ff;border:1px solid #cfe0ff;font-weight:900;text-align:center}@keyframes leaderIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.leader-row{animation:none}}@media(max-width:600px){.card{padding:15px;margin-top:10px}.wrap{padding:9px}.lesson{min-height:470px}.lesson-head{display:block;text-align:center}.lesson-head span{display:block;margin:4px}.choices{grid-template-columns:1fr}.game{min-height:500px}.scorebar{font-size:12px}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(145deg,#0f2f66,#2869d8);color:#172033}.wrap{max-width:960px;margin:auto;padding:16px}.brand{text-align:center;color:#fff;padding:8px 0 2px}.brand h1{margin:0;font-size:30px}.brand p{margin:6px 0 0;opacity:.85}.card{background:#fff;border-radius:28px;padding:24px;box-shadow:0 18px 50px #071a3d55;margin-top:20px}.hidden{display:none!important}.joinform{display:grid;gap:11px;max-width:480px;margin:auto}.field{border:2px solid #d8deea;border-radius:15px;padding:14px;font-size:20px;text-align:center;font-weight:900}.btn{border:0;border-radius:15px;padding:14px 18px;font-size:18px;font-weight:1000;cursor:pointer;background:#173b78;color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}.error{background:#fee2e2;color:#991b1b;padding:10px;border-radius:12px;text-align:center;margin-top:10px}.waiting{text-align:center;padding:35px 10px}.badge{display:inline-block;background:#eaf2ff;color:#173b78;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}.code{font-size:44px;font-weight:1000;letter-spacing:5px;color:#173b78;margin:12px 0}.lesson-head{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#667085;font-weight:900;font-size:13px;border-bottom:1px solid #edf0f4;padding-bottom:12px}.lesson{min-height:520px;display:flex;flex-direction:column;justify-content:center;max-width:820px;margin:auto}.lesson h2{font-size:clamp(34px,7vw,58px);line-height:1.15;color:#173b78;margin:0 0 24px;text-align:center}.body{font-size:clamp(20px,3vw,28px);line-height:1.65;white-space:pre-wrap;text-align:center}.sync{text-align:center;color:#7c8799;font-size:12px;margin-top:28px}.done{text-align:center;padding:40px 10px}.done h2{font-size:38px;color:#173b78}.scorebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #edf0f4}.score{font-size:22px;font-weight:1000;color:#173b78}.game{min-height:540px;padding:20px 0}.game h2{text-align:center;color:#173b78;font-size:clamp(28px,6vw,46px);margin:5px 0 16px}.timer{text-align:center;font-size:42px;font-weight:1000;color:#173b78;margin:8px}.prompt{text-align:center;font-size:clamp(26px,5vw,40px);font-weight:1000;margin:20px 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:720px;margin:18px auto}.choice{border:2px solid #dce4ef;background:#f8fafc;color:#172033;border-radius:16px;padding:18px;font-size:20px;font-weight:900;cursor:pointer}.choice:hover{border-color:#8eb3ef}.choice.locked{opacity:.55}.choice.correct{border-color:#16a34a;background:#dcfce7;color:#166534;opacity:1}.choice.wrong{border-color:#dc2626;background:#fee2e2;color:#991b1b;opacity:1}.feedback{text-align:center;font-weight:1000;min-height:28px;margin-top:10px}.feedback.good{color:#15803d}.feedback.bad{color:#b91c1c}.wordbank{direction:ltr;text-align:left;font-size:19px;line-height:1.8;background:#f8fafc;border:1px solid #e4e9f1;border-radius:16px;padding:16px}.bank{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;direction:ltr}.bank span{background:#eef4ff;color:#173b78;border-radius:999px;padding:6px 9px;font-weight:900}.answer{background:#dff7e8;border-radius:6px;padding:1px 4px;font-weight:1000}.blank{display:inline-block;min-width:70px;border-bottom:3px solid #173b78;color:transparent}.search-wrap{max-width:760px;margin:auto}.word-search-bank{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:10px auto 14px;direction:ltr}.word-search-bank span{background:#eef4ff;color:#173b78;border-radius:999px;padding:6px 9px;font-weight:900}.word-search-bank span.found{text-decoration:line-through;opacity:.38;background:#e5e7eb;color:#475569}.search-board{position:relative;width:min(100%,680px);aspect-ratio:1;margin:14px auto;touch-action:none;user-select:none}.letter-grid{position:absolute;inset:0;display:grid;z-index:1}.cell{display:grid;place-items:center;font-weight:1000;font-size:clamp(10px,2.2vw,21px);border:1px solid #e5e9f0;background:#fff;cursor:crosshair}.cell.selecting{background:#dbeafe}.word-lines{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.word-lines line{stroke:#2b6ee5;stroke-width:.62;stroke-linecap:round;opacity:.32}.found-list{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:8px}.found-list span{background:#dff7e8;border-radius:999px;padding:5px 8px;font-weight:900}.scramble{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px auto;max-width:760px}.token{border:2px solid #cfd8e6;background:#fff;border-radius:12px;padding:10px 12px;font-weight:900;font-size:18px;cursor:pointer}.sentence-line{min-height:60px;border:2px dashed #a7b8cf;border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center;max-width:760px;margin:auto}.sentence-line span{background:#eef4ff;border-radius:9px;padding:8px 10px;font-weight:900}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.smallbtn{border:0;border-radius:12px;padding:10px 13px;font-weight:900;cursor:pointer}.soft{background:#eef4ff;color:#173b78}.leaderboard{display:grid;gap:7px;max-width:520px;margin:20px auto;text-align:left}.rank{display:flex;justify-content:space-between;background:#f7f9fc;border:1px solid #e4e9f1;border-radius:12px;padding:10px 12px;font-weight:900}.leaderboard-showcase{display:grid;gap:10px;max-width:680px;margin:12px auto}.leader-row{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:13px 15px;border:1px solid #dfe6ef;border-radius:16px;background:#fff;animation:leaderIn .42s ease both;animation-delay:var(--delay,0ms)}.leader-row.first{background:#fff9db;border-color:#f4d35e}.leader-rank{font-size:22px;font-weight:1000;text-align:center}.leader-name{font-weight:1000}.leader-meta,.leader-gap{font-size:12px;color:#667085;margin-top:3px}.leader-score{text-align:right;font-size:20px;font-weight:1000}.move-up{color:#15803d;font-weight:1000}.move-down{color:#b91c1c;font-weight:1000}.move-flat{color:#98a2b3}.climber{max-width:680px;margin:12px auto;padding:12px 14px;border-radius:14px;background:#ecfdf3;border:1px solid #bbf7d0;font-weight:1000;text-align:center}.streak{display:inline-block;margin-left:6px;font-weight:1000}.personal-rank{max-width:680px;margin:14px auto;padding:14px 16px;border-radius:14px;background:#eef4ff;border:1px solid #cfe0ff;font-weight:900;text-align:center}.answer-compare{margin-top:9px;padding-top:8px;border-top:1px solid #e5e7eb;font-size:14px;line-height:1.55}.answer-compare .mine.good{color:#15803d;font-weight:1000}.answer-compare .mine.bad{color:#b91c1c;font-weight:1000}.answer-compare .correct-answer{color:#166534;font-weight:1000}.personal-review{max-width:680px;margin:22px auto 0;padding:16px;border-radius:18px;background:#f8fafc;border:1px solid #dce4ef;text-align:left}.personal-review h3{margin:0 0 10px;color:#173b78;text-align:center}.review-word{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #e5e7eb}.review-word:first-of-type{border-top:0}.review-word b{direction:ltr}@keyframes leaderIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.leader-row{animation:none}}@media(max-width:600px){.card{padding:15px;margin-top:10px}.wrap{padding:9px}.lesson{min-height:470px}.lesson-head{display:block;text-align:center}.lesson-head span{display:block;margin:4px}.choices{grid-template-columns:1fr}.game{min-height:500px}.scorebar{font-size:12px}}
 </style>
 </head>
 <body>
@@ -42,7 +42,7 @@
     </div>
 
     <div id="endView" class="hidden done">
-      <div style="font-size:60px">🏆</div><h2>Lesson complete</h2><p id="endTitle"></p><div class="score">Your score: <span id="finalScore">0</span></div><div class="leaderboard" id="finalLeaderboard"></div>
+      <div style="font-size:60px">🏆</div><h2>Lesson complete</h2><p id="endTitle"></p><div class="score">Your score: <span id="finalScore">0</span></div><div class="leaderboard" id="finalLeaderboard"></div><div id="personalReview" class="personal-review"></div>
     </div>
   </section>
 </main>
@@ -55,7 +55,7 @@ const C=window.LIVE_LESSON_CONFIG,U=window.LiveLesson,H=window.HanukkahLesson,$=
 const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
 const studentId=localStorage.getItem('liveLessonStudentId')||U.id();localStorage.setItem('liveLessonStudentId',studentId);
 let channel=null,roomCode='',studentName='',currentState=null,myScore=0,myStageScore=0,answeredKey='',lastAudioKey='',timerHandle=null;
-const foundByStage={},scrambleByStage={};
+const foundByStage={},scrambleByStage={},myAnswersByStage={},missedWords={},processedReviewStages=new Set();
 
 function setView(id){['joinView','waitingView','lessonView','gameView','endView'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');}
 function error(s){$('joinError').textContent=s;$('joinError').classList.remove('hidden');}
@@ -88,6 +88,54 @@ function visibleBank(bank,text,count){
 }
 function stageKey(){return currentState?currentState.stageIndex+'|'+(currentState.game?currentState.game.itemIndex:0):'';}
 function sendResult(payload){return broadcast('student_result',{...payload,studentId,name:studentName,stageIndex:currentState.stageIndex});}
+function addMissedWord(word){
+  const key=String(word||'').toLowerCase();if(!key)return;const vocab=H.vocabulary.find(v=>v.word.toLowerCase()===key);if(!vocab)return;
+  missedWords[key]=(missedWords[key]||0)+1;
+}
+function addMissedWordsForItem(stageType,item){
+  if(!item)return;
+  if(stageType==='speed_translation'||stageType==='listen_translate'){addMissedWord(item.term);return;}
+  if(stageType==='mystery_word'){addMissedWord(item.answer);return;}
+  const text=[item.prompt,item.clue,item.sentence,item.answer,item.correction].filter(Boolean).join(' ').toLowerCase();
+  H.vocabulary.forEach(v=>{if(text.includes(v.word.toLowerCase()))addMissedWord(v.word);});
+}
+function rememberAnswer(answer,correct,stageType,item){
+  const si=currentState.stageIndex,qi=currentState.game?currentState.game.itemIndex:0;
+  if(!myAnswersByStage[si])myAnswersByStage[si]={};
+  myAnswersByStage[si][qi]={answer:String(answer??''),correct:!!correct};
+  if(!correct)addMissedWordsForItem(stageType,item);
+}
+function processUnansweredReview(s){
+  const si=currentState.stageIndex;if(processedReviewStages.has(si))return;
+  if(s.type==='word_search'){
+    const found=foundByStage['stage-'+si]||new Set();
+    s.words.forEach(w=>{if(!found.has(String(w).toUpperCase()))addMissedWord(w);});
+  }else{
+    const list=s.items||s.rounds||[],answers=myAnswersByStage[si]||{};
+    list.forEach((item,i)=>{if(!answers[i])addMissedWordsForItem(s.type,item);});
+  }
+  processedReviewStages.add(si);
+}
+function correctAnswerDisplay(s,index){
+  if(s.type==='word_search')return '';
+  const item=(s.items||s.rounds||[])[index];if(!item)return '';
+  if(s.type==='find_mistake')return item.answer+' → '+item.correction;
+  if(s.type==='sentence_scramble')return item.sentence;
+  return item.answer||'';
+}
+function personalAnswerHtml(s,index){
+  if(s.type==='word_search'){
+    const found=foundByStage['stage-'+currentState.stageIndex]||new Set(),word=String(s.words[index]||'').toUpperCase(),ok=found.has(word);
+    return '<div class="answer-compare"><div class="mine '+(ok?'good':'bad')+'">Your result: '+(ok?'✓ Found':'✗ Not found')+'</div></div>';
+  }
+  const rec=(myAnswersByStage[currentState.stageIndex]||{})[index],mine=rec&&rec.answer?rec.answer:'No answer',ok=!!(rec&&rec.correct),correct=correctAnswerDisplay(s,index);
+  return '<div class="answer-compare"><div class="mine '+(ok?'good':'bad')+'">Your answer: '+U.esc(mine)+'</div><div class="correct-answer">Correct answer: '+U.esc(correct)+'</div></div>';
+}
+function renderPersonalReview(){
+  const entries=Object.entries(missedWords).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5);
+  if(!entries.length){$('personalReview').innerHTML='<h3>🎯 Personal Review</h3><div style="text-align:center;font-weight:900">Excellent — no priority words to review.</div>';return;}
+  $('personalReview').innerHTML='<h3>🎯 Personal Review</h3><div style="text-align:center;margin-bottom:8px">Your words to review / המילים שלך לחזרה</div>'+entries.map(([word,count])=>{const v=H.vocabulary.find(x=>x.word===word);return '<div class="review-word"><b>'+U.esc(word)+'</b><span>'+U.esc(v?v.he:'')+(count>1?' · '+count+' misses':'')+'</span></div>';}).join('');
+}
 function lockChoices(key){
   answeredKey=key;document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;b.classList.add('locked');});
 }
@@ -130,13 +178,13 @@ function reviewItems(s){
   return [];
 }
 function renderGameReview(c,p){
-  const s=p.stage,items=reviewItems(s),board=p.leaderboard||[],top=board.slice(0,5);
+  const s=p.stage;processUnansweredReview(s);const items=reviewItems(s),board=p.leaderboard||[],top=board.slice(0,5);
   const meIndex=board.findIndex(x=>x.studentId===studentId),me=meIndex>=0?board[meIndex]:{rank:0,stageScore:myStageScore||0,score:myScore||0};
   const climber=board.filter(x=>Number(x.rankChange)>0).sort((a,b)=>b.rankChange-a.rankChange||b.stageScore-a.stageScore)[0];
   const rows=top.length?top.map((x,i)=>{const move=x.rankChange>0?'<span class="move-up">↑ '+x.rankChange+'</span>':x.rankChange<0?'<span class="move-down">↓ '+Math.abs(x.rankChange)+'</span>':'<span class="move-flat">—</span>';const gap=x.rank===1?'🥇 Leader':Number(x.behindLeader||0)+' pts behind 1st';const streak=Number(x.streak)>=2?'<span class="streak">🔥 '+x.streak+' in a row</span>':'';return '<div class="leader-row '+(x.rank===1?'first':'')+'" style="--delay:'+(i*90)+'ms"><div class="leader-rank">#'+x.rank+'</div><div><div class="leader-name">'+U.esc(x.name)+' '+move+streak+'</div><div class="leader-meta">Game: '+Number(x.stageScore||0)+' · '+gap+'</div></div><div class="leader-score">'+Number(x.score||0)+'</div></div>';}).join(''):'<div class="sync">No scores yet.</div>';
   let target='';if(meIndex===0)target='You are #1 · Keep the lead!';else if(meIndex>0){const next=board[meIndex-1],gap=Math.max(1,Number(next.score||0)-Number(me.score||0)+1);target='You are #'+me.rank+' · Next target: '+U.esc(next.name)+' · '+gap+' pts to pass';}else target='Your ranking will appear after you score.';
   c.innerHTML='<div class="badge">GAME COMPLETE</div><h2 style="margin-top:12px">Answer Review</h2>'+
-    '<div style="display:grid;gap:8px;max-width:820px;margin:0 auto">'+items.map((x,i)=>'<div class="wordbank"><b>'+(i+1)+'. '+U.esc(x.main)+'</b>'+(x.detail?'<div style="margin-top:5px;font-size:15px">'+U.esc(x.detail)+'</div>':'')+(x.detailHe?'<div dir="rtl" style="margin-top:6px;font-size:15px;font-weight:800;text-align:right;color:#334155">עברית: '+U.esc(x.detailHe)+'</div>':'')+'</div>').join('')+'</div>'+
+    '<div style="display:grid;gap:8px;max-width:820px;margin:0 auto">'+items.map((x,i)=>'<div class="wordbank"><b>'+(i+1)+'. '+U.esc(x.main)+'</b>'+(x.detail?'<div style="margin-top:5px;font-size:15px">'+U.esc(x.detail)+'</div>':'')+(x.detailHe?'<div dir="rtl" style="margin-top:6px;font-size:15px;font-weight:800;text-align:right;color:#334155">עברית: '+U.esc(x.detailHe)+'</div>':'')+personalAnswerHtml(s,i)+'</div>').join('')+'</div>'+
     '<div class="score" style="text-align:center;margin:24px 0 8px">Game score: '+Number(me.stageScore||0)+' · Total: '+Number(me.score||myScore||0)+'</div>'+
     '<h2 style="font-size:30px;margin-top:20px">🏆 Top 5</h2>'+
     (climber?'<div class="climber">🚀 Biggest Climber: '+U.esc(climber.name)+' · ↑ '+climber.rankChange+' places</div>':'')+
@@ -156,7 +204,7 @@ function renderTranslation(c,p,isListen){
     if(answeredKey===key)return;
     const correct=opt===item.answer;
     b.classList.add(correct?'correct':'wrong');
-    lockChoices(key);
+    lockChoices(key);rememberAnswer(opt,correct,s.type,item);
     sendResult({kind:'answer',answer:opt,questionIndex:g.itemIndex,stageType:s.type});
     const feedback=$('gameContent').querySelector('.feedback');
     feedback.className='feedback '+(correct?'good':'bad');
@@ -174,7 +222,7 @@ function renderEnglishChallenge(c,p){
     if(answeredKey===key)return;
     const correct=opt===item.answer;
     b.classList.add(correct?'correct':'wrong');
-    lockChoices(key);
+    lockChoices(key);rememberAnswer(opt,correct,s.type,item);
     sendResult({kind:'answer',answer:opt,questionIndex:g.itemIndex,stageType:s.type});
     const feedback=$('gameContent').querySelector('.feedback');
     feedback.className='feedback '+(correct?'good':'bad');
@@ -263,19 +311,20 @@ function renderScramble(c,p){
   const box=document.createElement('div');box.className='scramble';item.scrambled.forEach((tok,i)=>{const b=document.createElement('button');b.className='token';b.type='button';b.textContent=tok;b.disabled=state.used.has(i)||state.submitted;b.onclick=()=>{state.used.add(i);state.selected.push({i,tok});renderScramble(c,p);};box.appendChild(b);});c.appendChild(box);
   const actions=document.createElement('div');actions.className='actions';
   const undo=document.createElement('button');undo.className='smallbtn soft';undo.textContent='Undo';undo.disabled=!state.selected.length||state.submitted;undo.onclick=()=>{const x=state.selected.pop();if(x)state.used.delete(x.i);renderScramble(c,p);};actions.appendChild(undo);
-  const submit=document.createElement('button');submit.className='smallbtn btn';submit.textContent=item.multiplier?'LOCK IN ×2':'LOCK IN';submit.disabled=!state.selected.length||state.submitted;submit.onclick=()=>{state.submitted=true;state.correct=H.normalizeSentence(state.selected.map(x=>x.tok).join(' '))===H.normalizeSentence(item.sentence);sendResult({kind:'scramble',answer:state.selected.map(x=>x.tok).join(' '),roundIndex:g.itemIndex});renderScramble(c,p);};actions.appendChild(submit);c.appendChild(actions);
+  const submit=document.createElement('button');submit.className='smallbtn btn';submit.textContent=item.multiplier?'LOCK IN ×2':'LOCK IN';submit.disabled=!state.selected.length||state.submitted;submit.onclick=()=>{state.submitted=true;const built=state.selected.map(x=>x.tok).join(' ');state.correct=H.normalizeSentence(built)===H.normalizeSentence(item.sentence);rememberAnswer(built,state.correct,s.type,item);sendResult({kind:'scramble',answer:built,roundIndex:g.itemIndex});renderScramble(c,p);};actions.appendChild(submit);c.appendChild(actions);
   line.innerHTML=state.selected.map(x=>'<span>'+U.esc(x.tok)+'</span>').join('')||'<span style="background:none;color:#8a95a5">Build the sentence here</span>';
   if(state.submitted){const f=document.createElement('div');f.className='feedback '+(state.correct?'good':'bad');f.textContent=state.correct?'✓ Correct!':'✗ Not correct';c.appendChild(f);}
 }
 function updateScore(p){if(!p)return;if(p.studentId===studentId){myScore=Number(p.total)||myScore;myStageScore=Number(p.stageScore)||myStageScore;$('myScore').textContent=myScore;$('finalScore').textContent=myScore;}}
 function showEnd(p){
   if(timerHandle)clearInterval(timerHandle);$('endTitle').textContent=(p&&p.lessonTitle)||'';$('finalScore').textContent=myScore;
-  const list=(p&&p.leaderboard)||[];$('finalLeaderboard').innerHTML=list.slice(0,10).map(x=>'<div class="rank"><span>'+x.rank+'. '+U.esc(x.name)+'</span><b>'+x.score+'</b></div>').join('');setView('endView');
+  const list=(p&&p.leaderboard)||[];$('finalLeaderboard').innerHTML=list.slice(0,10).map(x=>'<div class="rank"><span>'+x.rank+'. '+U.esc(x.name)+'</span><b>'+x.score+'</b></div>').join('');renderPersonalReview();setView('endView');
 }
 function connect(){
   $('joinError').classList.add('hidden');roomCode=$('room').value.trim();studentName=$('name').value.trim();
   if(!/^\d{6}$/.test(roomCode)){error('Enter the 6-digit room code.');return;}if(studentName.length<2){error('Enter your name.');return;}
   localStorage.setItem('liveLessonRoom',roomCode);localStorage.setItem('liveLessonName',studentName);
+  Object.keys(missedWords).forEach(k=>delete missedWords[k]);Object.keys(myAnswersByStage).forEach(k=>delete myAnswersByStage[k]);processedReviewStages.clear();
   if(channel)sb.removeChannel(channel);
   channel=sb.channel(U.topic(roomCode),{config:{broadcast:{ack:true,self:false},presence:{key:'student-'+studentId},private:false}})
     .on('broadcast',{event:'lesson_state'},({payload})=>{if(payload&&payload.lessonType==='hanukkah'){if(payload.phase==='lobby')renderLobby(payload);else renderHanukkah(payload);}else showLesson(payload);})
