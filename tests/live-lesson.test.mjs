@@ -62,6 +62,7 @@ test('Hanukkah live lesson contains the locked vocabulary and game sequence', as
   assert.match(lesson, /gather/);
   assert.match(lesson, /traditions/);
   assert.match(lesson, /speed_translation/);
+  assert.match(lesson, /text_review/);
   assert.match(lesson, /word_search/);
   assert.match(lesson, /true_false/);
   assert.match(lesson, /find_mistake/);
@@ -71,6 +72,20 @@ test('Hanukkah live lesson contains the locked vocabulary and game sequence', as
   assert.match(lesson, /durationMs:\s*10000/);
   assert.match(lesson, /durationMs:\s*120000/);
   assert.equal((lesson.match(/word:\s*'/g) || []).length, 16);
+});
+
+test('Hanukkah lesson reviews the three paragraphs with Hebrew translation and word explanations', async () => {
+  const [host, student, lesson] = await Promise.all([
+    read('hanukkah-live.html'),
+    read('live-lesson-join.html'),
+    read('hanukkah-live-lesson.js')
+  ]);
+  assert.match(lesson, /type:'text_review'/);
+  assert.match(lesson, /translation:/);
+  assert.match(lesson, /notes:/);
+  assert.match(host, /חשוף תרגום/);
+  assert.match(host, /חשוף הסבר מילים/);
+  assert.match(student, /text_review/);
 });
 
 test('Hanukkah word search uses classic straight-line marking with a word bank', async () => {
