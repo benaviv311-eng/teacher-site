@@ -92,7 +92,7 @@ function renderTeacher(){
     const total=countAnswers(s.paragraph),b=document.createElement('button');b.className='btn primary';b.textContent=revealCount<total?'חשוף תשובה הבאה':'כל התשובות נחשפו ✓';b.disabled=revealCount>=total;b.onclick=()=>{revealCount++;renderTeacher();sendState();};controls.appendChild(b);
     const all=document.createElement('button');all.className='btn soft';all.textContent='חשוף הכול';all.disabled=revealCount>=total;all.onclick=()=>{revealCount=total;renderTeacher();sendState();};controls.appendChild(all);
   }else if(s.type==='word_search'){
-    c.innerHTML='<div class="timer">'+(game.active?formatMs(game.endsAt-Date.now()):game.completed?'נגמר':'2:00')+'</div><div>20 מילים על חנוכה ואוכל. התלמידים מקלידים בלבד; מילה נכונה מסומנת אוטומטית אצלם.</div>';
+    c.innerHTML='<div class="timer">'+(game.active?formatMs(game.endsAt-Date.now()):game.completed?'נגמר':'2:00')+'</div><div>20 מילים על חנוכה ואוכל. לתלמידים יש בנק מילים, והם מסמנים כל מילה בקו ישר — אופקי, אנכי או אלכסוני, לשני הכיוונים.</div>';
     addStartButton(controls,'התחל 2 דקות');
   }else{
     const items=s.items||s.rounds||[],idx=game.itemIndex||0,item=items[idx];
