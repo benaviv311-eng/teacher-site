@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BenAviv Games — Live Lesson</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(145deg,#0f2f66,#2869d8);color:#172033}.wrap{max-width:900px;margin:auto;padding:16px}.brand{text-align:center;color:#fff;padding:8px 0 2px}.brand h1{margin:0;font-size:30px}.brand p{margin:6px 0 0;opacity:.85}.card{background:#fff;border-radius:28px;padding:24px;box-shadow:0 18px 50px #071a3d55;margin-top:20px}.hidden{display:none!important}.joinform{display:grid;gap:11px;max-width:480px;margin:auto}.field{border:2px solid #d8deea;border-radius:15px;padding:14px;font-size:20px;text-align:center;font-weight:900}.btn{border:0;border-radius:15px;padding:14px 18px;font-size:18px;font-weight:1000;cursor:pointer;background:#173b78;color:#fff}.error{background:#fee2e2;color:#991b1b;padding:10px;border-radius:12px;text-align:center;margin-top:10px}.waiting{text-align:center;padding:35px 10px}.badge{display:inline-block;background:#eaf2ff;color:#173b78;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}.code{font-size:44px;font-weight:1000;letter-spacing:5px;color:#173b78;margin:12px 0}.lesson-head{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#667085;font-weight:900;font-size:13px;border-bottom:1px solid #edf0f4;padding-bottom:12px}.lesson{min-height:520px;display:flex;flex-direction:column;justify-content:center;max-width:780px;margin:auto}.lesson h2{font-size:clamp(34px,7vw,58px);line-height:1.15;color:#173b78;margin:0 0 24px;text-align:center}.body{font-size:clamp(20px,3vw,28px);line-height:1.65;white-space:pre-wrap;text-align:center}.sync{text-align:center;color:#7c8799;font-size:12px;margin-top:28px}.done{text-align:center;padding:50px 10px}.done h2{font-size:38px;color:#173b78}@media(max-width:600px){.card{padding:17px;margin-top:10px}.wrap{padding:9px}.lesson{min-height:470px}.lesson-head{display:block;text-align:center}.lesson-head span{display:block;margin:4px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><h1>🎮 BenAviv Games</h1><p>Live Learning Games</p></div>
+  <section class="card">
+    <div id="joinView">
+      <div class="joinform">
+        <h2 style="text-align:center;margin:0">Join Live Lesson</h2>
+        <input class="field" id="room" inputmode="numeric" maxlength="6" placeholder="ROOM CODE">
+        <input class="field" id="name" maxlength="24" placeholder="YOUR NAME">
+        <button class="btn" id="joinBtn">JOIN LESSON</button>
+      </div>
+      <div id="joinError" class="error hidden"></div>
+    </div>
+
+    <div id="waitingView" class="hidden waiting">
+      <span class="badge">CONNECTED</span>
+      <div class="code" id="waitingCode"></div>
+      <h2 id="hello"></h2>
+      <p>Waiting for your teacher to show the lesson...</p>
+    </div>
+
+    <div id="lessonView" class="hidden">
+      <div class="lesson-head"><span id="lessonTitle"></span><span id="slideCounter"></span></div>
+      <div class="lesson">
+        <h2 id="slideTitle"></h2>
+        <div class="body" id="slideBody"></div>
+        <div class="sync">Your screen follows the teacher automatically.</div>
+      </div>
+    </div>
+
+    <div id="endView" class="hidden done">
+      <div style="font-size:60px">✅</div>
+      <h2>Lesson complete</h2>
+      <p id="endTitle"></p>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
+<script src="live-lesson-common.js"></script>
+<script>
+const C=window.LIVE_LESSON_CONFIG,U=window.LiveLesson,$=id=>document.getElementById(id);
+const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
+const studentId=localStorage.getItem('liveLessonStudentId')||U.id();localStorage.setItem('liveLessonStudentId',studentId);
+let channel=null,roomCode='',studentName='';
+
+function setView(id){['joinView','waitingView','lessonView','endView'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');}
+function error(s){$('joinError').textContent=s;$('joinError').classList.remove('hidden');}
+function broadcast(event,payload){if(channel)return channel.send({type:'broadcast',event,payload});}
+function showLesson(p){
+  if(!p||p.phase!=='lesson'||!p.slide)return;
+  $('lessonTitle').textContent=p.lessonTitle||'Live Lesson';
+  $('slideCounter').textContent='Step '+(Number(p.index)+1)+' of '+p.total;
+  $('slideTitle').textContent=p.slide.title||'';
+  $('slideBody').textContent=p.slide.body||'';
+  setView('lessonView');
+}
+function connect(){
+  $('joinError').classList.add('hidden');
+  roomCode=$('room').value.trim();studentName=$('name').value.trim();
+  if(!/^\d{6}$/.test(roomCode)){error('Enter the 6-digit room code.');return;}
+  if(studentName.length<2){error('Enter your name.');return;}
+  localStorage.setItem('liveLessonRoom',roomCode);localStorage.setItem('liveLessonName',studentName);
+  if(channel)sb.removeChannel(channel);
+  channel=sb.channel(U.topic(roomCode),{config:{broadcast:{ack:true,self:false},presence:{key:'student-'+studentId},private:false}})
+    .on('broadcast',{event:'lesson_state'},({payload})=>showLesson(payload))
+    .on('broadcast',{event:'lesson_end'},({payload})=>{$('endTitle').textContent=(payload&&payload.lessonTitle)||'';setView('endView');})
+    .subscribe(async status=>{
+      if(status==='SUBSCRIBED'){
+        await channel.track({role:'student',studentId,name:studentName,room:roomCode,onlineAt:new Date().toISOString()});
+        $('waitingCode').textContent=roomCode;$('hello').textContent='Hi, '+studentName+'!';setView('waitingView');
+        await broadcast('state_request',{studentId,name:studentName});
+      }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){
+        error('Could not connect. Check the room code and try again.');setView('joinView');
+      }
+    });
+}
+$('joinBtn').onclick=connect;
+$('room').addEventListener('keydown',e=>{if(e.key==='Enter')$('name').focus();});
+$('name').addEventListener('keydown',e=>{if(e.key==='Enter')connect();});
+const params=new URLSearchParams(location.search);
+$('room').value=params.get('room')||localStorage.getItem('liveLessonRoom')||'';
+$('name').value=params.get('name')||localStorage.getItem('liveLessonName')||'';
+if(params.get('autojoin')==='1'&&/^\d{6}$/.test($('room').value.trim())&&$('name').value.trim().length>=2)setTimeout(connect,80);
+</script>
+</body>
+</html>
