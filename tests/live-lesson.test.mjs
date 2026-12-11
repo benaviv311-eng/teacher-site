@@ -46,3 +46,16 @@ test('BenAviv Games portal offers both Game and Live Lesson modes', async () => 
   assert.match(play, /live-lesson-join\.html/);
   assert.match(play, /english-kahoot-join\.html/);
 });
+
+
+test('BenAviv Games teacher hub exposes quiz, live lesson and student entry', async () => {
+  const [hub, nav] = await Promise.all([
+    read('benaviv-games.html'),
+    read('site-nav.js')
+  ]);
+  assert.match(hub, /English Kahoot Generator/);
+  assert.match(hub, /Live Lesson Builder/);
+  assert.match(hub, /play\.html/);
+  assert.match(hub, /live-lesson\.html/);
+  assert.match(nav, /benaviv-games\.html/);
+});
