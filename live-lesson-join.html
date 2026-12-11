@@ -121,12 +121,12 @@ function renderHanukkah(p){
 }
 function reviewItems(s){
   if(s.type==='word_search')return s.words.map(w=>({main:w.toUpperCase(),detail:'Word Search'}));
-  if(s.type==='speed_translation')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:'Translation'}));
-  if(s.type==='listen_translate')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:x.sentence||''}));
-  if(s.type==='true_false')return s.items.map(x=>({main:x.prompt+' — '+x.answer,detail:x.explanation||''}));
-  if(s.type==='find_mistake')return s.items.map(x=>({main:x.prompt,detail:'Correction: '+x.answer+' → '+x.correction}));
-  if(s.type==='mystery_word')return s.items.map(x=>({main:x.clue,detail:'Answer: '+x.answer}));
-  if(s.type==='sentence_scramble')return s.rounds.map(x=>({main:x.sentence,detail:x.multiplier?'Final Boss ×2':''}));
+  if(s.type==='speed_translation')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:'Translation',detailHe:'תרגום: '+x.answer}));
+  if(s.type==='listen_translate')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:x.sentence||'',detailHe:x.sentenceHe||''}));
+  if(s.type==='true_false')return s.items.map(x=>({main:x.prompt+' — '+x.answer,detail:x.explanation||'',detailHe:x.explanationHe||''}));
+  if(s.type==='find_mistake')return s.items.map(x=>({main:x.prompt,detail:'Correction: '+x.answer+' → '+x.correction,detailHe:x.translation||''}));
+  if(s.type==='mystery_word')return s.items.map(x=>({main:x.clue,detail:'Answer: '+x.answer,detailHe:x.clueHe||''}));
+  if(s.type==='sentence_scramble')return s.rounds.map(x=>({main:x.sentence,detail:x.multiplier?'Final Boss ×2':'',detailHe:x.translation||''}));
   return [];
 }
 function renderGameReview(c,p){
