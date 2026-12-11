@@ -86,6 +86,22 @@ test('Hanukkah lesson adds three fast English challenge formats', async () => {
   assert.match(student, /mystery_word/);
 });
 
+test('Every scored Hanukkah game ends with answer review and a score leaderboard', async () => {
+  const [host, student, lesson] = await Promise.all([
+    read('hanukkah-live.html'),
+    read('live-lesson-join.html'),
+    read('hanukkah-live-lesson.js')
+  ]);
+  assert.match(host, /stageScores/);
+  assert.match(host, /renderGameReview/);
+  assert.match(host, /stageScore/);
+  assert.match(student, /renderGameReview/);
+  assert.match(student, /Answer Review/);
+  assert.match(student, /Game score/);
+  assert.match(student, /Total/);
+  assert.match(lesson, /explanation:/);
+});
+
 test('Listening game plays the word once and then its sentence once', async () => {
   const student = await read('live-lesson-join.html');
   const lesson = await read('hanukkah-live-lesson.js');
