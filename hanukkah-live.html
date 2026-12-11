@@ -53,14 +53,17 @@ const C=window.LIVE_LESSON_CONFIG,U=window.LiveLesson,H=window.HanukkahLesson,$=
 const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
 const hostId=sessionStorage.getItem('hanukkahHostId')||U.id();sessionStorage.setItem('hanukkahHostId',hostId);
 let channel=null,code='',stageIndex=0,revealCount=0,game={active:false,completed:false,itemIndex:0,startedAt:0,endsAt:0};
-let students={},scores={},answered=new Set(),foundWords={},timerHandle=null;
+let students={},scores={},stageScores={},answered=new Set(),foundWords={},timerHandle=null;
 
 function joinUrl(){const u=new URL('play.html',location.href);u.searchParams.set('mode','lesson');u.searchParams.set('room',code);return u.href;}
 function broadcast(event,payload){if(channel)return channel.send({type:'broadcast',event,payload});}
 function stage(){return H.stages[stageIndex];}
 function currentPayload(){return {phase:'lesson',lessonType:'hanukkah',lessonTitle:H.title,room:code,stageIndex,totalStages:H.stages.length,stage:stage(),revealCount,game:{...game},leaderboard:getLeaderboard()};}
 function sendState(){if(channel)broadcast('lesson_state',currentPayload());}
-function getLeaderboard(){return Object.values(scores).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).map((x,i)=>({rank:i+1,name:x.name,score:x.score,studentId:x.studentId}));}
+function getLeaderboard(){
+  const current=stageScores[stageIndex]||{};
+  return Object.values(scores).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).map((x,i)=>({rank:i+1,name:x.name,score:x.score,stageScore:current[x.studentId]||0,studentId:x.studentId}));
+}
 function renderLeaderboard(){
   const list=getLeaderboard();$('leaderboard').innerHTML=list.length?list.slice(0,10).map(x=>'<div class="rank"><span>'+x.rank+'. '+U.esc(x.name)+'</span><b>'+x.score+'</b></div>').join(''):'<div class="empty">הניקוד יופיע כאן.</div>';
 }
@@ -82,6 +85,22 @@ function visibleBank(bank,text,count){
   const revealed=[...String(text).matchAll(/\[\[([^\]]+)\]\]/g)].slice(0,count).map(m=>m[1].trim().toLowerCase());
   return bank.filter(word=>!revealed.includes(String(word).trim().toLowerCase()));
 }
+function reviewItems(s){
+  if(s.type==='word_search')return s.words.map(w=>({main:w.toUpperCase(),detail:'Word Search'}));
+  if(s.type==='speed_translation')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:'Translation'}));
+  if(s.type==='listen_translate')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:x.sentence||''}));
+  if(s.type==='true_false')return s.items.map(x=>({main:x.prompt+' — '+x.answer,detail:x.explanation||''}));
+  if(s.type==='find_mistake')return s.items.map(x=>({main:x.prompt,detail:'Correction: '+x.answer+' → '+x.correction}));
+  if(s.type==='mystery_word')return s.items.map(x=>({main:x.clue,detail:'Answer: '+x.answer}));
+  if(s.type==='sentence_scramble')return s.rounds.map(x=>({main:x.sentence,detail:x.multiplier?'Final Boss ×2':''}));
+  return [];
+}
+function renderGameReview(s){
+  const answers=reviewItems(s).map((x,i)=>'<div class="solution"><b>'+(i+1)+'. '+U.esc(x.main)+'</b>'+(x.detail?'<div style="margin-top:4px;font-size:14px;font-weight:700">'+U.esc(x.detail)+'</div>':'')+'</div>').join('');
+  const board=getLeaderboard();
+  const ranks=board.length?board.map(x=>'<div class="rank"><span>'+x.rank+'. '+U.esc(x.name)+'</span><span>משחק: <b>'+x.stageScore+'</b> · סה״כ: <b>'+x.score+'</b></span></div>').join(''):'<div class="empty">אין עדיין ניקוד.</div>';
+  return '<div class="kicker">סיכום המשחק</div><h2 style="margin-top:6px">תשובות והסברים</h2><div style="display:grid;gap:8px">'+answers+'</div><h3 style="margin:24px 0 8px">🏆 טבלת דירוג</h3><div class="leaderboard">'+ranks+'</div>';
+}
 function renderStageBar(){$('stageBar').innerHTML=H.stages.map((s,i)=>'<span class="pill '+(i===stageIndex?'current':'')+'">'+(i+1)+'</span>').join('');}
 function renderTeacher(){
   renderStageBar();const s=stage();$('stageCounter').textContent='שלב '+(stageIndex+1)+' מתוך '+H.stages.length;$('stageTitle').textContent=s.title;
@@ -91,6 +110,8 @@ function renderTeacher(){
     c.innerHTML='<div class="wordbank">'+blanks(s.paragraph,revealCount)+'</div><div class="bank">'+bank.map(x=>'<span>'+U.esc(x)+'</span>').join('')+'</div>';
     const total=countAnswers(s.paragraph),b=document.createElement('button');b.className='btn primary';b.textContent=revealCount<total?'חשוף תשובה הבאה':'כל התשובות נחשפו ✓';b.disabled=revealCount>=total;b.onclick=()=>{revealCount++;renderTeacher();sendState();};controls.appendChild(b);
     const all=document.createElement('button');all.className='btn soft';all.textContent='חשוף הכול';all.disabled=revealCount>=total;all.onclick=()=>{revealCount=total;renderTeacher();sendState();};controls.appendChild(all);
+  }else if(game.completed){
+    c.innerHTML=renderGameReview(s);
   }else if(s.type==='word_search'){
     c.innerHTML='<div class="timer">'+(game.active?formatMs(game.endsAt-Date.now()):game.completed?'נגמר':'2:00')+'</div><div>20 מילים על חנוכה ואוכל. לתלמידים יש בנק מילים, והם מסמנים כל מילה בקו ישר — אופקי, אנכי או אלכסוני, לשני הכיוונים.</div><div class="bank">'+s.words.map(x=>'<span>'+U.esc(x.toUpperCase())+'</span>').join('')+'</div>';
     addStartButton(controls,'התחל 2 דקות');
@@ -112,7 +133,7 @@ function addStartButton(container,label){const b=document.createElement('button'
 function resetStageState(){clearTimer();revealCount=0;game={active:false,completed:false,itemIndex:0,startedAt:0,endsAt:0};answered=new Set();foundWords={};}
 function goStage(delta){const n=stageIndex+delta;if(n<0||n>=H.stages.length)return;resetStageState();stageIndex=n;renderTeacher();sendState();}
 function startGame(){
-  const s=stage();answered=new Set();foundWords={};game={active:true,completed:false,itemIndex:0,startedAt:Date.now(),endsAt:0};
+  const s=stage();answered=new Set();foundWords={};stageScores[stageIndex]={};game={active:true,completed:false,itemIndex:0,startedAt:Date.now(),endsAt:0};
   if(s.type==='word_search'){game.endsAt=Date.now()+s.durationMs;sendState();renderTeacher();startTicker();}
   else startRound();
 }
@@ -133,7 +154,9 @@ function advanceTimed(){
 }
 function award(studentId,delta){
   if(!scores[studentId]){const s=students[studentId];scores[studentId]={studentId,name:s?s.name:'Student',score:0};}
-  scores[studentId].score+=delta;renderLeaderboard();broadcast('score_update',{studentId,delta,total:scores[studentId].score,leaderboard:getLeaderboard()});
+  if(!stageScores[stageIndex])stageScores[stageIndex]={};
+  stageScores[stageIndex][studentId]=(stageScores[stageIndex][studentId]||0)+delta;
+  scores[studentId].score+=delta;renderLeaderboard();broadcast('score_update',{studentId,delta,total:scores[studentId].score,stageScore:stageScores[stageIndex][studentId],leaderboard:getLeaderboard()});
 }
 function handleResult(p){
   if(!p||!p.studentId||p.stageIndex!==stageIndex||!game.active)return;
@@ -158,7 +181,7 @@ function handleResult(p){
   }
 }
 function openRoom(){
-  code=U.roomCode();stageIndex=0;resetStageState();students={};scores={};
+  code=U.roomCode();stageIndex=0;resetStageState();students={};scores={};stageScores={};
   if(channel)sb.removeChannel(channel);
   channel=sb.channel(U.topic(code),{config:{broadcast:{ack:true,self:false},presence:{key:'host-'+hostId},private:false}})
     .on('presence',{event:'sync'},syncStudents)
