@@ -79,3 +79,17 @@ test('Verb auto-topic has enough source words for a full generated game', async 
     assert.match(generator, new RegExp(`word:'${word}'`));
   }
 });
+
+
+test('BenAviv Games student entry is short, branded and routes into the live English game', async () => {
+  const [play, join] = await Promise.all([
+    read('play.html'),
+    read('english-kahoot-join.html')
+  ]);
+  assert.match(play, /BenAviv Games/);
+  assert.match(play, /id=["']room["']/);
+  assert.match(play, /id=["']name["']/);
+  assert.match(play, /english-kahoot-join\.html/);
+  assert.match(join, /BenAviv Games/);
+  assert.match(join, /autojoin/);
+});
