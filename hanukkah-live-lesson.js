@@ -91,10 +91,40 @@
   const speedItems = vocabulary.map(v=>({term:v.word, answer:v.he, options:optionMap[v.word]}));
   const listenItems = vocabulary.map(v=>({term:v.word, answer:v.he, options:optionMap[v.word], sentence:listenSentenceMap[v.word]}));
 
+  const trueFalseItems = [
+    {prompt:'Latkes are usually fried in oil.', answer:'True', options:['True','False']},
+    {prompt:'Leftovers are food that has not been eaten yet.', answer:'True', options:['True','False']},
+    {prompt:'If you are starving, you are completely full.', answer:'False', options:['True','False']},
+    {prompt:'Crispy food is usually soft and wet on the outside.', answer:'False', options:['True','False']},
+    {prompt:'Families can have different Hanukkah traditions.', answer:'True', options:['True','False']},
+    {prompt:'To refill a drink means to empty the glass.', answer:'False', options:['True','False']}
+  ];
+
+  const mistakeItems = [
+    {prompt:'My grandmother pack the leftovers after dinner.', answer:'pack', correction:'packs', options:['My grandmother','pack','the leftovers','after dinner']},
+    {prompt:'We gathers around the table for the meal.', answer:'gathers', correction:'gather', options:['We','gathers','around the table','for the meal']},
+    {prompt:'The latkes is crispy and filling.', answer:'is', correction:'are', options:['The latkes','is','crispy','and filling']},
+    {prompt:'My uncle grate the potatoes carefully.', answer:'grate', correction:'grates', options:['My uncle','grate','the potatoes','carefully']},
+    {prompt:'Dad refill everyone’s drinks during dinner.', answer:'refill', correction:'refills', options:['Dad','refill','everyone’s drinks','during dinner']},
+    {prompt:'I prefers savory food to sweet doughnuts.', answer:'prefers', correction:'prefer', options:['I','prefers','savory food','to sweet doughnuts']}
+  ];
+
+  const mysteryItems = [
+    {clue:'You feel this when you have not eaten for a long time.', answer:'starving', options:['starving','crispy','satisfied','greasy']},
+    {clue:'Food that makes you feel full for a long time.', answer:'filling', options:['filling','uncomfortable','leftovers','traditions']},
+    {clue:'Food that is crunchy on the outside.', answer:'crispy', options:['crispy','greasy','starving','satisfied']},
+    {clue:'Food that remains after the meal is finished.', answer:'leftovers', options:['leftovers','traditions','ingredients','dessert']},
+    {clue:'Things a family does again every holiday or year.', answer:'traditions', options:['traditions','leftovers','dinner','potatoes']},
+    {clue:'To put food into containers or bags for later.', answer:'pack', options:['pack','serve','grate','refill']}
+  ];
+
   const stages = [
     ...wordBanks.map((b,i)=>({id:'wordbank-'+(i+1),type:'word_bank',title:b.title,paragraph:b.paragraph,bank:b.bank})),
     {id:'speed-translation',type:'speed_translation',title:'Speed Translation',durationMs:10000,items:speedItems},
     {id:'word-search',type:'word_search',title:'Hanukkah Word Search',durationMs:120000,words:wordSearchWords},
+    {id:'true-false',type:'true_false',title:'True or False',durationMs:10000,items:trueFalseItems},
+    {id:'find-mistake',type:'find_mistake',title:'Find the Mistake',durationMs:12000,items:mistakeItems},
+    {id:'mystery-word',type:'mystery_word',title:'Mystery Word',durationMs:12000,items:mysteryItems},
     {id:'listen-translate',type:'listen_translate',title:'Listen & Translate',durationMs:12000,items:listenItems},
     {id:'sentence-scramble',type:'sentence_scramble',title:'Hanukkah Final Challenge',durationMs:20000,rounds:finalRounds}
   ];
