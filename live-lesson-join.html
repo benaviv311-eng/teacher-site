@@ -52,7 +52,7 @@
 const C=window.LIVE_LESSON_CONFIG,U=window.LiveLesson,H=window.HanukkahLesson,$=id=>document.getElementById(id);
 const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
 const studentId=localStorage.getItem('liveLessonStudentId')||U.id();localStorage.setItem('liveLessonStudentId',studentId);
-let channel=null,roomCode='',studentName='',currentState=null,myScore=0,answeredKey='',lastAudioKey='',timerHandle=null;
+let channel=null,roomCode='',studentName='',currentState=null,myScore=0,myStageScore=0,answeredKey='',lastAudioKey='',timerHandle=null;
 const foundByStage={},scrambleByStage={};
 
 function setView(id){['joinView','waitingView','lessonView','gameView','endView'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');}
@@ -93,11 +93,32 @@ function renderHanukkah(p){
     const bank=visibleBank(s.bank,s.paragraph,p.revealCount||0);
     c.innerHTML='<div class="wordbank">'+blanks(s.paragraph,p.revealCount||0)+'</div><div class="bank">'+bank.map(x=>'<span>'+U.esc(x)+'</span>').join('')+'</div><div class="sync">Your teacher reveals the answers.</div>';return;
   }
+  if(g.completed){renderGameReview(c,p);return;}
   if(s.type==='word_search'){renderWordSearch(c,p);return;}
   if(s.type==='speed_translation'){renderTranslation(c,p,false);return;}
   if(s.type==='true_false'||s.type==='find_mistake'||s.type==='mystery_word'){renderEnglishChallenge(c,p);return;}
   if(s.type==='listen_translate'){renderTranslation(c,p,true);return;}
   if(s.type==='sentence_scramble'){renderScramble(c,p);return;}
+}
+function reviewItems(s){
+  if(s.type==='word_search')return s.words.map(w=>({main:w.toUpperCase(),detail:'Word Search'}));
+  if(s.type==='speed_translation')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:'Translation'}));
+  if(s.type==='listen_translate')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:x.sentence||''}));
+  if(s.type==='true_false')return s.items.map(x=>({main:x.prompt+' — '+x.answer,detail:x.explanation||''}));
+  if(s.type==='find_mistake')return s.items.map(x=>({main:x.prompt,detail:'Correction: '+x.answer+' → '+x.correction}));
+  if(s.type==='mystery_word')return s.items.map(x=>({main:x.clue,detail:'Answer: '+x.answer}));
+  if(s.type==='sentence_scramble')return s.rounds.map(x=>({main:x.sentence,detail:x.multiplier?'Final Boss ×2':''}));
+  return [];
+}
+function renderGameReview(c,p){
+  const s=p.stage,items=reviewItems(s),board=p.leaderboard||[];
+  const me=board.find(x=>x.studentId===studentId)||{stageScore:myStageScore||0,score:myScore||0};
+  c.innerHTML='<div class="badge">GAME COMPLETE</div><h2 style="margin-top:12px">Answer Review</h2>'+
+    '<div style="display:grid;gap:8px;max-width:820px;margin:0 auto">'+items.map((x,i)=>'<div class="wordbank"><b>'+(i+1)+'. '+U.esc(x.main)+'</b>'+(x.detail?'<div style="margin-top:5px;font-size:15px">'+U.esc(x.detail)+'</div>':'')+'</div>').join('')+'</div>'+
+    '<div class="score" style="text-align:center;margin:24px 0 8px">Game score: '+Number(me.stageScore||0)+' · Total: '+Number(me.score||myScore||0)+'</div>'+
+    '<h2 style="font-size:30px;margin-top:20px">🏆 Leaderboard</h2>'+
+    '<div class="leaderboard">'+(board.length?board.map(x=>'<div class="rank"><span>'+x.rank+'. '+U.esc(x.name)+'</span><span>Game: <b>'+Number(x.stageScore||0)+'</b> · Total: <b>'+Number(x.score||0)+'</b></span></div>').join(''):'<div class="sync">No scores yet.</div>')+'</div>'+
+    '<div class="sync">Waiting for your teacher to continue.</div>';
 }
 function renderTranslation(c,p,isListen){
   const g=p.game||{},s=p.stage,item=s.items[g.itemIndex||0];
@@ -222,7 +243,7 @@ function renderScramble(c,p){
   line.innerHTML=state.selected.map(x=>'<span>'+U.esc(x.tok)+'</span>').join('')||'<span style="background:none;color:#8a95a5">Build the sentence here</span>';
   if(state.submitted){const f=document.createElement('div');f.className='feedback '+(state.correct?'good':'bad');f.textContent=state.correct?'✓ Correct!':'✗ Not correct';c.appendChild(f);}
 }
-function updateScore(p){if(!p)return;if(p.studentId===studentId){myScore=Number(p.total)||myScore;$('myScore').textContent=myScore;$('finalScore').textContent=myScore;}}
+function updateScore(p){if(!p)return;if(p.studentId===studentId){myScore=Number(p.total)||myScore;myStageScore=Number(p.stageScore)||myStageScore;$('myScore').textContent=myScore;$('finalScore').textContent=myScore;}}
 function showEnd(p){
   if(timerHandle)clearInterval(timerHandle);$('endTitle').textContent=(p&&p.lessonTitle)||'';$('finalScore').textContent=myScore;
   const list=(p&&p.leaderboard)||[];$('finalLeaderboard').innerHTML=list.slice(0,10).map(x=>'<div class="rank"><span>'+x.rank+'. '+U.esc(x.name)+'</span><b>'+x.score+'</b></div>').join('');setView('endView');
