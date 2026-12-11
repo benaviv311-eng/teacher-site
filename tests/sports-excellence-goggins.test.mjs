@@ -55,7 +55,10 @@ test('age appropriate safeguards and photo source links are present',()=>{
   const extended=d.sections.filter(s=>s.session===9);
   const extraSlides=extended.reduce((n,s)=>n+s.expanded.episodes.length+2,0);
   assert.equal(extraSlides,20);
-  assert.equal(d.sections.length*3+d.quiz.length*2+d.sessions.length*2+extraSlides,134);
+  const nextExtended=d.sections.filter(s=>s.session===10);
+  const moreSlides=nextExtended.reduce((n,s)=>n+s.expanded.episodes.length+2,0);
+  assert.equal(moreSlides,30);
+  assert.equal(d.sections.length*3+d.quiz.length*2+d.sessions.length*2+extraSlides+moreSlides,164);
   for(const photo of Object.values(d.images)){assert.ok(photo.src&&photo.credit&&photo.page)}
 });
 
@@ -79,5 +82,28 @@ test('lesson 9 offers documented autobiographical scenes and suitable teacher ac
  assert.match(slides,/story-dilemma/);
  assert.match(slides,/story-answer/);
  assert.match(slides,/id="compact"/);
+ assert.match(slides,/while\(compact&&slides\[n\]\?\.optional\)/);
+});
+
+test('lesson 10 thoroughly covers breakthrough, accountability, and habits with 18 sourced episodes',()=>{
+ const secs=d.sections.filter(s=>s.session===10);
+ assert.equal(secs.length,6);
+ assert.equal(secs.reduce((n,s)=>n+s.expanded.episodes.length,0),18);
+ for(const s of secs){
+   assert.equal(s.expanded.episodes.length,3,s.id);
+   assert.equal(s.expanded.dilemma.options.length,4,s.id);
+   assert.equal(s.expanded.dilemma.correct,2,s.id);
+   assert.ok(s.expanded.objective&&s.expanded.focus&&s.expanded.teacherScript&&s.expanded.guidedPractice,s.id);
+   assert.ok(s.expanded.research.summary&&s.expanded.research.sourceKeys.length>0);
+   for(const ep of s.expanded.episodes){
+     assert.ok(ep.narrative.length>150&&ep.telling&&ep.pause&&ep.meaning,ep.title);
+     for(const k of ep.sourceKeys)assert.ok(d.refs[k],k);
+   }
+ }
+ assert.ok(d.refs.gogginsNavy2018);
+ assert.ok(d.refs.compassionStudy);
+ assert.ok(d.refs.implementationKids);
+ assert.match(teacher,/sess\.expanded\?/);
+ assert.match(slides,/if\(s\.expanded\)/);
  assert.match(slides,/while\(compact&&slides\[n\]\?\.optional\)/);
 });
