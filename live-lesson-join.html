@@ -64,7 +64,7 @@ function renderLobby(p){
   currentState=p;
   $('waitingCode').textContent=p.room||roomCode;
   $('hello').textContent='Hi, '+studentName+'!';
-  const list=p.leaderboard||[];
+  const list=p.players||[];
   $('lobbyPlayers').innerHTML=list.length?list.map((x,i)=>'<div class="rank"><span>'+(i+1)+'. '+U.esc(x.name)+'</span><b>✓</b></div>').join(''):'<div class="sync">Waiting for more players...</div>';
   setView('waitingView');
 }
