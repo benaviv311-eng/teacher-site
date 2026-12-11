@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BenAviv Games — Live Lesson Builder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}.app{max-width:1180px;margin:auto;padding:16px 14px 90px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:1000;font-size:22px}.back{background:#fff;border:1px solid #dfe6ef;border-radius:12px;padding:10px 14px;text-decoration:none;color:#172033;font-weight:900}.hero{margin-top:14px;background:linear-gradient(135deg,#183f82,#2b6ee5);color:#fff;border-radius:26px;padding:24px}.hero h1{margin:0 0 8px;font-size:clamp(30px,6vw,50px)}.hero p{margin:0;line-height:1.55;opacity:.95}.card{background:#fff;border:1px solid #e4e9f1;border-radius:22px;padding:20px;box-shadow:0 8px 26px #1720330b;margin-top:14px}.builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:12px;font-weight:1000;color:#667085;margin-bottom:6px}.field input,.field textarea{width:100%;border:2px solid #d9e1ec;border-radius:14px;padding:12px 13px;font:inherit;outline:none}.field input:focus,.field textarea:focus{border-color:#2b6ee5}.field textarea{min-height:270px;resize:vertical;line-height:1.55}.hint{font-size:12px;color:#667085;margin-top:6px;line-height:1.45}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:1000;cursor:pointer}.primary{background:#173b78;color:#fff}.soft{background:#eef4ff;color:#173b78}.danger{background:#fee2e2;color:#991b1b}.hidden{display:none!important}.room-grid{display:grid;grid-template-columns:1fr 190px;gap:16px;align-items:center}.code{font-size:clamp(48px,10vw,82px);font-weight:1000;letter-spacing:8px;color:#173b78}.joinlink{direction:ltr;text-align:left;background:#f7f9fd;border:1px solid #dfe6ef;border-radius:12px;padding:10px;font-size:13px;word-break:break-all}.qr{min-height:170px;display:grid;place-items:center}.live-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:14px}.presenter{min-height:430px;display:flex;flex-direction:column;justify-content:center}.counter{font-size:13px;color:#667085;font-weight:1000}.presenter h2{font-size:clamp(30px,5vw,48px);margin:10px 0 16px;color:#173b78}.body{font-size:clamp(18px,2.2vw,24px);line-height:1.65;white-space:pre-wrap}.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:24px}.navrow .btn{min-width:120px}.students h3{margin-top:0}.student-list{display:grid;gap:8px}.student{padding:10px 12px;border-radius:12px;background:#f7f9fc;border:1px solid #e4e9f1;font-weight:800}.empty{color:#667085;font-size:13px}.status{font-size:13px;color:#526078;margin-top:10px;font-weight:800}@media(max-width:850px){.builder-grid,.live-grid,.room-grid{grid-template-columns:1fr}.qr{display:none}.presenter{min-height:360px}.code{font-size:58px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><div class="brand">🎮 BenAviv Games</div><a class="back" href="play.html">כניסת תלמידים</a></div>
+  <section class="hero">
+    <h1>📚 Live Lesson Builder</h1>
+    <p>בנה שיעור בשלבים, פתח חדר, וכל התלמידים יראו במחשב שלהם את אותו שלב שאתה מציג. מעבר שלך קדימה או אחורה מסנכרן את כל הכיתה.</p>
+  </section>
+
+  <section class="card" id="builderView">
+    <div class="builder-grid">
+      <div class="field">
+        <label for="lessonTitle">שם השיעור</label>
+        <input id="lessonTitle" value="English Verbs" placeholder="לדוגמה: English Verbs">
+        <div class="actions">
+          <button class="btn soft" id="loadSample">טען דוגמה</button>
+          <button class="btn primary" id="createLesson">פתח שיעור חי</button>
+        </div>
+        <div class="status" id="builderMsg">כל קטע שמופרד ב־--- יהפוך למסך נפרד לתלמידים.</div>
+      </div>
+      <div class="field">
+        <label for="lessonSource">תוכן השיעור</label>
+        <textarea id="lessonSource" placeholder="כותרת המסך הראשון
+תוכן / הסבר / משימה
+
+---
+כותרת המסך השני
+התוכן הבא..."></textarea>
+        <div class="hint">השורה הראשונה בכל חלק היא הכותרת. שאר השורות הן התוכן. הפרד בין מסכים באמצעות שורה עם <b>---</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="roomView">
+    <div class="room-grid">
+      <div>
+        <div class="counter">קוד חדר לתלמידים</div>
+        <div class="code" id="roomCode">------</div>
+        <div class="joinlink" id="joinLink"></div>
+        <div class="actions">
+          <button class="btn soft" id="copyLink">העתק קישור לתלמיד</button>
+          <button class="btn soft" id="editLesson">עריכת השיעור</button>
+          <button class="btn danger" id="endLesson">סיים שיעור</button>
+        </div>
+      </div>
+      <div class="qr" id="qr"></div>
+    </div>
+  </section>
+
+  <div class="live-grid hidden" id="liveView">
+    <section class="card presenter">
+      <div class="counter" id="slideCounter"></div>
+      <h2 id="presenterTitle"></h2>
+      <div class="body" id="presenterBody"></div>
+      <div class="navrow">
+        <button class="btn soft" id="prevSlide">→ הקודם</button>
+        <button class="btn primary" id="nextSlide">הבא ←</button>
+      </div>
+    </section>
+    <aside class="card students">
+      <h3>תלמידים מחוברים <span id="studentCount">0</span></h3>
+      <div class="student-list" id="studentList"><div class="empty">עדיין אין תלמידים.</div></div>
+    </aside>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="live-lesson-common.js"></script>
+<script>
+const C=window.LIVE_LESSON_CONFIG,U=window.LiveLesson,$=id=>document.getElementById(id);
+const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
+const hostId=sessionStorage.getItem('liveLessonHostId')||U.id();sessionStorage.setItem('liveLessonHostId',hostId);
+let channel=null,code='',slides=[],index=0,students={};
+
+function parseLesson(source){
+  return String(source||'').trim().split(/\n\s*---\s*\n/).map(block=>{
+    const lines=block.trim().split(/\n/).map(x=>x.trimEnd());
+    const title=(lines.shift()||'').trim();
+    const body=lines.join('\n').trim();
+    return {title:title||'Lesson step',body};
+  }).filter(x=>x.title||x.body);
+}
+function joinUrl(){
+  const u=new URL('play.html',location.href);u.searchParams.set('mode','lesson');u.searchParams.set('room',code);return u.href;
+}
+function broadcast(event,payload){if(channel)return channel.send({type:'broadcast',event,payload});}
+function currentPayload(){
+  return {phase:'lesson',room:code,lessonTitle:$('lessonTitle').value.trim()||'Live Lesson',index,total:slides.length,slide:slides[index]};
+}
+function sendState(){if(channel&&slides.length)broadcast('lesson_state',currentPayload());}
+function renderSlide(){
+  const s=slides[index]||{title:'',body:''};
+  $('slideCounter').textContent='שלב '+(index+1)+' מתוך '+slides.length;
+  $('presenterTitle').textContent=s.title;
+  $('presenterBody').textContent=s.body;
+  $('prevSlide').disabled=index===0;
+  $('nextSlide').disabled=index>=slides.length-1;
+  sendState();
+}
+function syncStudents(){
+  if(!channel)return;
+  const state=channel.presenceState(),seen={};
+  Object.values(state).flat().forEach(p=>{if(p.role==='student'&&p.studentId&&p.name)seen[p.studentId]={name:p.name};});
+  students=seen;
+  const list=Object.values(students);
+  $('studentCount').textContent=list.length;
+  $('studentList').innerHTML=list.length?list.map(s=>'<div class="student">'+U.esc(s.name)+'</div>').join(''):'<div class="empty">עדיין אין תלמידים.</div>';
+}
+function openRoom(){
+  slides=parseLesson($('lessonSource').value);
+  if(slides.length<2){$('builderMsg').textContent='הוסף לפחות שני מסכים, עם --- ביניהם.';return;}
+  localStorage.setItem('liveLessonDraft',JSON.stringify({title:$('lessonTitle').value,source:$('lessonSource').value}));
+  code=U.roomCode();index=0;students={};
+  if(channel)sb.removeChannel(channel);
+  channel=sb.channel(U.topic(code),{config:{broadcast:{ack:true,self:false},presence:{key:'host-'+hostId},private:false}})
+    .on('presence',{event:'sync'},syncStudents)
+    .on('broadcast',{event:'state_request'},()=>sendState())
+    .subscribe(async status=>{
+      if(status==='SUBSCRIBED'){
+        await channel.track({role:'host',hostId,room:code,onlineAt:new Date().toISOString()});
+        sendState();
+      }
+    });
+  $('roomCode').textContent=code;$('joinLink').textContent=joinUrl();$('qr').innerHTML='';
+  if(window.QRCode)new QRCode($('qr'),{text:joinUrl(),width:160,height:160});
+  $('builderView').classList.add('hidden');$('roomView').classList.remove('hidden');$('liveView').classList.remove('hidden');
+  renderSlide();
+}
+$('createLesson').onclick=openRoom;
+$('prevSlide').onclick=()=>{if(index>0){index--;renderSlide();}};
+$('nextSlide').onclick=()=>{if(index<slides.length-1){index++;renderSlide();}};
+$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copyLink').textContent='הועתק ✓';setTimeout(()=>$('copyLink').textContent='העתק קישור לתלמיד',1200);}catch(e){prompt('העתק את הקישור:',joinUrl());}};
+$('editLesson').onclick=()=>{$('builderView').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});};
+$('endLesson').onclick=()=>{broadcast('lesson_end',{lessonTitle:$('lessonTitle').value.trim()||'Live Lesson'});$('liveView').classList.add('hidden');$('roomView').classList.add('hidden');$('builderView').classList.remove('hidden');if(channel){sb.removeChannel(channel);channel=null;}};
+$('loadSample').onclick=()=>{
+  $('lessonTitle').value='English Verbs';
+  $('lessonSource').value='What is a Verb?\nA verb is an action word. Examples: run, jump, read, write.\n\n---\nWarm-up\nSay one action you did today. Use one English verb.\n\n---\nExamples\nRUN = לרוץ\nREAD = לקרוא\nWRITE = לכתוב\nPLAY = לשחק\n\n---\nMini Task\nComplete: I ___ English at school.\nChoose: study / sleep / swim\n\n---\nExit Ticket\nWrite one sentence with a verb you learned today.';
+};
+document.addEventListener('keydown',e=>{if($('liveView').classList.contains('hidden'))return;if(e.key==='ArrowLeft'&&index<slides.length-1){index++;renderSlide();}if(e.key==='ArrowRight'&&index>0){index--;renderSlide();}});
+try{const saved=JSON.parse(localStorage.getItem('liveLessonDraft')||'null');if(saved){$('lessonTitle').value=saved.title||$('lessonTitle').value;$('lessonSource').value=saved.source||'';}else $('loadSample').click();}catch(e){$('loadSample').click();}
+</script>
+</body>
+</html>
