@@ -57,12 +57,14 @@ test('Hanukkah live lesson contains the locked vocabulary and game sequence', as
   assert.equal((lesson.match(/word:\s*'/g) || []).length, 16);
 });
 
-test('Hanukkah word search is typing-only and supports automatic line highlighting', async () => {
+test('Hanukkah word search uses classic straight-line marking with a word bank', async () => {
   const student = await read('live-lesson-join.html');
-  assert.match(student, /wordSearchInput/);
-  assert.match(student, /renderWordLines/);
+  assert.match(student, /wordSearchBank/);
+  assert.match(student, /pointerdown/);
+  assert.match(student, /pointerup/);
   assert.match(student, /word_found/);
-  assert.doesNotMatch(student, /dragstart|pointerdown[^\n]*wordSearch/i);
+  assert.match(student, /selectionToWord/);
+  assert.doesNotMatch(student, /wordSearchInput/);
 });
 
 test('Listening game plays the word once and then its sentence once', async () => {
