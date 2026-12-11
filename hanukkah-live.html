@@ -15,7 +15,7 @@
 
   <section class="card" id="startView">
     <div class="start">
-      <div><h2>השיעור מוכן</h2><div>7 שלבים · 16 מילות ליבה · תפזורת 2 דקות · האזנה · גמר בניית משפטים</div></div>
+      <div><h2>השיעור מוכן</h2><div>10 שלבים · 16 מילות ליבה · תפזורת · True or False · Find the Mistake · Mystery Word · האזנה · גמר</div></div>
       <button class="btn primary" id="openRoom">פתח חדר לשיעור</button>
     </div>
   </section>
@@ -98,6 +98,9 @@ function renderTeacher(){
     const items=s.items||s.rounds||[],idx=game.itemIndex||0,item=items[idx];
     let extra='';
     if(s.type==='speed_translation'&&item)extra='<div class="qword">'+U.esc(item.term)+'</div><div class="solution">תשובה: '+U.esc(item.answer)+'</div>';
+    if(s.type==='true_false'&&item)extra='<div class="qword" style="font-size:30px">'+U.esc(item.prompt)+'</div><div class="solution">תשובה: '+U.esc(item.answer)+'</div>';
+    if(s.type==='find_mistake'&&item)extra='<div class="qword" style="font-size:28px">'+U.esc(item.prompt)+'</div><div class="solution">טעות: '+U.esc(item.answer)+' → '+U.esc(item.correction)+'</div>';
+    if(s.type==='mystery_word'&&item)extra='<div class="qword" style="font-size:28px">'+U.esc(item.clue)+'</div><div class="solution">תשובה: '+U.esc(item.answer)+'</div>';
     if(s.type==='listen_translate'&&item)extra='<div class="qword">'+U.esc(item.term)+'</div><div class="solution">'+U.esc(item.sentence)+'</div>';
     if(s.type==='sentence_scramble'&&item)extra='<div class="qword" style="font-size:26px">'+U.esc(item.scrambled.join(' · '))+'</div><div class="solution">פתרון: '+U.esc(item.sentence)+(item.multiplier?' · ×2':'')+'</div>';
     c.innerHTML='<div class="timer">'+(game.active?formatMs(game.endsAt-Date.now()):game.completed?'המשחק הסתיים':'מוכן')+'</div><div class="kicker">'+(game.active||game.completed?'סבב '+Math.min(idx+1,items.length)+' מתוך '+items.length:'')+'</div>'+extra;
@@ -145,6 +148,9 @@ function handleResult(p){
     const item=s.items[game.itemIndex];if(p.answer===item.answer)award(p.studentId,500+Math.round(500*ratio));return;
   }
   if(s.type==='listen_translate'&&p.kind==='answer'){
+    const item=s.items[game.itemIndex];if(p.answer===item.answer)award(p.studentId,500+Math.round(500*ratio));return;
+  }
+  if(['true_false','find_mistake','mystery_word'].includes(s.type)&&p.kind==='answer'){
     const item=s.items[game.itemIndex];if(p.answer===item.answer)award(p.studentId,500+Math.round(500*ratio));return;
   }
   if(s.type==='sentence_scramble'&&p.kind==='scramble'){
