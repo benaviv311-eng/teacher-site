@@ -38,6 +38,18 @@ test('Live Lesson student receives teacher-controlled lesson state', async () =>
   assert.match(student, /autojoin/);
 });
 
+test('Student lesson pages opt out of browser translation', async () => {
+  const [student, play] = await Promise.all([
+    read('live-lesson-join.html'),
+    read('play.html')
+  ]);
+  for (const src of [student, play]) {
+    assert.match(src, /name="google" content="notranslate"/);
+    assert.match(src, /translate="no"/);
+    assert.match(src, /class="[^"]*notranslate/);
+  }
+});
+
 test('Hanukkah teacher and student screens both support fullscreen mode', async () => {
   const [host, student] = await Promise.all([
     read('hanukkah-live.html'),
