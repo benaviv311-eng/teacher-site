@@ -181,6 +181,21 @@ test('Hanukkah leaderboard is Kahoot-style and interactive without changing game
   assert.match(student, /leader-row/);
 });
 
+test('Hanukkah scoring and ranking use interactive score gains, medals and next-rank progress', async () => {
+  const [host, student] = await Promise.all([
+    read('hanukkah-live.html'),
+    read('live-lesson-join.html')
+  ]);
+  assert.match(host, /score-flash/);
+  assert.match(host, /medalForRank/);
+  assert.match(host, /leader-progress/);
+  assert.match(student, /score-pop/);
+  assert.match(student, /animateScore/);
+  assert.match(student, /medalForRank/);
+  assert.match(student, /rank-progress/);
+  assert.match(student, /pts to pass/);
+});
+
 test('Hanukkah reviews show each student answer, class most-missed items and personal vocabulary review', async () => {
   const [host, student] = await Promise.all([
     read('hanukkah-live.html'),
