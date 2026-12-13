@@ -161,13 +161,13 @@
   const stages = [
     ...wordBanks.map((b,i)=>({id:'wordbank-'+(i+1),type:'word_bank',title:b.title,paragraph:b.paragraph,bank:b.bank})),
     {id:'text-review',type:'text_review',title:'Understand the Text',sections:textReviewSections},
-    {id:'speed-translation',type:'speed_translation',title:'Speed Translation',durationMs:10000,items:speedItems},
-    {id:'word-search',type:'word_search',title:'Hanukkah Word Search',durationMs:120000,words:wordSearchWords},
-    {id:'true-false',type:'true_false',title:'True or False',durationMs:10000,items:trueFalseItems},
-    {id:'find-mistake',type:'find_mistake',title:'Find the Mistake',durationMs:12000,items:mistakeItems},
-    {id:'mystery-word',type:'mystery_word',title:'Mystery Word',durationMs:12000,items:mysteryItems},
-    {id:'listen-translate',type:'listen_translate',title:'Listen & Translate',durationMs:12000,items:listenItems},
-    {id:'sentence-scramble',type:'sentence_scramble',title:'Hanukkah Final Challenge',durationMs:20000,rounds:finalRounds}
+    {id:'speed-translation',type:'speed_translation',title:'Speed Translation',durationMs:8000,items:speedItems},
+    {id:'word-search',type:'word_search',title:'Hanukkah Word Search',durationMs:150000,words:wordSearchWords},
+    {id:'true-false',type:'true_false',title:'True or False',durationMs:8000,items:trueFalseItems},
+    {id:'find-mistake',type:'find_mistake',title:'Find the Mistake',durationMs:14000,items:mistakeItems},
+    {id:'mystery-word',type:'mystery_word',title:'Mystery Word',durationMs:10000,items:mysteryItems},
+    {id:'listen-translate',type:'listen_translate',title:'Listen & Translate',durationMs:15000,items:listenItems},
+    {id:'sentence-scramble',type:'sentence_scramble',title:'Hanukkah Final Challenge',durationMs:22000,rounds:finalRounds}
   ];
 
   function hashSeed(value){
