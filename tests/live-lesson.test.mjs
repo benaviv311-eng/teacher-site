@@ -38,6 +38,19 @@ test('Live Lesson student receives teacher-controlled lesson state', async () =>
   assert.match(student, /autojoin/);
 });
 
+test('Hanukkah teacher and student screens both support fullscreen mode', async () => {
+  const [host, student] = await Promise.all([
+    read('hanukkah-live.html'),
+    read('live-lesson-join.html')
+  ]);
+  assert.match(host, /id="fullscreenBtn"/);
+  assert.match(student, /id="fullscreenBtn"/);
+  assert.match(host, /requestFullscreen|webkitRequestFullscreen/);
+  assert.match(student, /requestFullscreen|webkitRequestFullscreen/);
+  assert.match(host, /fullscreenchange/);
+  assert.match(student, /fullscreenchange/);
+});
+
 test('Hanukkah lesson has a pre-game lobby with player names and teacher start control', async () => {
   const [host, student] = await Promise.all([
     read('hanukkah-live.html'),
