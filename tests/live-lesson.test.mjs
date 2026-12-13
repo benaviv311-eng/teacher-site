@@ -118,12 +118,12 @@ test('Hanukkah game timing matches task difficulty and word-search letters are l
     read('hanukkah-live-lesson.js'),
     read('live-lesson-join.html')
   ]);
-  assert.match(lesson, /speed_translation[^\n]+durationMs:8000/);
-  assert.match(lesson, /true_false[^\n]+durationMs:8000/);
-  assert.match(lesson, /mystery_word[^\n]+durationMs:10000/);
-  assert.match(lesson, /find_mistake[^\n]+durationMs:14000/);
-  assert.match(lesson, /listen_translate[^\n]+durationMs:15000/);
-  assert.match(lesson, /sentence_scramble[^\n]+durationMs:22000/);
+  assert.match(lesson, /type:'speed_translation',title:'Speed Translation',durationMs:8000/);
+  assert.match(lesson, /type:'true_false',title:'True or False',durationMs:8000/);
+  assert.match(lesson, /type:'mystery_word',title:'Mystery Word',durationMs:10000/);
+  assert.match(lesson, /type:'find_mistake',title:'Find the Mistake',durationMs:14000/);
+  assert.match(lesson, /type:'listen_translate',title:'Listen & Translate',durationMs:15000/);
+  assert.match(lesson, /type:'sentence_scramble',title:'Hanukkah Final Challenge',durationMs:22000/);
   assert.match(student, /font-size:clamp\(14px,2\.7vw,27px\)/);
 });
 
