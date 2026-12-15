@@ -41,6 +41,8 @@
   let session = null, timerInterval = null, pollInterval = null, refreshBusy = false, lastStateKey = '';
 
   const params = new URLSearchParams(location.search);
+  const forceNewPlayer = params.get('join') === 'new';
+  if (forceNewPlayer) sessionStorage.removeItem('or_live_current_player');
   if (params.get('code')) codeInput.value = params.get('code').replace(/\D/g,'').slice(0,6);
 
   function saveSession() {
@@ -64,7 +66,7 @@
     } catch { return false; }
   }
 
-  const saved = findSavedSession();
+  const saved = forceNewPlayer ? null : findSavedSession();
   if (saved) {
     resumeBox.classList.remove('live-hidden');
     resumeBox.innerHTML = `מצאנו משחק קודם של <b>${L.escape(saved.nickname || 'תלמיד')}</b>. <button class="live-button soft" id="resumeBtn" type="button">המשך במשחק</button>`;
@@ -83,7 +85,9 @@
     try {
       const data = await L.api('join_room', {code, nickname});
       session = {roomId:data.room.id, playerId:data.player.id, playerToken:data.playerToken, nickname:data.player.nickname, code:data.room.code};
-      saveSession(); enterGame(data); L.toast('הצטרפת למשחק', 'success');
+      saveSession();
+      history.replaceState({}, '', `live.html?code=${data.room.code}`);
+      enterGame(data); L.toast('הצטרפת למשחק', 'success');
     } catch (err) { L.toast(err.message, 'error'); }
     finally { btn.disabled = false; btn.textContent = 'הצטרף למשחק'; }
   });
@@ -91,7 +95,7 @@
   function enterGame(data) {
     joinCard.classList.add('live-hidden'); gameCard.classList.remove('live-hidden');
     document.getElementById('gameTitle').textContent = data.room.title || 'משחק חי';
-    document.getElementById('playerName').textContent = session.nickname;
+    document.getElementById('playerName').innerHTML = `${L.escape(session.nickname)} · <a href="live.html?code=${encodeURIComponent(session.code)}&join=new" target="_blank" rel="noopener">➕ שחקן נוסף במכשיר הזה</a>`;
     startPolling(); renderState(data);
   }
 
