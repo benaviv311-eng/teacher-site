@@ -8,7 +8,8 @@ const student=fs.readFileSync('nutrition-live-student.html','utf8');
 const lessonJs=fs.readFileSync('nutrition-live-lesson1.js','utf8');
 
 function inlineScripts(html){return [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);}
-function ids(html){return [...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);}
+function staticHtml(html){return html.replace(/<script[\s\S]*?<\/script>/g,'');}
+function ids(html){return [...staticHtml(html).matchAll(/id="([^"]+)"/g)].map(m=>m[1]);}
 
 test('nutrition live HTML has no duplicate ids and inline JS parses',()=>{
   for(const [name,html] of [['teacher',teacher],['student',student]]){
