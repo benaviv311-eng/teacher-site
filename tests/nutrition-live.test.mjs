@@ -59,6 +59,15 @@ test('lesson has fixed timers and English-like scoring',()=>{
   assert.equal(bosses.at(-1).multiplier,2);
 });
 
+test('replay, reconnect score restore and deadline grace are protected',()=>{
+  assert.match(teacher,/runId:Date\.now\(\)/);
+  assert.match(teacher,/game\.endsAt\+550/);
+  assert.match(student,/function runKey\(\)/);
+  assert.match(student,/myAnswersByRun/);
+  assert.match(student,/myScore=Number\(me\.score\|\|0\)/);
+  assert.match(student,/me\?\.stageScore \?\? myStageScore/);
+});
+
 test('90-minute route retains 28 scored questions',()=>{
   const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
   const L=context.window.NutritionLesson1,p=L.paths[90]||L.paths['90'];
