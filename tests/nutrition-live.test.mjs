@@ -41,7 +41,7 @@ test('lesson routes and questions are structurally valid',()=>{
   const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
   const L=context.window.NutritionLesson1;
   assert.ok(L&&Array.isArray(L.stages));
-  assert.deepEqual(L.durationOptions,[20,30,45,90]);
+  assert.deepEqual(Array.from(L.durationOptions),[20,30,45,90]);
   const seen=new Set();
   for(const s of L.stages){
     if(s.id){assert.ok(!seen.has(s.id),'duplicate stage id '+s.id);seen.add(s.id);}
