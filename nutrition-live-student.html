@@ -31,7 +31,7 @@
 const C=window.NUTRITION_LIVE_CONFIG,U=window.NutritionLive,$=id=>document.getElementById(id);
 const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
 const studentId=sessionStorage.getItem('nutritionAutoStudentId')||U.id();sessionStorage.setItem('nutritionAutoStudentId',studentId);
-let channel=null,roomCode='',studentName='',currentState=null,myScore=0,myStageScore=0,timerHandle=null;
+let channel=null,roomCode='',studentName='',currentState=null,myScore=0,myStageScore=0,timerHandle=null,roomResponseTimer=null;
 const myAnswersByRun={};
 
 function setView(id){['joinView','waitingView','lessonView','endView'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
@@ -105,10 +105,10 @@ function connect(){
   localStorage.setItem('nutritionLiveLastName',studentName);Object.keys(myAnswersByRun).forEach(k=>delete myAnswersByRun[k]);myScore=0;myStageScore=0;currentState=null;
   if(channel)sb.removeChannel(channel);
   channel=sb.channel(U.topic(roomCode),{config:{broadcast:{ack:true,self:false},presence:{key:'student-'+studentId},private:false}})
-    .on('broadcast',{event:'lesson_state'},({payload})=>{if(!payload||payload.room!==roomCode||payload.lessonType!=='nutrition-auto')return;if(payload.phase==='lobby')renderLobby(payload);else renderLesson(payload)})
+    .on('broadcast',{event:'lesson_state'},({payload})=>{if(!payload||payload.room!==roomCode||payload.lessonType!=='nutrition-auto')return;if(roomResponseTimer){clearTimeout(roomResponseTimer);roomResponseTimer=null}if(payload.phase==='lobby')renderLobby(payload);else renderLesson(payload)})
     .on('broadcast',{event:'score_update'},({payload})=>{if(!payload)return;if(payload.studentId===studentId){myScore=payload.total||myScore;myStageScore=payload.stageScore||myStageScore}if(currentState){currentState.leaderboard=payload.leaderboard||currentState.leaderboard;updateHeader(currentState.leaderboard)}})
     .on('broadcast',{event:'lesson_end'},({payload})=>{currentState=null;$('finalScore').textContent=myScore;const board=payload?.leaderboard||[];$('finalLeaderboard').innerHTML=board.slice(0,5).map(x=>'<div class="rank"><span>'+medal(x.rank)+' '+U.esc(x.name)+'</span><b>'+x.score+'</b></div>').join('');setView('endView')})
-    .subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({role:'student',studentId,name:studentName,room:roomCode,lessonType:'nutrition-auto',onlineAt:new Date().toISOString()});$('waitingCode').textContent=roomCode;$('hello').textContent='שלום '+studentName+'!';setView('waitingView');const announce=()=>broadcast('state_request',{studentId,name:studentName});announce();setTimeout(announce,1000);setTimeout(announce,3000)}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){error('לא הצלחנו להתחבר לחדר. בדקו את הקוד ונסו שוב.');setView('joinView')}})
+    .subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({role:'student',studentId,name:studentName,room:roomCode,lessonType:'nutrition-auto',onlineAt:new Date().toISOString()});$('waitingCode').textContent=roomCode;$('hello').textContent='שלום '+studentName+'!';setView('waitingView');const announce=()=>broadcast('state_request',{studentId,name:studentName});announce();setTimeout(announce,1000);setTimeout(announce,3000);if(roomResponseTimer)clearTimeout(roomResponseTimer);roomResponseTimer=setTimeout(()=>{if(currentState)return;error('לא נמצא חדר פעיל עם הקוד הזה. בדקו את הקוד או סרקו שוב את ה־QR.');if(channel){sb.removeChannel(channel);channel=null}setView('joinView')},6000)}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){error('לא הצלחנו להתחבר לחדר. בדקו את הקוד ונסו שוב.');setView('joinView')}})
 }
 function fullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement||null}
 function syncFullscreen(){const b=$('fullscreenBtn');b.textContent=fullscreenElement()?'✕ יציאה ממסך מלא':'⛶ מסך מלא'}
