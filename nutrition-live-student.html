@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שיעור תזונה חי | תלמיד</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(145deg,#14532d,#16a34a);color:#172033}.wrap{max-width:960px;margin:auto;padding:16px}.brand{text-align:center;color:#fff;padding:8px}.brand h1{margin:0;font-size:30px}.brand p{margin:6px 0 0;opacity:.86}.card{background:#fff;border-radius:28px;padding:24px;box-shadow:0 18px 50px #052e1655;margin-top:16px}.hidden{display:none!important}.join{display:grid;gap:11px;max-width:480px;margin:auto}.field{border:2px solid #d8deea;border-radius:15px;padding:14px;font-size:20px;text-align:center;font-weight:900}.btn{border:0;border-radius:15px;padding:14px 18px;font-size:18px;font-weight:1000;cursor:pointer;background:#166534;color:#fff}.error{background:#fee2e2;color:#991b1b;padding:10px;border-radius:12px;text-align:center;margin-top:10px}.waiting{text-align:center;padding:35px 10px}.code{font-size:44px;font-weight:1000;letter-spacing:5px;color:#166534;margin:12px}.head{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#667085;font-size:13px;font-weight:900;border-bottom:1px solid #edf0f4;padding-bottom:12px}.stage{min-height:520px;display:flex;flex-direction:column;justify-content:center;max-width:820px;margin:auto}.stage h2{font-size:clamp(32px,7vw,56px);line-height:1.15;color:#166534;text-align:center;margin:0 0 22px}.body{font-size:clamp(20px,3vw,28px);line-height:1.7;white-space:pre-wrap;text-align:center}.tag{display:inline-block;align-self:center;background:#ecfdf3;color:#166534;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:1000;margin-bottom:12px}.prompt{text-align:center;font-size:clamp(25px,5vw,40px);font-weight:1000;line-height:1.45;margin:12px 0 20px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:2px solid #dce4ef;background:#f8fafc;border-radius:16px;padding:18px;font-size:19px;font-weight:900;cursor:pointer}.choice.selected{border-color:#2563eb;background:#dbeafe}.choice.correct{border-color:#16a34a;background:#dcfce7;color:#166534}.choice.wrong{border-color:#dc2626;background:#fee2e2;color:#991b1b}.feedback{text-align:center;margin-top:14px;font-size:18px;font-weight:1000}.explain{margin-top:14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:15px;padding:14px;line-height:1.65;text-align:center}.scorebar{display:flex;justify-content:space-between;gap:10px;align-items:center}.score{font-weight:1000;color:#166534;font-size:20px}.leader{display:grid;gap:7px;max-width:520px;margin:18px auto}.rank{display:flex;justify-content:space-between;background:#f7f9fc;border:1px solid #e4e9f1;border-radius:12px;padding:10px 12px;font-weight:900}.sync{text-align:center;color:#7c8799;font-size:12px;margin-top:26px}@media(max-width:600px){.choices{grid-template-columns:1fr}.card{padding:16px}.stage{min-height:500px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="brand"><h1>☀️ בית ספר אור</h1><p>מדעי התזונה · שיעור חי</p></div>
+<section class="card">
+ <div id="joinView"><div class="join"><h2 style="text-align:center">כניסה לשיעור</h2><input class="field" id="room" inputmode="numeric" maxlength="6" placeholder="קוד חדר"><input class="field" id="name" maxlength="24" placeholder="השם שלך"><button class="btn" id="joinBtn">כניסה</button></div><div id="joinError" class="error hidden"></div></div>
+ <div id="waitingView" class="hidden waiting"><div class="tag">מחובר</div><div class="code" id="waitingCode"></div><h2 id="hello"></h2><p>מחכים שהמורה יתחיל...</p></div>
+ <div id="lessonView" class="hidden"><div class="head"><span id="lessonTitle"></span><span id="stageCounter"></span></div><div class="scorebar" style="margin-top:10px"><span id="lessonSubtitle"></span><span class="score">⭐ <span id="myScore">0</span></span></div><div class="stage"><div class="tag" id="stageTag"></div><h2 id="stageTitle"></h2><div id="stageContent"></div><div class="sync">המסך שלך מתקדם יחד עם המורה.</div></div></div>
+ <div id="endView" class="hidden waiting"><div style="font-size:60px">🏆</div><h2>השיעור הסתיים</h2><div class="score">הניקוד שלך: <span id="finalScore">0</span></div></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
+<script src="nutrition-live-common.js"></script>
+<script>
+const C=window.NUTRITION_LIVE_CONFIG,U=window.NutritionLive,$=id=>document.getElementById(id);
+const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
+const studentId=sessionStorage.getItem('nutritionLiveStudentId')||U.id();sessionStorage.setItem('nutritionLiveStudentId',studentId);
+let channel=null,roomCode='',studentName='',current=null,myScore=0,myChoices={};
+const params=new URLSearchParams(location.search);if(params.get('room'))$('room').value=params.get('room').replace(/\D/g,'').slice(0,6);
+
+function setView(id){['joinView','waitingView','lessonView','endView'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');}
+function err(msg){$('joinError').textContent=msg;$('joinError').classList.remove('hidden');}
+function broadcast(event,payload){if(channel)return channel.send({type:'broadcast',event,payload});}
+function join(){
+ roomCode=$('room').value.replace(/\D/g,'');studentName=$('name').value.trim();if(roomCode.length!==6||!studentName){err('צריך שם וקוד חדר בן 6 ספרות.');return;}
+ $('joinError').classList.add('hidden');
+ if(channel)sb.removeChannel(channel);
+ channel=sb.channel(U.topic(roomCode),{config:{broadcast:{ack:true,self:false},presence:{key:'student-'+studentId},private:false}})
+   .on('broadcast',{event:'lesson_state'},({payload})=>render(payload))
+   .on('broadcast',{event:'answer_ack'},({payload})=>{if(payload.studentId===studentId){const k=String(payload.stageIndex);if(myChoices[k])myChoices[k].accepted=true;}})
+   .on('broadcast',{event:'student_result'},({payload})=>{if(payload.studentId===studentId){myScore=Number(payload.score)||0;$('myScore').textContent=myScore;if(current)render(current);}})
+   .on('broadcast',{event:'lesson_end'},()=>{$('finalScore').textContent=myScore;setView('endView');})
+   .subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({role:'student',studentId,name:studentName,room:roomCode,onlineAt:new Date().toISOString()});$('waitingCode').textContent=roomCode;$('hello').textContent='שלום '+studentName+'!';setView('waitingView');broadcast('state_request',{room:roomCode,studentId});}});
+}
+function choose(i,btn){
+ if(!current||current.stage.type!=='question'||current.revealed)return;const k=String(current.index);if(myChoices[k])return;
+ myChoices[k]={choice:i,accepted:false};document.querySelectorAll('.choice').forEach(b=>b.disabled=true);btn.classList.add('selected');
+ broadcast('student_answer',{room:roomCode,studentId,stageIndex:current.index,choice:i});
+ render(current);
+}
+function render(p){
+ if(!p||p.phase!=='nutrition_live'||p.room!==roomCode)return;current=p;$('lessonTitle').textContent=p.lessonTitle;$('lessonSubtitle').textContent=p.lessonSubtitle||'';$('stageCounter').textContent='שלב '+(p.index+1)+' מתוך '+p.total;$('myScore').textContent=myScore;
+ const s=p.stage;$('stageTag').textContent=s.tag||({intro:'פתיחה',explain:'הסבר',question:'שאלה',checkpoint:'Checkpoint',summary:'סיכום'})[s.type]||s.type;$('stageTitle').textContent=s.title;
+ let html='';
+ if(s.type==='question'){
+   const rec=myChoices[String(p.index)];
+   html='<div class="prompt">'+U.esc(s.prompt)+'</div><div class="choices">'+s.options.map((o,i)=>'<button class="choice '+(rec&&rec.choice===i?'selected ':'')+(p.revealed&&i===s.correctIndex?'correct ':'')+(p.revealed&&rec&&rec.choice===i&&i!==s.correctIndex?'wrong ':'')+'" data-i="'+i+'" '+(rec||p.revealed?'disabled':'')+'>'+U.esc(o)+'</button>').join('')+'</div>';
+   if(rec&&!p.revealed)html+='<div class="feedback">✅ התשובה נקלטה. מחכים לחשיפה...</div>';
+   if(p.revealed){
+     const ok=rec&&rec.choice===s.correctIndex;html+='<div class="feedback '+(ok?'':'')+'">'+(ok?'✅ נכון!':'❌ לא הפעם')+'</div><div class="explain"><b>התשובה:</b> '+U.esc(s.options[s.correctIndex]||'')+'<br>'+U.esc(s.explanation||'')+'</div>';
+   }
+ }else{
+   html='<div class="body">'+U.esc(s.body||'')+'</div>';
+   if(s.type==='checkpoint'&&p.top5&&p.top5.length)html+='<div class="leader">'+p.top5.map((x,i)=>'<div class="rank"><span>'+(i+1)+'. '+U.esc(x.name)+'</span><b>'+x.score+'</b></div>').join('')+'</div>';
+ }
+ $('stageContent').innerHTML=html;setView('lessonView');
+ if(s.type==='question'&&!p.revealed&&!myChoices[String(p.index)])document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>choose(Number(b.dataset.i),b));
+}
+$('joinBtn').onclick=join;
+</script>
+</body></html>
