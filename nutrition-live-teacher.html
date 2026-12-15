@@ -1,77 +1,193 @@
 <!doctype html>
-<html lang="he" dir="rtl"><head>
+<html lang="he" dir="rtl">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>מאזן אנרגיה | מסך מורה</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}.app{max-width:1240px;margin:auto;padding:16px 14px 90px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:22px;font-weight:1000}.back{background:#fff;border:1px solid #dfe6ef;border-radius:12px;padding:10px 14px;text-decoration:none;color:#172033;font-weight:900}.hero{margin-top:14px;background:linear-gradient(135deg,#14532d,#16a34a 60%,#22c55e);color:#fff;border-radius:26px;padding:24px}.hero h1{margin:0 0 8px;font-size:clamp(30px,6vw,50px)}.hero p{margin:0;line-height:1.6}.card{background:#fff;border:1px solid #e4e9f1;border-radius:22px;padding:20px;box-shadow:0 8px 26px #1720330b;margin-top:14px}.hidden{display:none!important}.start-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}.outline{display:grid;gap:8px}.outline div{background:#f8fafc;border:1px solid #e5e7eb;border-radius:14px;padding:12px;font-weight:800}.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:1000;cursor:pointer}.primary{background:#166534;color:#fff}.soft{background:#ecfdf3;color:#166534}.warn{background:#fff7ed;color:#9a3412}.danger{background:#fee2e2;color:#991b1b}.actions{display:flex;gap:8px;flex-wrap:wrap}.room{display:grid;grid-template-columns:1fr 190px;gap:16px;align-items:center}.code{font-size:clamp(48px,9vw,78px);font-weight:1000;letter-spacing:8px;color:#166534}.joinlink{direction:ltr;text-align:left;background:#f7f9fd;border:1px solid #dfe6ef;border-radius:12px;padding:10px;font-size:13px;word-break:break-all}.qr{min-height:170px;display:grid;place-items:center}.live-grid{display:grid;grid-template-columns:1.55fr .45fr;gap:14px}.presenter{min-height:560px;display:flex;flex-direction:column}.stagebar{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#667085;font-weight:900;font-size:13px}.progress{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:#16a34a}.type{display:inline-block;background:#ecfdf3;color:#166534;border-radius:999px;padding:6px 9px;font-size:12px;font-weight:1000}.presenter h2{font-size:clamp(30px,5vw,48px);margin:20px 0 14px;color:#166534}.body{font-size:clamp(18px,2.1vw,24px);line-height:1.7;white-space:pre-wrap}.prompt{font-size:clamp(24px,3vw,34px);font-weight:1000;line-height:1.5;margin:14px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt{border:2px solid #e2e8f0;border-radius:16px;padding:15px;font-weight:900;background:#f8fafc}.opt.correct{border-color:#16a34a;background:#dcfce7;color:#166534}.note{margin-top:15px;border-radius:14px;padding:13px;line-height:1.65}.teacher-note{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12}.answer-note{background:#eff6ff;border:1px solid #bfdbfe}.reveal-box{margin-top:16px;background:#ecfdf3;border:1px solid #bbf7d0;border-radius:16px;padding:15px;line-height:1.7;font-size:18px}.nav{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:auto;padding-top:24px}.students h3{margin-top:0}.student-list{display:grid;gap:8px}.student{padding:10px 12px;border-radius:12px;background:#f7f9fc;border:1px solid #e4e9f1;font-weight:800}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.stat{background:#f8fafc;border:1px solid #e5e7eb;border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:26px;color:#166534}.bars{display:grid;gap:8px;margin-top:14px}.barrow{display:grid;grid-template-columns:26px 1fr 34px;gap:8px;align-items:center}.bar{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;background:#16a34a}.leader{display:grid;gap:7px;margin-top:10px}.rank{display:flex;justify-content:space-between;padding:9px 11px;background:#f8fafc;border-radius:11px;font-weight:900}.muted{color:#667085;font-size:13px;line-height:1.5}@media(max-width:900px){.start-grid,.live-grid,.room{grid-template-columns:1fr}.qr{display:none}}@media(max-width:560px){.options{grid-template-columns:1fr}.code{font-size:52px}}
-</style></head><body>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}.app{max-width:1380px;margin:auto;padding:14px 14px 94px}.topbar{position:sticky;top:0;z-index:30;background:#f4f7fbeF;backdrop-filter:blur(10px);display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0}.brand{font-weight:1000;font-size:20px}.topchips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.chip{background:#fff;border:1px solid #dfe6ef;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:1000}.chip.green{background:#ecfdf3;color:#166534;border-color:#bbf7d0}.hero{background:linear-gradient(135deg,#14532d,#16a34a 58%,#22c55e);color:#fff;border-radius:26px;padding:22px;margin-top:8px}.hero h1{margin:0 0 6px;font-size:clamp(30px,5vw,48px)}.hero p{margin:0;line-height:1.55}.card{background:#fff;border:1px solid #e4e9f1;border-radius:22px;padding:18px;box-shadow:0 8px 26px #1720330b;margin-top:12px}.hidden{display:none!important}.duration-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.duration{border:2px solid #e5e7eb;border-radius:18px;padding:16px;background:#fbfcfe;cursor:pointer;text-align:center}.duration.active{border-color:#16a34a;background:#ecfdf3}.duration b{display:block;font-size:28px;color:#166534}.duration span{display:block;font-size:12px;color:#667085;margin-top:4px}.startrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:1000;cursor:pointer}.primary{background:#166534;color:#fff}.soft{background:#ecfdf3;color:#166534}.warn{background:#fff7ed;color:#9a3412}.danger{background:#fee2e2;color:#991b1b}.dark{background:#172033;color:#fff}.btn:disabled{opacity:.42;cursor:not-allowed}.roomrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.roomcode{font-size:44px;font-weight:1000;letter-spacing:6px;color:#166534}.joinlink{font-size:12px;direction:ltr;text-align:left;word-break:break-all;color:#526078}.mapbar{display:flex;gap:7px;overflow:auto;padding-bottom:3px}.mapbtn{white-space:nowrap;border:1px solid #dfe6ef;background:#fff;border-radius:999px;padding:8px 11px;font-weight:900;cursor:pointer;color:#526078}.mapbtn.active{background:#166534;color:#fff;border-color:#166534}.livegrid{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(310px,.42fr);gap:12px}.presenter{min-height:610px;display:flex;flex-direction:column}.stagehead{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#667085;font-size:13px;font-weight:900}.progress{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:10px 0 18px}.progress span{display:block;height:100%;background:#16a34a;transition:width .25s}.stagekind{display:inline-block;background:#ecfdf3;color:#166534;border-radius:999px;padding:6px 9px;font-size:12px;font-weight:1000}.presenter h2{font-size:clamp(31px,4vw,50px);margin:18px 0 13px;color:#166534}.body{font-size:clamp(19px,2.1vw,25px);line-height:1.72;white-space:pre-wrap}.question{font-size:clamp(25px,3.2vw,38px);font-weight:1000;line-height:1.45;margin:12px 0 18px}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{border:2px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:16px;font-size:18px;font-weight:900}.option.correct{border-color:#16a34a;background:#dcfce7;color:#166534}.option.winner{box-shadow:inset 0 0 0 2px #2563eb}.timerbox{display:flex;align-items:center;gap:10px;margin:10px 0}.timer{font-size:34px;font-weight:1000;color:#166534;min-width:66px}.timertrack{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden;flex:1}.timertrack span{display:block;height:100%;background:#16a34a;transition:width .2s linear}.note{border-radius:15px;padding:13px 14px;margin-top:14px;line-height:1.65}.teacherNote{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12}.explanation{background:#eff6ff;border:1px solid #bfdbfe}.reveal{background:#ecfdf3;border:1px solid #bbf7d0;color:#166534}.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:22px}.actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.side{min-height:610px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tab{border:0;border-radius:11px;padding:9px 5px;font-weight:900;background:#f1f5f9;color:#526078;cursor:pointer;font-size:12px}.tab.active{background:#166534;color:#fff}.panel{margin-top:12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#f8fafc;border:1px solid #e5e7eb;border-radius:13px;padding:10px;text-align:center}.stat b{display:block;font-size:25px;color:#166534}.studentlist,.ranklist{display:grid;gap:7px;margin-top:10px}.student,.rank{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:11px;font-weight:800}.answered{color:#15803d}.waiting{color:#b45309}.bars{display:grid;gap:8px}.barrow{display:grid;grid-template-columns:28px 1fr 32px;gap:7px;align-items:center}.bar{height:11px;background:#e5e7eb;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;background:#16a34a}.muted{font-size:12px;color:#667085;line-height:1.55}.controlbar{position:fixed;bottom:0;left:0;right:0;background:#ffffffee;backdrop-filter:blur(12px);border-top:1px solid #dfe6ef;padding:9px;z-index:40}.controlinner{max-width:1380px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}.phase{font-size:12px;color:#667085;font-weight:900}.checkpoint{text-align:center;padding:18px}.checkpoint h2{font-size:42px;color:#166534;margin:4px 0 10px}.checkpointgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bigcard{border:1px solid #dfe6ef;border-radius:18px;padding:14px;background:#fbfcfe}.climber{background:#ecfdf3;border:1px solid #bbf7d0;border-radius:14px;padding:12px;font-weight:1000;margin-top:10px}.modebuttons{display:flex;gap:5px;flex-wrap:wrap}.modebtn{border:1px solid #dfe6ef;background:#fff;border-radius:10px;padding:7px 9px;font-weight:900;cursor:pointer;font-size:12px}.modebtn.active{background:#166534;color:#fff;border-color:#166534}@media(max-width:980px){.livegrid{grid-template-columns:1fr}.side{min-height:auto}.duration-grid{grid-template-columns:1fr 1fr}.options{grid-template-columns:1fr}.checkpointgrid{grid-template-columns:1fr}}@media(max-width:560px){.duration-grid{grid-template-columns:1fr 1fr}.topbar{position:static}.controlinner{flex-wrap:wrap}.presenter{min-height:560px}}
+</style>
+</head>
+<body>
 <main class="app">
-<div class="top"><div class="brand">☀️ בית ספר אור · מדעי התזונה</div><a class="back" href="nutrition-science.html">חזרה לספרייה</a></div>
-<section class="hero"><small>כיתה ח׳ · שיעור 1</small><h1>⚡ מאזן אנרגיה — שיעור חי</h1><p>זהו כל השיעור. אין מצגת נפרדת ואין דף חומר נפרד: אתה מתקדם מכאן, וכל מחשבי התלמידים מתקדמים איתך.</p></section>
-
-<section class="card" id="startCard"><div class="start-grid">
-<div><h2>מה בנוי בפנים?</h2><div class="outline">
-<div>🎤 פתיחה + 5 שאלות לפתיחת הראש</div>
-<div>⚡ דו־קרב האנרגיה · 20 שאלות</div>
-<div>🍫 מאיפה הגוף מקבל אנרגיה + 9–4–4 + צפיפות אנרגטית</div>
-<div>🍬 מה יותר קלורי? · 15 שאלות</div>
-<div>💥 6 מיתוסים</div>
-<div>🔥 לאן האנרגיה הולכת + 5 מצבי יישום</div>
-<div>⚖️ מאזן אנרגיה + כרטיס יציאה</div>
-</div></div>
-<div><h2>פתיחת הכיתה</h2><p class="muted">לחיצה אחת יוצרת חדר. התלמידים נכנסים עם שם וקוד ונשארים מחוברים עד סוף השיעור.</p><button class="btn primary" id="openRoom">פתח שיעור חי</button></div>
-</div></section>
-
-<section class="card hidden" id="roomCard"><div class="room"><div><div class="muted">קוד חדר לתלמידים</div><div class="code" id="roomCode">------</div><div class="joinlink" id="joinLink"></div><div class="actions" style="margin-top:12px"><button class="btn soft" id="copyLink">העתק קישור</button><button class="btn danger" id="endLesson">סיים שיעור</button></div></div><div class="qr" id="qr"></div></div></section>
-
-<div class="live-grid hidden" id="liveArea">
-<section class="card presenter">
-<div class="stagebar"><span id="stageCounter"></span><span class="type" id="stageType"></span></div><div class="progress"><span id="progressBar"></span></div>
-<h2 id="stageTitle"></h2><div id="stageContent"></div>
-<div class="nav"><button class="btn soft" id="prevBtn">→ הקודם</button><div class="actions" id="stageActions"></div><button class="btn primary" id="nextBtn">הבא ←</button></div>
+<div class="topbar">
+  <div class="brand">☀️ בית ספר אור · מסך מורה</div>
+  <div class="topchips">
+    <span class="chip" id="roomChip">חדר: —</span>
+    <span class="chip" id="connectedChip">מחוברים: 0</span>
+    <span class="chip green" id="answeredChip">ענו: —</span>
+    <button class="btn danger hidden" id="endBtn">סיים שיעור</button>
+  </div>
+</div>
+<section class="hero">
+  <small>מדעי התזונה · כיתה ח׳ · שיעור 1</small>
+  <h1>⚡ מאזן אנרגיה</h1>
+  <p>מסך אחד למורה: מצגת, שאלות, טיימר, חשיפה, הסבר, נתוני כיתה, דירוג ומסלול לפי הזמן שנשאר.</p>
 </section>
-<aside class="card students">
-<h3>תלמידים מחוברים: <span id="studentCount">0</span></h3>
-<div class="stats"><div class="stat"><span>ענו</span><b id="answeredCount">0</b></div><div class="stat"><span>מוביל</span><b id="topScore">0</b></div></div>
-<div class="student-list" id="studentList"><div class="muted">עדיין אין תלמידים.</div></div><div id="questionStats"></div>
-<h3 style="margin-top:18px">🏆 Top 5</h3><div class="leader" id="leaderboard"></div>
-</aside></div>
+
+<section class="card" id="startCard">
+  <h2>כמה זמן יש לי לשיעור?</h2>
+  <div class="duration-grid" id="durationGrid"></div>
+  <div class="startrow">
+    <div><b id="routeSummary"></b><div class="muted">החומר שלא נכנס למסלול נשאר במאגר. אפשר לשנות זמן גם באמצע השיעור.</div></div>
+    <button class="btn primary" id="openBtn">פתח שיעור חי</button>
+  </div>
+</section>
+
+<section class="card hidden" id="roomCard">
+  <div class="roomrow"><div><div class="muted">קוד תלמידים</div><div class="roomcode" id="roomCode"></div><div class="joinlink" id="joinLink"></div></div>
+  <div class="actions"><button class="btn soft" id="copyBtn">העתק קישור</button></div></div>
+</section>
+
+<section class="card hidden" id="mapCard"><div class="mapbar" id="mapBar"></div></section>
+
+<div class="livegrid hidden" id="liveGrid">
+  <section class="card presenter">
+    <div class="stagehead"><span id="stageCounter"></span><span class="stagekind" id="stageKind"></span></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div id="mainView"></div>
+    <div class="nav"><button class="btn soft" id="prevBtn">→ הקודם</button><div class="actions" id="inlineActions"></div><button class="btn primary" id="nextBtn">הבא ←</button></div>
+  </section>
+  <aside class="card side">
+    <div class="tabs"><button class="tab active" data-tab="class">כיתה</button><button class="tab" data-tab="answers">תשובות</button><button class="tab" data-tab="notes">הערות</button><button class="tab" data-tab="rank">דירוג</button></div>
+    <div class="panel" id="sidePanel"></div>
+  </aside>
+</div>
 </main>
+
+<div class="controlbar hidden" id="controlBar">
+  <div class="controlinner">
+    <div><div class="phase" id="phaseLabel"></div><div class="modebuttons" id="modeButtons"></div></div>
+    <div class="actions" id="controlActions"></div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-<script src="nutrition-live-common.js"></script><script src="nutrition-live-lesson1.js"></script>
+<script src="nutrition-live-common.js"></script>
+<script src="nutrition-live-lesson1.js"></script>
 <script>
 const C=window.NUTRITION_LIVE_CONFIG,U=window.NutritionLive,L=window.NutritionLesson1,$=id=>document.getElementById(id);
 const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
-const hostId=sessionStorage.getItem('nutritionL1HostId')||U.id();sessionStorage.setItem('nutritionL1HostId',hostId);
-let channel=null,code='',index=0,revealed=false,students={},answers={},scores={};
+const hostId=sessionStorage.getItem('nutritionLiveHostId')||U.id();sessionStorage.setItem('nutritionLiveHostId',hostId);
 
-function label(t){return ({intro:'פתיחה',teacher_prompt:'שיח כיתתי',section:'מעבר',concept:'הסבר',question:'שאלה',checkpoint:'סיכום ביניים',claim_reveal:'חשיפה',summary:'סיכום',teacher_sources:'למורה'})[t]||t;}
-function joinUrl(){const u=new URL('nutrition-live-student.html',location.href);u.searchParams.set('room',code);return u.href;}
-function broadcast(event,payload){if(channel)return channel.send({type:'broadcast',event,payload});}
-function ans(){return answers[index]||{};}
-function counts(){const s=L.stages[index],out=Array((s.options||[]).length).fill(0);Object.values(ans()).forEach(x=>{if(Number.isInteger(x.choice)&&x.choice>=0&&x.choice<out.length)out[x.choice]++;});return out;}
+let minutes=90,path=[],pos=0,index=0,channel=null,room='',students={},scores={},studentStats={},answers={},mainScored={},whyScored={};
+let qPhase='view',startedAt=0,deadline=0,timerHandle=null,activePart='main',checkpointOpen=false,checkpointCount=0,lastCheckpointAt=0,previousRanks={},currentTab='class',lastClimber=null;
+
+function stage(){return L.stages[index]}
+function stageKey(){return stage().id||String(index)}
+function getAnswers(part='main'){const k=stageKey();return (answers[k]&&answers[k][part])||{}}
+function ensureStudent(id){if(!studentStats[id])studentStats[id]={streak:0,bestStreak:0,answered:0,correct:0};if(scores[id]==null)scores[id]=0}
+function rankRows(){return Object.keys(students).map(id=>({id,name:students[id].name,score:scores[id]||0,streak:(studentStats[id]||{}).streak||0})).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'he'))}
+function ranks(){const o={};rankRows().forEach((x,i)=>o[x.id]=i+1);return o}
+function personalState(id){ensureStudent(id);const rows=rankRows(),r=ranks(),me=r[id]||rows.length||1,above=rows[me-2],gap=above?Math.max(0,above.score-(scores[id]||0)):0;return {studentId:id,score:scores[id]||0,rank:me,gap,streak:studentStats[id].streak,bestStreak:studentStats[id].bestStreak,correct:studentStats[id].correct,answered:studentStats[id].answered}}
+function top5(){return rankRows().slice(0,5)}
+function sendPersonal(id,event='personal_state',extra={}){if(channel)channel.send({type:'broadcast',event,payload:{...personalState(id),...extra}})}
+function sendAllPersonal(event='personal_state',extraFn=null){Object.keys(students).forEach(id=>sendPersonal(id,event,extraFn?extraFn(id):{}))}
+function route(){path=(L.paths[String(minutes)]||L.paths[minutes]||[]).slice();if(!path.length)path=L.stages.map((_,i)=>i);if(!path.includes(index)){const next=path.findIndex(i=>i>=index);pos=next>=0?next:Math.max(0,path.length-1);index=path[pos];}else pos=path.indexOf(index)}
+function durationSummary(m){const p=L.paths[String(m)]||L.paths[m]||[],qs=p.filter(i=>L.stages[i].type==='question').length;return p.length+' שלבים · '+qs+' שאלות פעילות'}
+function renderDuration(){const grid=$('durationGrid');grid.innerHTML=L.durationOptions.map(m=>'<button class="duration '+(m===minutes?'active':'')+'" data-m="'+m+'"><b>'+m+'</b><span>דקות · '+durationSummary(m)+'</span></button>').join('');grid.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{minutes=Number(b.dataset.m);route();renderDuration();$('routeSummary').textContent='מסלול '+minutes+' דקות: '+durationSummary(minutes);});$('routeSummary').textContent='מסלול '+minutes+' דקות: '+durationSummary(minutes)}
+function renderModeButtons(){const root=$('modeButtons');root.innerHTML=L.durationOptions.map(m=>'<button class="modebtn '+(m===minutes?'active':'')+'" data-mode="'+m+'">'+m+' דק׳</button>').join('');root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>changeDuration(Number(b.dataset.mode)))}
+function changeDuration(m){minutes=m;route();resetPhase();renderAll();sendState()}
+function topic(){return U.topic(room)}
+function joinUrl(){const u=new URL('nutrition-live-student.html',location.href);u.searchParams.set('room',room);return u.href}
+function broadcast(event,payload){if(channel)return channel.send({type:'broadcast',event,payload})}
+function labelType(t){return ({intro:'פתיחה',teacher_prompt:'שיח כיתתי',section:'מעבר',concept:'הסבר',question:'שאלה',checkpoint:'סיכום',claim_reveal:'חשיפה',summary:'סיכום',teacher_sources:'למורה'})[t]||t}
 function publicStage(){
- const s=L.stages[index],p={type:s.type,title:s.title,body:s.body||'',tag:s.tag||'',prompt:s.prompt||'',options:s.options||[]};
- if(revealed){if(s.type==='question'){p.correctIndex=s.correctIndex;p.explanation=s.explanation||'';}if(s.type==='claim_reveal')p.revealText=s.revealText||'';}
- if(s.type==='teacher_sources'){p.body='השיעור הסתיים. מחכים לסיכום מהמורה.';}
- return p;
+ const s=stage(),p={id:s.id,type:s.type,title:s.title,body:s.body||'',section:s.section,tag:s.tag||'',questionType:s.questionType||'',prompt:s.prompt||'',options:s.options||[],durationSec:s.durationSec||0,weight:s.weight||1};
+ if(s.type==='question'){
+   p.questionState=qPhase;p.deadline=deadline;p.startedAt=startedAt;p.part=activePart;
+   if(activePart==='why'&&s.why){p.prompt=s.why.prompt;p.options=s.why.options;p.durationSec=s.why.durationSec||20}
+   if(qPhase==='revealed'||qPhase==='explain'||qPhase==='why_revealed'){
+     if(activePart==='why'&&s.why){p.correctIndex=s.why.correctIndex;if(qPhase==='why_revealed')p.explanation=s.why.explanation}
+     else {p.correctIndex=s.correctIndex;if(qPhase==='explain')p.explanation=s.explanation||''}
+   }
+ }else if(s.type==='claim_reveal'){p.revealed=qPhase==='revealed';if(p.revealed)p.revealText=s.revealText||''}
+ return p
 }
-function payload(){return {phase:'nutrition_lesson1',room:code,lessonTitle:L.title,lessonSubtitle:L.subtitle,index,total:L.stages.length,stage:publicStage(),revealed,answeredCount:Object.keys(ans()).length,studentCount:Object.keys(students).length,top5:U.top5(scores,students)};}
-function send(){if(channel)broadcast('lesson_state',payload());}
-function syncStudents(){if(!channel)return;const state=channel.presenceState(),seen={};Object.values(state).flat().forEach(p=>{if(p.role==='student'&&p.studentId&&p.name)seen[p.studentId]={name:p.name};});students=seen;renderSide();send();}
-function openRoom(){code=U.roomCode();index=0;revealed=false;answers={};scores={};students={};if(channel)sb.removeChannel(channel);channel=sb.channel(U.topic(code),{config:{broadcast:{ack:true,self:false},presence:{key:'host-'+hostId},private:false}})
-.on('presence',{event:'sync'},syncStudents).on('broadcast',{event:'state_request'},()=>send()).on('broadcast',{event:'student_answer'},({payload:p})=>handleAnswer(p))
-.subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({role:'host',hostId,room:code,onlineAt:new Date().toISOString()});send();}});
-$('startCard').classList.add('hidden');$('roomCard').classList.remove('hidden');$('liveArea').classList.remove('hidden');$('roomCode').textContent=code;$('joinLink').textContent=joinUrl();$('qr').innerHTML='';if(window.QRCode)new QRCode($('qr'),{text:joinUrl(),width:160,height:160});render();}
-function handleAnswer(p){const s=L.stages[index];if(!s||s.type!=='question'||revealed||!p||p.room!==code||p.stageIndex!==index||!students[p.studentId])return;if(!answers[index])answers[index]={};if(answers[index][p.studentId])return;const choice=Number(p.choice);if(!Number.isInteger(choice)||choice<0||choice>=s.options.length)return;answers[index][p.studentId]={choice};broadcast('answer_ack',{studentId:p.studentId,stageIndex:index});renderSide();send();}
-function reveal(){const s=L.stages[index];if(!['question','claim_reveal'].includes(s.type))return;revealed=true;if(s.type==='question'){Object.entries(ans()).forEach(([id,r])=>{const correct=r.choice===s.correctIndex;if(correct)scores[id]=(scores[id]||0)+100;broadcast('student_result',{studentId:id,stageIndex:index,correct,score:scores[id]||0});});}render();send();}
-function move(d){const n=index+d;if(n<0||n>=L.stages.length)return;index=n;revealed=false;render();send();}
-function render(){const s=L.stages[index];$('stageCounter').textContent='שלב '+(index+1)+' מתוך '+L.stages.length;$('stageType').textContent=label(s.type);$('stageTitle').textContent=s.title;$('progressBar').style.width=((index+1)/L.stages.length*100)+'%';let h='';
-if(s.type==='question'){h='<div class="type">'+U.esc(s.tag||'שאלה')+'</div><div class="prompt">'+U.esc(s.prompt)+'</div><div class="options">'+s.options.map((o,i)=>'<div class="opt '+(revealed&&i===s.correctIndex?'correct':'')+'">'+U.esc(o)+'</div>').join('')+'</div>';if(revealed)h+='<div class="note answer-note"><b>תשובה:</b> '+U.esc(s.options[s.correctIndex]||'')+'<br><b>הסבר:</b> '+U.esc(s.explanation||'')+'</div>';}
-else if(s.type==='claim_reveal'){h='<div class="body">'+U.esc(s.body||'')+'</div>'+(revealed?'<div class="reveal-box">'+U.esc(s.revealText||'')+'</div>':'');}
-else h='<div class="body">'+U.esc(s.body||'')+'</div>';
-if(s.teacherNote)h+='<div class="note teacher-note"><b>👨‍🏫 למורה:</b> '+U.esc(s.teacherNote)+'</div>';$('stageContent').innerHTML=h;$('prevBtn').disabled=index===0;$('nextBtn').disabled=index===L.stages.length-1;$('stageActions').innerHTML=(['question','claim_reveal'].includes(s.type)&&!revealed)?'<button class="btn warn" id="revealBtn">חשוף</button>':'';if($('revealBtn'))$('revealBtn').onclick=reveal;renderSide();}
-function renderSide(){const list=Object.entries(students);$('studentCount').textContent=list.length;$('studentList').innerHTML=list.length?list.map(([id,s])=>'<div class="student">'+U.esc(s.name)+' · '+(scores[id]||0)+'</div>').join(''):'<div class="muted">עדיין אין תלמידים.</div>';$('answeredCount').textContent=Object.keys(ans()).length;const top=U.top5(scores,students);$('topScore').textContent=top[0]?.score||0;$('leaderboard').innerHTML=top.length?top.map((x,i)=>'<div class="rank"><span>'+(i+1)+'. '+U.esc(x.name)+'</span><b>'+x.score+'</b></div>').join(''):'<div class="muted">הדירוג יופיע אחרי שאלות.</div>';const s=L.stages[index];if(s.type!=='question'){$('questionStats').innerHTML='';return;}const cs=counts(),total=Math.max(1,cs.reduce((a,b)=>a+b,0));$('questionStats').innerHTML='<div class="bars">'+cs.map((n,i)=>'<div class="barrow"><b>'+String.fromCharCode(65+i)+'</b><div class="bar"><span style="width:'+Math.round(n/total*100)+'%"></span></div><span>'+n+'</span></div>').join('')+'</div>';}
-$('openRoom').onclick=openRoom;$('prevBtn').onclick=()=>move(-1);$('nextBtn').onclick=()=>move(1);$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copyLink').textContent='הועתק ✓';setTimeout(()=>$('copyLink').textContent='העתק קישור',1200);}catch(e){prompt('העתק:',joinUrl());}};$('endLesson').onclick=()=>{broadcast('lesson_end',{lessonTitle:L.title});if(channel){sb.removeChannel(channel);channel=null;}$('roomCard').classList.add('hidden');$('liveArea').classList.add('hidden');$('startCard').classList.remove('hidden');};
-</script></body></html>
+function statePayload(){return {phase:'nutrition_lesson1_v2',room,lessonTitle:L.title,lessonSubtitle:L.subtitle,minutes,pos,total:path.length,index,stage:publicStage(),checkpointOpen,checkpoint:checkpointOpen?checkpointPayload():null,top5:top5()}}
+function sendState(){if(channel)broadcast('lesson_state',statePayload())}
+function syncStudents(){if(!channel)return;const ps=channel.presenceState(),seen={};Object.values(ps).flat().forEach(p=>{if(p.role==='student'&&p.studentId&&p.name){seen[p.studentId]={name:p.name};ensureStudent(p.studentId)}});students=seen;renderSide();sendState();sendAllPersonal()}
+function openRoom(){room=U.roomCode();route();pos=0;index=path[0];students={};scores={};studentStats={};answers={};mainScored={};whyScored={};previousRanks={};checkpointCount=0;lastCheckpointAt=0;resetPhase();if(channel)sb.removeChannel(channel);channel=sb.channel(topic(),{config:{broadcast:{ack:true,self:false},presence:{key:'host-'+hostId},private:false}})
+ .on('presence',{event:'sync'},syncStudents)
+ .on('broadcast',{event:'state_request'},()=>{sendState();sendAllPersonal()})
+ .on('broadcast',{event:'student_answer'},({payload})=>handleAnswer(payload))
+ .subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({role:'host',hostId,room,onlineAt:new Date().toISOString()});sendState()}});
+ $('startCard').classList.add('hidden');$('roomCard').classList.remove('hidden');$('mapCard').classList.remove('hidden');$('liveGrid').classList.remove('hidden');$('controlBar').classList.remove('hidden');$('endBtn').classList.remove('hidden');
+ $('roomCode').textContent=room;$('roomChip').textContent='חדר: '+room;$('joinLink').textContent=joinUrl();renderAll()}
+function resetPhase(){clearInterval(timerHandle);timerHandle=null;deadline=0;startedAt=0;activePart='main';checkpointOpen=false;qPhase=stage().type==='question'?'ready':stage().type==='claim_reveal'?'ready':'view'}
+function startQuestion(part='main'){const s=stage();if(s.type!=='question')return;activePart=part;const dur=part==='why'?(s.why?.durationSec||20):(s.durationSec||15);qPhase=part==='why'?'why_active':'active';startedAt=Date.now();deadline=startedAt+dur*1000;startTimer();renderAll();sendState()}
+function startTimer(){clearInterval(timerHandle);timerHandle=setInterval(()=>{if(!deadline)return;const left=deadline-Date.now();renderTimerOnly();if(left<=0){closeVote()}},200)}
+function addTime(sec=10){if(!deadline)return;deadline+=sec*1000;renderAll();sendState()}
+function closeVote(){if(!['active','why_active'].includes(qPhase))return;clearInterval(timerHandle);timerHandle=null;qPhase=activePart==='why'?'why_closed':'closed';renderAll();sendState()}
+function speedBonus(receivedAt,dur){const ratio=Math.max(0,1-(receivedAt-startedAt)/(dur*1000));for(const row of L.scoring.speedBonuses)if(ratio>=row.minRemaining)return row.bonus;return 0}
+function scoreMain(){
+ const s=stage(),k=stageKey();if(mainScored[k])return;mainScored[k]=true;const recs=getAnswers('main'),dur=s.durationSec||15,connected=Object.keys(students);
+ connected.forEach(id=>{ensureStudent(id);const rec=recs[id];studentStats[id].answered++;let gain=0,correct=false;if(rec&&rec.choice===s.correctIndex){correct=true;studentStats[id].correct++;studentStats[id].streak++;studentStats[id].bestStreak=Math.max(studentStats[id].bestStreak,studentStats[id].streak);gain=Math.round((L.scoring.correctBase+speedBonus(rec.receivedAt,dur))*(s.weight||1));const sb=L.scoring.streakBonuses[String(studentStats[id].streak)];if(sb)gain+=sb}else studentStats[id].streak=0;scores[id]=(scores[id]||0)+gain;rec&&(rec.gain=gain,rec.correct=correct)});
+ checkpointCount++;sendAllPersonal('student_result',id=>{const rec=recs[id];return {part:'main',stageId:k,correct:!!rec?.correct,gain:rec?.gain||0}})
+}
+function scoreWhy(){const s=stage(),k=stageKey();if(whyScored[k]||!s.why)return;whyScored[k]=true;const recs=getAnswers('why');Object.keys(students).forEach(id=>{ensureStudent(id);const rec=recs[id];const correct=!!rec&&rec.choice===s.why.correctIndex;const gain=correct?Math.round(L.scoring.whyBase*(s.weight||1)):0;scores[id]=(scores[id]||0)+gain;if(rec){rec.gain=gain;rec.correct=correct}});sendAllPersonal('student_result',id=>{const rec=recs[id];return {part:'why',stageId:k,correct:!!rec?.correct,gain:rec?.gain||0}})}
+function reveal(){const s=stage();if(s.type==='claim_reveal'){qPhase='revealed';renderAll();sendState();return}if(s.type!=='question')return;if(activePart==='why'){scoreWhy();qPhase='why_revealed'}else{scoreMain();qPhase='revealed'}renderAll();sendState()}
+function showExplanation(){if(stage().type!=='question')return;qPhase='explain';activePart='main';renderAll();sendState()}
+function prepareWhy(){if(!stage().why)return;activePart='why';qPhase='why_ready';deadline=0;startedAt=0;renderAll();sendState()}
+function handleAnswer(p){const s=stage();if(!p||p.room!==room||p.stageId!==stageKey()||s.type!=='question'||!students[p.studentId])return;const part=p.part||'main';if(part==='main'&&qPhase!=='active')return;if(part==='why'&&qPhase!=='why_active')return;const opts=part==='why'?s.why?.options:s.options;if(!opts)return;const choice=Number(p.choice);if(!Number.isInteger(choice)||choice<0||choice>=opts.length)return;answers[stageKey()]??={main:{},why:{}};answers[stageKey()][part]??={};if(answers[stageKey()][part][p.studentId])return;answers[stageKey()][part][p.studentId]={choice,receivedAt:Date.now()};broadcast('answer_ack',{studentId:p.studentId,stageId:stageKey(),part});renderSide();sendState()}
+function answerCounts(part=activePart){const s=stage(),opts=part==='why'?s.why?.options:s.options,out=Array((opts||[]).length).fill(0);Object.values(getAnswers(part)).forEach(r=>{if(Number.isInteger(r.choice)&&r.choice>=0&&r.choice<out.length)out[r.choice]++});return out}
+function maybeCheckpointThenMove(dir=1){if(dir>0&&stage().type==='question'&&mainScored[stageKey()]&&checkpointCount>0&&checkpointCount%L.scoring.checkpointEvery===0&&lastCheckpointAt<checkpointCount){openCheckpoint();return}move(dir)}
+function move(dir){clearInterval(timerHandle);const np=pos+dir;if(np<0||np>=path.length)return;pos=np;index=path[pos];resetPhase();renderAll();sendState()}
+function jumpSection(sec){const p=path.findIndex(i=>L.stages[i].section===sec);if(p<0)return;clearInterval(timerHandle);pos=p;index=path[pos];resetPhase();renderAll();sendState()}
+function checkpointPayload(){const rows=rankRows(),now=ranks();let climb=null;rows.forEach(r=>{const prev=previousRanks[r.id];if(prev){const delta=prev-now[r.id];if(delta>0&&(!climb||delta>climb.delta))climb={id:r.id,name:r.name,delta}}});lastClimber=climb;return {top5:rows.slice(0,5),climber}}
+function openCheckpoint(){checkpointOpen=true;const cp=checkpointPayload();broadcast('checkpoint',{...cp,room});sendAllPersonal('checkpoint_personal',id=>{const p=personalState(id);return {...p,climber:cp.climber}});renderAll();sendState()}
+function closeCheckpoint(){previousRanks=ranks();lastCheckpointAt=checkpointCount;checkpointOpen=false;move(1)}
+function setTab(t){currentTab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));renderSide()}
+function phaseText(){if(checkpointOpen)return'Checkpoint';return({view:'הצגה',ready:'מוכן לפתיחה',active:'שאלה פתוחה',closed:'הצבעה הסתיימה',revealed:'תשובה נחשפה',explain:'הסבר',why_ready:'שאלת למה? מוכנה',why_active:'שאלת למה? פתוחה',why_closed:'שאלת למה? הסתיימה',why_revealed:'שאלת למה? נחשפה'})[qPhase]||qPhase}
+function renderMap(){const secs=[...new Set(path.map(i=>L.stages[i].section).filter(Boolean))];$('mapBar').innerHTML=secs.map(sec=>'<button class="mapbtn '+(stage().section===sec?'active':'')+'" data-sec="'+U.esc(sec)+'">'+U.esc(sec)+'</button>').join('');$('mapBar').querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>jumpSection(b.dataset.sec))}
+function renderTimerOnly(){const el=$('timerValue'),bar=$('timerFill');if(!el||!bar||!deadline)return;const s=stage(),dur=(activePart==='why'?(s.why?.durationSec||20):(s.durationSec||15))*1000,left=Math.max(0,deadline-Date.now());el.textContent=Math.ceil(left/1000);bar.style.width=Math.max(0,Math.min(100,left/dur*100))+'%'}
+function renderMain(){
+ if(checkpointOpen){const cp=checkpointPayload();$('stageKind').textContent='Checkpoint';$('stageCounter').textContent='אחרי '+checkpointCount+' שאלות';$('progressBar').style.width=(pos/path.length*100)+'%';$('mainView').innerHTML='<div class="checkpoint"><div style="font-size:56px">🏆</div><h2>Checkpoint</h2><div class="checkpointgrid"><div class="bigcard"><h3>Top 5</h3><div class="ranklist">'+(cp.top5.length?cp.top5.map((r,i)=>'<div class="rank"><span>'+(i+1)+'. '+U.esc(r.name)+'</span><b>'+r.score+'</b></div>').join(''):'<div class="muted">אין עדיין דירוג.</div>')+'</div></div><div class="bigcard"><h3>🚀 הקפיצה הגדולה</h3>'+(cp.climber?'<div class="climber">'+U.esc(cp.climber.name)+' עלה '+cp.climber.delta+' מקומות</div>':'<div class="muted">נראה מה יקרה ב־Checkpoint הבא.</div>')+'<p class="muted">כל תלמיד רואה אצלו גם את המקום האישי, הפער למקום שמעליו ורצף השיא.</p></div></div></div>';return}
+ const s=stage();$('stageCounter').textContent='שלב '+(pos+1)+' מתוך '+path.length;$('stageKind').textContent=(s.tag||labelType(s.type))+' · '+s.section;$('progressBar').style.width=((pos+1)/path.length*100)+'%';
+ let h='<h2>'+U.esc(s.title)+'</h2>';
+ if(s.type==='question'){
+   const part=activePart,why=part==='why'&&s.why,pr=why?s.why.prompt:s.prompt,opts=why?s.why.options:s.options,ci=why?s.why.correctIndex:s.correctIndex;
+   h+='<div class="question">'+U.esc(pr)+'</div>';
+   if(['active','why_active'].includes(qPhase))h+='<div class="timerbox"><div class="timer" id="timerValue"></div><div class="timertrack"><span id="timerFill"></span></div></div>';
+   h+='<div class="options">'+opts.map((o,i)=>'<div class="option '+((qPhase==='revealed'||qPhase==='why_revealed')&&i===ci?'correct':'')+'">'+U.esc(o)+'</div>').join('')+'</div>';
+   if(qPhase==='closed'||qPhase==='why_closed')h+='<div class="note reveal"><b>ההצבעה הסתיימה.</b> עכשיו אפשר לשאול את הכיתה למה בחרה כך — ורק אחר כך לחשוף.</div>';
+   if(qPhase==='revealed')h+='<div class="note reveal"><b>נחשפה התשובה:</b> '+U.esc(s.options[s.correctIndex])+'</div>';
+   if(qPhase==='why_revealed')h+='<div class="note reveal"><b>נחשפה תשובת ה“למה?”:</b> '+U.esc(s.why.options[s.why.correctIndex])+'<br>'+U.esc(s.why.explanation||'')+'</div>';
+   if(qPhase==='explain')h='<h2>💡 למה?</h2><div class="question">'+U.esc(s.prompt)+'</div><div class="note explanation">'+U.esc(s.explanation||'')+'</div>';
+ }else if(s.type==='claim_reveal'){
+   h+='<div class="body">'+U.esc(s.body||'')+'</div>';if(qPhase==='ready')h+='<div class="note explanation">בקש מהכיתה להחליט: נכון / לא נכון / תלוי?</div>';if(qPhase==='revealed')h+='<div class="note reveal">'+U.esc(s.revealText||'')+'</div>';
+ }else h+='<div class="body">'+U.esc(s.body||'')+'</div>';
+ if(s.teacherNote)h+='<div class="note teacherNote"><b>👨‍🏫 למורה:</b> '+U.esc(s.teacherNote)+'</div>';
+ $('mainView').innerHTML=h;renderTimerOnly()
+}
+function renderControls(){
+ $('phaseLabel').textContent=phaseText();renderModeButtons();const a=$('controlActions');let buttons='';
+ if(checkpointOpen)buttons='<button class="btn primary" id="continueCp">המשך לשיעור</button>';
+ else if(stage().type==='question'){
+   if(qPhase==='ready')buttons='<button class="btn primary" id="startQ">פתח שאלה</button>';
+   if(qPhase==='active'||qPhase==='why_active')buttons='<button class="btn soft" id="plus10">+10 שנ׳</button><button class="btn warn" id="closeQ">סיים הצבעה</button>';
+   if(qPhase==='closed'||qPhase==='why_closed')buttons='<button class="btn primary" id="revealQ">חשוף תשובה</button>';
+   if(qPhase==='revealed')buttons='<button class="btn primary" id="explainQ">עבור להסבר</button>';
+   if(qPhase==='explain')buttons=(stage().why?'<button class="btn warn" id="whyQ">🎯 שאל למה?</button>':'')+'<button class="btn primary" id="nextControl">הבא</button>';
+   if(qPhase==='why_ready')buttons='<button class="btn primary" id="startWhy">פתח שאלת למה</button><button class="btn soft" id="skipWhy">דלג</button>';
+   if(qPhase==='why_revealed')buttons='<button class="btn primary" id="nextControl">הבא</button>';
+ }else if(stage().type==='claim_reveal'&&qPhase==='ready')buttons='<button class="btn primary" id="revealQ">חשוף</button>';
+ else buttons='<button class="btn primary" id="nextControl">הבא</button>';
+ a.innerHTML=buttons;
+ if($('continueCp'))$('continueCp').onclick=closeCheckpoint;if($('startQ'))$('startQ').onclick=()=>startQuestion('main');if($('plus10'))$('plus10').onclick=()=>addTime(10);if($('closeQ'))$('closeQ').onclick=closeVote;if($('revealQ'))$('revealQ').onclick=reveal;if($('explainQ'))$('explainQ').onclick=showExplanation;if($('whyQ'))$('whyQ').onclick=prepareWhy;if($('startWhy'))$('startWhy').onclick=()=>startQuestion('why');if($('skipWhy'))$('skipWhy').onclick=()=>{activePart='main';qPhase='explain';renderAll();sendState()};if($('nextControl'))$('nextControl').onclick=()=>maybeCheckpointThenMove(1)
+}
+function renderInline(){const s=stage();$('prevBtn').disabled=pos===0||checkpointOpen;$('nextBtn').disabled=pos===path.length-1||checkpointOpen;$('prevBtn').onclick=()=>move(-1);$('nextBtn').onclick=()=>maybeCheckpointThenMove(1);$('inlineActions').innerHTML=s.type==='question'&&s.why&&qPhase==='explain'?'<span class="stagekind">יש שאלת “למה?”</span>':''}
+function renderSide(){
+ $('connectedChip').textContent='מחוברים: '+Object.keys(students).length;const n=stage().type==='question'?Object.keys(getAnswers(activePart)).length:0;$('answeredChip').textContent=stage().type==='question'?'ענו: '+n+'/'+Object.keys(students).length:'ענו: —';
+ const p=$('sidePanel'),s=stage();
+ if(currentTab==='class'){const recs=s.type==='question'?getAnswers(activePart):{};p.innerHTML='<div class="stats"><div class="stat">מחוברים<b>'+Object.keys(students).length+'</b></div><div class="stat">ענו<b>'+Object.keys(recs).length+'</b></div></div><div class="studentlist">'+(Object.keys(students).length?Object.entries(students).map(([id,x])=>'<div class="student"><span>'+U.esc(x.name)+'</span><span class="'+(recs[id]?'answered':'waiting')+'">'+(s.type==='question'?(recs[id]?'✓ ענה':'ממתין'):(scores[id]||0)+' נק׳')+'</span></div>').join(''):'<div class="muted">עדיין אין תלמידים.</div>')+'</div>'}
+ if(currentTab==='answers'){if(s.type!=='question'){p.innerHTML='<div class="muted">התפלגות תשובות תופיע בזמן שאלה.</div>'}else{const cs=answerCounts(),total=Math.max(1,cs.reduce((a,b)=>a+b,0));p.innerHTML='<div class="bars">'+cs.map((v,i)=>'<div class="barrow"><b>'+String.fromCharCode(65+i)+'</b><div class="bar"><span style="width:'+Math.round(v/total*100)+'%"></span></div><span>'+v+'</span></div>').join('')+'</div><p class="muted">התשובה הנכונה אינה מסומנת כאן לפני החשיפה.</p>'}}
+ if(currentTab==='notes'){p.innerHTML='<div class="note teacherNote"><b>מה להדגיש:</b><br>'+U.esc(s.teacherNote||s.explanation||s.revealText||'בקש נימוק, הקשב לטעות הנפוצה ורק אז חשוף.')+'</div>'+(s.commonMistake?'<div class="note explanation"><b>טעות נפוצה:</b><br>'+U.esc(s.commonMistake)+'</div>':'')+(s.why?'<div class="note reveal"><b>שאלת המשך זמינה:</b><br>'+U.esc(s.why.prompt)+'</div>':'')}
+ if(currentTab==='rank'){const rows=top5();p.innerHTML='<div class="ranklist">'+(rows.length?rows.map((r,i)=>'<div class="rank"><span>'+(i+1)+'. '+U.esc(r.name)+'</span><b>'+r.score+' · 🔥'+r.streak+'</b></div>').join(''):'<div class="muted">הדירוג יתחיל אחרי חשיפת שאלות.</div>')+'</div>'+(lastClimber?'<div class="climber">🚀 '+U.esc(lastClimber.name)+' עלה '+lastClimber.delta+' מקומות</div>':'')}
+}
+function renderAll(){renderMap();renderMain();renderControls();renderInline();renderSide()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('openBtn').onclick=openRoom;$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copyBtn').textContent='הועתק ✓';setTimeout(()=>$('copyBtn').textContent='העתק קישור',1200)}catch(e){prompt('העתק:',joinUrl())}};
+$('endBtn').onclick=()=>{broadcast('lesson_end',{lessonTitle:L.title});if(channel){sb.removeChannel(channel);channel=null}$('finalScore')?.remove();$('roomCard').classList.add('hidden');$('mapCard').classList.add('hidden');$('liveGrid').classList.add('hidden');$('controlBar').classList.add('hidden');$('startCard').classList.remove('hidden');$('endBtn').classList.add('hidden');$('roomChip').textContent='חדר: —'};
+renderDuration();route();
+</script>
+</body></html>
