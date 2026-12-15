@@ -1,126 +1,77 @@
 <!doctype html>
-<html lang="he" dir="rtl">
-<head>
+<html lang="he" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>שיעור תזונה חי | מסך מורה</title>
+<title>מאזן אנרגיה | מסך מורה</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}.app{max-width:1220px;margin:auto;padding:16px 14px 90px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:22px;font-weight:1000}.back{background:#fff;border:1px solid #dfe6ef;border-radius:12px;padding:10px 14px;text-decoration:none;color:#172033;font-weight:900}.hero{margin-top:14px;background:linear-gradient(135deg,#14532d,#16a34a 58%,#22c55e);color:#fff;border-radius:26px;padding:24px}.hero h1{margin:0 0 8px;font-size:clamp(30px,6vw,50px)}.hero p{margin:0;line-height:1.6}.card{background:#fff;border:1px solid #e4e9f1;border-radius:22px;padding:20px;box-shadow:0 8px 26px #1720330b;margin-top:14px}.hidden{display:none!important}.lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lesson-card{border:1px solid #dfe6ef;border-radius:18px;padding:16px;background:#fbfcfe}.lesson-card h3{margin:4px 0 7px}.muted{color:#667085;font-size:13px;line-height:1.5}.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:1000;cursor:pointer}.primary{background:#166534;color:#fff}.soft{background:#ecfdf3;color:#166534}.warn{background:#fff7ed;color:#9a3412}.danger{background:#fee2e2;color:#991b1b}.actions{display:flex;gap:8px;flex-wrap:wrap}.room{display:grid;grid-template-columns:1fr 190px;gap:16px;align-items:center}.code{font-size:clamp(48px,9vw,78px);font-weight:1000;letter-spacing:8px;color:#166534}.joinlink{direction:ltr;text-align:left;background:#f7f9fd;border:1px solid #dfe6ef;border-radius:12px;padding:10px;font-size:13px;word-break:break-all}.qr{min-height:170px;display:grid;place-items:center}.live-grid{display:grid;grid-template-columns:1.5fr .5fr;gap:14px}.presenter{min-height:480px;display:flex;flex-direction:column}.stagebar{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#667085;font-weight:900;font-size:13px}.type{display:inline-block;background:#ecfdf3;color:#166534;border-radius:999px;padding:6px 9px;font-size:12px;font-weight:1000}.presenter h2{font-size:clamp(30px,5vw,48px);margin:22px 0 14px;color:#166534}.body{font-size:clamp(18px,2.1vw,24px);line-height:1.7;white-space:pre-wrap}.prompt{font-size:clamp(24px,3vw,34px);font-weight:1000;line-height:1.5;margin:14px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt{border:2px solid #e2e8f0;border-radius:16px;padding:15px;font-weight:900;background:#f8fafc}.opt.correct{border-color:#16a34a;background:#dcfce7;color:#166534}.teacher-note{margin-top:15px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:13px;line-height:1.65}.nav{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:auto;padding-top:24px}.students h3{margin-top:0}.student-list{display:grid;gap:8px}.student{padding:10px 12px;border-radius:12px;background:#f7f9fc;border:1px solid #e4e9f1;font-weight:800}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.stat{background:#f8fafc;border:1px solid #e5e7eb;border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:26px;color:#166534}.bars{display:grid;gap:8px;margin-top:14px}.barrow{display:grid;grid-template-columns:26px 1fr 34px;gap:8px;align-items:center}.bar{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;background:#16a34a}.leader{display:grid;gap:7px;margin-top:10px}.rank{display:flex;justify-content:space-between;padding:9px 11px;background:#f8fafc;border-radius:11px;font-weight:900}.status{margin-top:10px;color:#526078;font-size:13px;font-weight:800}@media(max-width:900px){.lesson-grid{grid-template-columns:1fr 1fr}.live-grid,.room{grid-template-columns:1fr}.qr{display:none}}@media(max-width:560px){.lesson-grid,.options{grid-template-columns:1fr}.code{font-size:52px}}
-</style>
-</head>
-<body>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}.app{max-width:1240px;margin:auto;padding:16px 14px 90px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:22px;font-weight:1000}.back{background:#fff;border:1px solid #dfe6ef;border-radius:12px;padding:10px 14px;text-decoration:none;color:#172033;font-weight:900}.hero{margin-top:14px;background:linear-gradient(135deg,#14532d,#16a34a 60%,#22c55e);color:#fff;border-radius:26px;padding:24px}.hero h1{margin:0 0 8px;font-size:clamp(30px,6vw,50px)}.hero p{margin:0;line-height:1.6}.card{background:#fff;border:1px solid #e4e9f1;border-radius:22px;padding:20px;box-shadow:0 8px 26px #1720330b;margin-top:14px}.hidden{display:none!important}.start-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}.outline{display:grid;gap:8px}.outline div{background:#f8fafc;border:1px solid #e5e7eb;border-radius:14px;padding:12px;font-weight:800}.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:1000;cursor:pointer}.primary{background:#166534;color:#fff}.soft{background:#ecfdf3;color:#166534}.warn{background:#fff7ed;color:#9a3412}.danger{background:#fee2e2;color:#991b1b}.actions{display:flex;gap:8px;flex-wrap:wrap}.room{display:grid;grid-template-columns:1fr 190px;gap:16px;align-items:center}.code{font-size:clamp(48px,9vw,78px);font-weight:1000;letter-spacing:8px;color:#166534}.joinlink{direction:ltr;text-align:left;background:#f7f9fd;border:1px solid #dfe6ef;border-radius:12px;padding:10px;font-size:13px;word-break:break-all}.qr{min-height:170px;display:grid;place-items:center}.live-grid{display:grid;grid-template-columns:1.55fr .45fr;gap:14px}.presenter{min-height:560px;display:flex;flex-direction:column}.stagebar{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#667085;font-weight:900;font-size:13px}.progress{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:#16a34a}.type{display:inline-block;background:#ecfdf3;color:#166534;border-radius:999px;padding:6px 9px;font-size:12px;font-weight:1000}.presenter h2{font-size:clamp(30px,5vw,48px);margin:20px 0 14px;color:#166534}.body{font-size:clamp(18px,2.1vw,24px);line-height:1.7;white-space:pre-wrap}.prompt{font-size:clamp(24px,3vw,34px);font-weight:1000;line-height:1.5;margin:14px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt{border:2px solid #e2e8f0;border-radius:16px;padding:15px;font-weight:900;background:#f8fafc}.opt.correct{border-color:#16a34a;background:#dcfce7;color:#166534}.note{margin-top:15px;border-radius:14px;padding:13px;line-height:1.65}.teacher-note{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12}.answer-note{background:#eff6ff;border:1px solid #bfdbfe}.reveal-box{margin-top:16px;background:#ecfdf3;border:1px solid #bbf7d0;border-radius:16px;padding:15px;line-height:1.7;font-size:18px}.nav{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:auto;padding-top:24px}.students h3{margin-top:0}.student-list{display:grid;gap:8px}.student{padding:10px 12px;border-radius:12px;background:#f7f9fc;border:1px solid #e4e9f1;font-weight:800}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.stat{background:#f8fafc;border:1px solid #e5e7eb;border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:26px;color:#166534}.bars{display:grid;gap:8px;margin-top:14px}.barrow{display:grid;grid-template-columns:26px 1fr 34px;gap:8px;align-items:center}.bar{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;background:#16a34a}.leader{display:grid;gap:7px;margin-top:10px}.rank{display:flex;justify-content:space-between;padding:9px 11px;background:#f8fafc;border-radius:11px;font-weight:900}.muted{color:#667085;font-size:13px;line-height:1.5}@media(max-width:900px){.start-grid,.live-grid,.room{grid-template-columns:1fr}.qr{display:none}}@media(max-width:560px){.options{grid-template-columns:1fr}.code{font-size:52px}}
+</style></head><body>
 <main class="app">
 <div class="top"><div class="brand">☀️ בית ספר אור · מדעי התזונה</div><a class="back" href="nutrition-science.html">חזרה לספרייה</a></div>
-<section class="hero"><h1>🎓 שיעור תזונה חי</h1><p>בחר שיעור. התלמידים נכנסים פעם אחת, ואתה שולט בהסברים, שאלות, חשיפות, משחקים וסיכומים מתוך אותו מסך.</p></section>
+<section class="hero"><small>כיתה ח׳ · שיעור 1</small><h1>⚡ מאזן אנרגיה — שיעור חי</h1><p>זהו כל השיעור. אין מצגת נפרדת ואין דף חומר נפרד: אתה מתקדם מכאן, וכל מחשבי התלמידים מתקדמים איתך.</p></section>
 
-<section class="card" id="picker"><h2>בחר שיעור</h2><div class="lesson-grid" id="lessonGrid"></div></section>
+<section class="card" id="startCard"><div class="start-grid">
+<div><h2>מה בנוי בפנים?</h2><div class="outline">
+<div>🎤 פתיחה + 5 שאלות לפתיחת הראש</div>
+<div>⚡ דו־קרב האנרגיה · 20 שאלות</div>
+<div>🍫 מאיפה הגוף מקבל אנרגיה + 9–4–4 + צפיפות אנרגטית</div>
+<div>🍬 מה יותר קלורי? · 15 שאלות</div>
+<div>💥 6 מיתוסים</div>
+<div>🔥 לאן האנרגיה הולכת + 5 מצבי יישום</div>
+<div>⚖️ מאזן אנרגיה + כרטיס יציאה</div>
+</div></div>
+<div><h2>פתיחת הכיתה</h2><p class="muted">לחיצה אחת יוצרת חדר. התלמידים נכנסים עם שם וקוד ונשארים מחוברים עד סוף השיעור.</p><button class="btn primary" id="openRoom">פתח שיעור חי</button></div>
+</div></section>
 
-<section class="card hidden" id="roomCard">
- <div class="room"><div><div class="muted">קוד חדר לתלמידים</div><div class="code" id="roomCode">------</div><div class="joinlink" id="joinLink"></div>
- <div class="actions" style="margin-top:12px"><button class="btn soft" id="copyLink">העתק קישור</button><button class="btn danger" id="endLesson">סיים שיעור</button></div></div><div class="qr" id="qr"></div></div>
-</section>
+<section class="card hidden" id="roomCard"><div class="room"><div><div class="muted">קוד חדר לתלמידים</div><div class="code" id="roomCode">------</div><div class="joinlink" id="joinLink"></div><div class="actions" style="margin-top:12px"><button class="btn soft" id="copyLink">העתק קישור</button><button class="btn danger" id="endLesson">סיים שיעור</button></div></div><div class="qr" id="qr"></div></div></section>
 
 <div class="live-grid hidden" id="liveArea">
 <section class="card presenter">
- <div class="stagebar"><span id="stageCounter"></span><span class="type" id="stageType"></span></div>
- <h2 id="stageTitle"></h2><div id="stageContent"></div>
- <div class="nav"><button class="btn soft" id="prevBtn">→ הקודם</button><div class="actions" id="stageActions"></div><button class="btn primary" id="nextBtn">הבא ←</button></div>
+<div class="stagebar"><span id="stageCounter"></span><span class="type" id="stageType"></span></div><div class="progress"><span id="progressBar"></span></div>
+<h2 id="stageTitle"></h2><div id="stageContent"></div>
+<div class="nav"><button class="btn soft" id="prevBtn">→ הקודם</button><div class="actions" id="stageActions"></div><button class="btn primary" id="nextBtn">הבא ←</button></div>
 </section>
 <aside class="card students">
- <h3>תלמידים מחוברים: <span id="studentCount">0</span></h3>
- <div class="stats"><div class="stat"><span>ענו</span><b id="answeredCount">0</b></div><div class="stat"><span>ניקוד מוביל</span><b id="topScore">0</b></div></div>
- <div class="student-list" id="studentList"><div class="muted">עדיין אין תלמידים.</div></div>
- <div id="questionStats"></div>
- <h3 style="margin-top:18px">🏆 Top 5</h3><div class="leader" id="leaderboard"></div>
-</aside>
-</div>
+<h3>תלמידים מחוברים: <span id="studentCount">0</span></h3>
+<div class="stats"><div class="stat"><span>ענו</span><b id="answeredCount">0</b></div><div class="stat"><span>מוביל</span><b id="topScore">0</b></div></div>
+<div class="student-list" id="studentList"><div class="muted">עדיין אין תלמידים.</div></div><div id="questionStats"></div>
+<h3 style="margin-top:18px">🏆 Top 5</h3><div class="leader" id="leaderboard"></div>
+</aside></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-<script src="nutrition-live-common.js"></script>
-<script src="nutrition-live-lessons.js"></script>
+<script src="nutrition-live-common.js"></script><script src="nutrition-live-lesson1.js"></script>
 <script>
-const C=window.NUTRITION_LIVE_CONFIG,U=window.NutritionLive,Ls=window.NutritionLessons,$=id=>document.getElementById(id);
+const C=window.NUTRITION_LIVE_CONFIG,U=window.NutritionLive,L=window.NutritionLesson1,$=id=>document.getElementById(id);
 const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
-const hostId=sessionStorage.getItem('nutritionLiveHostId')||U.id();sessionStorage.setItem('nutritionLiveHostId',hostId);
-let channel=null,code='',lesson=null,index=0,revealed=false,students={},answers={},scores={};
+const hostId=sessionStorage.getItem('nutritionL1HostId')||U.id();sessionStorage.setItem('nutritionL1HostId',hostId);
+let channel=null,code='',index=0,revealed=false,students={},answers={},scores={};
 
-function typeLabel(t){return ({intro:'פתיחה',explain:'הסבר',question:'שאלה',checkpoint:'Checkpoint',summary:'סיכום'})[t]||t;}
+function label(t){return ({intro:'פתיחה',teacher_prompt:'שיח כיתתי',section:'מעבר',concept:'הסבר',question:'שאלה',checkpoint:'סיכום ביניים',claim_reveal:'חשיפה',summary:'סיכום',teacher_sources:'למורה'})[t]||t;}
 function joinUrl(){const u=new URL('nutrition-live-student.html',location.href);u.searchParams.set('room',code);return u.href;}
 function broadcast(event,payload){if(channel)return channel.send({type:'broadcast',event,payload});}
-function stageAnswers(){return answers[index]||{};}
-function answerCounts(){const a=stageAnswers(),n=(lesson.stages[index].options||[]).length,out=Array(n).fill(0);Object.values(a).forEach(x=>{if(Number.isInteger(x.choice)&&x.choice>=0&&x.choice<n)out[x.choice]++;});return out;}
+function ans(){return answers[index]||{};}
+function counts(){const s=L.stages[index],out=Array((s.options||[]).length).fill(0);Object.values(ans()).forEach(x=>{if(Number.isInteger(x.choice)&&x.choice>=0&&x.choice<out.length)out[x.choice]++;});return out;}
 function publicStage(){
- const s=lesson.stages[index],base={type:s.type,title:s.title,body:s.body||'',tag:s.tag||'',prompt:s.prompt||'',options:s.options||[]};
- if(s.type==='question'&&revealed){base.correctIndex=s.correctIndex;base.explanation=s.explanation||'';}
- return base;
+ const s=L.stages[index],p={type:s.type,title:s.title,body:s.body||'',tag:s.tag||'',prompt:s.prompt||'',options:s.options||[]};
+ if(revealed){if(s.type==='question'){p.correctIndex=s.correctIndex;p.explanation=s.explanation||'';}if(s.type==='claim_reveal')p.revealText=s.revealText||'';}
+ if(s.type==='teacher_sources'){p.body='השיעור הסתיים. מחכים לסיכום מהמורה.';}
+ return p;
 }
-function statePayload(){return {phase:'nutrition_live',room:code,lessonId:lesson.id,lessonTitle:lesson.title,lessonSubtitle:lesson.subtitle,index,total:lesson.stages.length,stage:publicStage(),revealed,answeredCount:Object.keys(stageAnswers()).length,studentCount:Object.keys(students).length,top5:U.top5(scores,students)};}
-function sendState(){if(channel&&lesson)broadcast('lesson_state',statePayload());}
-function syncStudents(){
- if(!channel)return;const state=channel.presenceState(),seen={};
- Object.values(state).flat().forEach(p=>{if(p.role==='student'&&p.studentId&&p.name)seen[p.studentId]={name:p.name};});
- students=seen;renderSidebar();sendState();
-}
-function renderPicker(){
- $('lessonGrid').innerHTML=Ls.all().map(x=>'<div class="lesson-card"><div class="muted">שיעור '+x.id+'</div><h3>'+U.esc(x.title)+'</h3><div class="muted">'+U.esc(x.subtitle)+' · '+x.stages.length+' שלבים</div><div class="actions" style="margin-top:12px"><button class="btn primary" data-lesson="'+x.id+'">פתח שיעור חי</button><a class="btn soft" style="text-decoration:none" href="'+x.source+'" target="_blank">חומר מלא</a></div></div>').join('');
- document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>openRoom(b.dataset.lesson));
-}
-function openRoom(id){
- lesson=Ls.get(id);index=0;revealed=false;answers={};scores={};students={};code=U.roomCode();
- if(channel)sb.removeChannel(channel);
- channel=sb.channel(U.topic(code),{config:{broadcast:{ack:true,self:false},presence:{key:'host-'+hostId},private:false}})
-  .on('presence',{event:'sync'},syncStudents)
-  .on('broadcast',{event:'state_request'},()=>sendState())
-  .on('broadcast',{event:'student_answer'},({payload})=>handleAnswer(payload))
-  .subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({role:'host',hostId,room:code,onlineAt:new Date().toISOString()});sendState();}});
- $('picker').classList.add('hidden');$('roomCard').classList.remove('hidden');$('liveArea').classList.remove('hidden');
- $('roomCode').textContent=code;$('joinLink').textContent=joinUrl();$('qr').innerHTML='';if(window.QRCode)new QRCode($('qr'),{text:joinUrl(),width:160,height:160});
- renderStage();
-}
-function handleAnswer(p){
- const s=lesson&&lesson.stages[index];if(!s||s.type!=='question'||revealed)return;
- if(!p||p.room!==code||p.stageIndex!==index||!students[p.studentId])return;
- if(!answers[index])answers[index]={};if(answers[index][p.studentId])return;
- const choice=Number(p.choice);if(!Number.isInteger(choice)||choice<0||choice>=s.options.length)return;
- answers[index][p.studentId]={choice,at:Date.now()};
- broadcast('answer_ack',{studentId:p.studentId,stageIndex:index});
- renderSidebar();sendState();
-}
-function reveal(){
- const s=lesson.stages[index];if(s.type!=='question')return;revealed=true;
- const a=stageAnswers();Object.entries(a).forEach(([studentId,rec])=>{const correct=rec.choice===s.correctIndex;if(correct)scores[studentId]=(scores[studentId]||0)+100;broadcast('student_result',{studentId,stageIndex:index,correct,score:scores[studentId]||0});});
- renderStage();sendState();
-}
-function move(delta){
- const ni=index+delta;if(ni<0||ni>=lesson.stages.length)return;index=ni;revealed=false;renderStage();sendState();
-}
-function renderStage(){
- const s=lesson.stages[index];$('stageCounter').textContent='שלב '+(index+1)+' מתוך '+lesson.stages.length;$('stageType').textContent=typeLabel(s.type);$('stageTitle').textContent=s.title;
- let html='';
- if(s.type==='question'){
-  html='<div class="type">'+U.esc(s.tag||'שאלה')+'</div><div class="prompt">'+U.esc(s.prompt)+'</div><div class="options">'+s.options.map((o,i)=>'<div class="opt '+(revealed&&i===s.correctIndex?'correct':'')+'">'+U.esc(o)+'</div>').join('')+'</div>';
-  if(revealed)html+='<div class="teacher-note"><b>תשובה:</b> '+U.esc(s.options[s.correctIndex]||'')+'<br><b>הסבר:</b> '+U.esc(s.explanation||'')+'</div>';
- }else html='<div class="body">'+U.esc(s.body||'')+'</div>';
- $('stageContent').innerHTML=html;
- $('prevBtn').disabled=index===0;$('nextBtn').disabled=index===lesson.stages.length-1;
- $('stageActions').innerHTML=s.type==='question'&&!revealed?'<button class="btn warn" id="revealBtn">חשוף תשובה</button>':'';
- if($('revealBtn'))$('revealBtn').onclick=reveal;
- renderSidebar();
-}
-function renderSidebar(){
- const list=Object.entries(students);$('studentCount').textContent=list.length;
- $('studentList').innerHTML=list.length?list.map(([id,s])=>'<div class="student">'+U.esc(s.name)+' · '+(scores[id]||0)+'</div>').join(''):'<div class="muted">עדיין אין תלמידים.</div>';
- $('answeredCount').textContent=Object.keys(stageAnswers()).length;
- const top=U.top5(scores,students);$('topScore').textContent=top[0]?.score||0;
- $('leaderboard').innerHTML=top.length?top.map((x,i)=>'<div class="rank"><span>'+(i+1)+'. '+U.esc(x.name)+'</span><b>'+x.score+'</b></div>').join(''):'<div class="muted">הדירוג יופיע אחרי שאלות.</div>';
- const s=lesson&&lesson.stages[index];
- if(!s||s.type!=='question'){$('questionStats').innerHTML='';return;}
- const counts=answerCounts(),total=Math.max(1,Object.values(counts).reduce((a,b)=>a+b,0));
- $('questionStats').innerHTML='<div class="bars">'+counts.map((c,i)=>'<div class="barrow"><b>'+String.fromCharCode(65+i)+'</b><div class="bar"><span style="width:'+Math.round(c/total*100)+'%"></span></div><span>'+c+'</span></div>').join('')+'</div>';
-}
-$('prevBtn').onclick=()=>move(-1);$('nextBtn').onclick=()=>move(1);
-$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copyLink').textContent='הועתק ✓';setTimeout(()=>$('copyLink').textContent='העתק קישור',1200);}catch(e){prompt('העתק את הקישור:',joinUrl());}};
-$('endLesson').onclick=()=>{broadcast('lesson_end',{lessonTitle:lesson.title});if(channel){sb.removeChannel(channel);channel=null;}$('roomCard').classList.add('hidden');$('liveArea').classList.add('hidden');$('picker').classList.remove('hidden');};
-renderPicker();
-</script>
-</body></html>
+function payload(){return {phase:'nutrition_lesson1',room:code,lessonTitle:L.title,lessonSubtitle:L.subtitle,index,total:L.stages.length,stage:publicStage(),revealed,answeredCount:Object.keys(ans()).length,studentCount:Object.keys(students).length,top5:U.top5(scores,students)};}
+function send(){if(channel)broadcast('lesson_state',payload());}
+function syncStudents(){if(!channel)return;const state=channel.presenceState(),seen={};Object.values(state).flat().forEach(p=>{if(p.role==='student'&&p.studentId&&p.name)seen[p.studentId]={name:p.name};});students=seen;renderSide();send();}
+function openRoom(){code=U.roomCode();index=0;revealed=false;answers={};scores={};students={};if(channel)sb.removeChannel(channel);channel=sb.channel(U.topic(code),{config:{broadcast:{ack:true,self:false},presence:{key:'host-'+hostId},private:false}})
+.on('presence',{event:'sync'},syncStudents).on('broadcast',{event:'state_request'},()=>send()).on('broadcast',{event:'student_answer'},({payload:p})=>handleAnswer(p))
+.subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({role:'host',hostId,room:code,onlineAt:new Date().toISOString()});send();}});
+$('startCard').classList.add('hidden');$('roomCard').classList.remove('hidden');$('liveArea').classList.remove('hidden');$('roomCode').textContent=code;$('joinLink').textContent=joinUrl();$('qr').innerHTML='';if(window.QRCode)new QRCode($('qr'),{text:joinUrl(),width:160,height:160});render();}
+function handleAnswer(p){const s=L.stages[index];if(!s||s.type!=='question'||revealed||!p||p.room!==code||p.stageIndex!==index||!students[p.studentId])return;if(!answers[index])answers[index]={};if(answers[index][p.studentId])return;const choice=Number(p.choice);if(!Number.isInteger(choice)||choice<0||choice>=s.options.length)return;answers[index][p.studentId]={choice};broadcast('answer_ack',{studentId:p.studentId,stageIndex:index});renderSide();send();}
+function reveal(){const s=L.stages[index];if(!['question','claim_reveal'].includes(s.type))return;revealed=true;if(s.type==='question'){Object.entries(ans()).forEach(([id,r])=>{const correct=r.choice===s.correctIndex;if(correct)scores[id]=(scores[id]||0)+100;broadcast('student_result',{studentId:id,stageIndex:index,correct,score:scores[id]||0});});}render();send();}
+function move(d){const n=index+d;if(n<0||n>=L.stages.length)return;index=n;revealed=false;render();send();}
+function render(){const s=L.stages[index];$('stageCounter').textContent='שלב '+(index+1)+' מתוך '+L.stages.length;$('stageType').textContent=label(s.type);$('stageTitle').textContent=s.title;$('progressBar').style.width=((index+1)/L.stages.length*100)+'%';let h='';
+if(s.type==='question'){h='<div class="type">'+U.esc(s.tag||'שאלה')+'</div><div class="prompt">'+U.esc(s.prompt)+'</div><div class="options">'+s.options.map((o,i)=>'<div class="opt '+(revealed&&i===s.correctIndex?'correct':'')+'">'+U.esc(o)+'</div>').join('')+'</div>';if(revealed)h+='<div class="note answer-note"><b>תשובה:</b> '+U.esc(s.options[s.correctIndex]||'')+'<br><b>הסבר:</b> '+U.esc(s.explanation||'')+'</div>';}
+else if(s.type==='claim_reveal'){h='<div class="body">'+U.esc(s.body||'')+'</div>'+(revealed?'<div class="reveal-box">'+U.esc(s.revealText||'')+'</div>':'');}
+else h='<div class="body">'+U.esc(s.body||'')+'</div>';
+if(s.teacherNote)h+='<div class="note teacher-note"><b>👨‍🏫 למורה:</b> '+U.esc(s.teacherNote)+'</div>';$('stageContent').innerHTML=h;$('prevBtn').disabled=index===0;$('nextBtn').disabled=index===L.stages.length-1;$('stageActions').innerHTML=(['question','claim_reveal'].includes(s.type)&&!revealed)?'<button class="btn warn" id="revealBtn">חשוף</button>':'';if($('revealBtn'))$('revealBtn').onclick=reveal;renderSide();}
+function renderSide(){const list=Object.entries(students);$('studentCount').textContent=list.length;$('studentList').innerHTML=list.length?list.map(([id,s])=>'<div class="student">'+U.esc(s.name)+' · '+(scores[id]||0)+'</div>').join(''):'<div class="muted">עדיין אין תלמידים.</div>';$('answeredCount').textContent=Object.keys(ans()).length;const top=U.top5(scores,students);$('topScore').textContent=top[0]?.score||0;$('leaderboard').innerHTML=top.length?top.map((x,i)=>'<div class="rank"><span>'+(i+1)+'. '+U.esc(x.name)+'</span><b>'+x.score+'</b></div>').join(''):'<div class="muted">הדירוג יופיע אחרי שאלות.</div>';const s=L.stages[index];if(s.type!=='question'){$('questionStats').innerHTML='';return;}const cs=counts(),total=Math.max(1,cs.reduce((a,b)=>a+b,0));$('questionStats').innerHTML='<div class="bars">'+cs.map((n,i)=>'<div class="barrow"><b>'+String.fromCharCode(65+i)+'</b><div class="bar"><span style="width:'+Math.round(n/total*100)+'%"></span></div><span>'+n+'</span></div>').join('')+'</div>';}
+$('openRoom').onclick=openRoom;$('prevBtn').onclick=()=>move(-1);$('nextBtn').onclick=()=>move(1);$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copyLink').textContent='הועתק ✓';setTimeout(()=>$('copyLink').textContent='העתק קישור',1200);}catch(e){prompt('העתק:',joinUrl());}};$('endLesson').onclick=()=>{broadcast('lesson_end',{lessonTitle:L.title});if(channel){sb.removeChannel(channel);channel=null;}$('roomCard').classList.add('hidden');$('liveArea').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script></body></html>
