@@ -59,6 +59,17 @@ test('lesson has fixed timers and English-like scoring',()=>{
   assert.equal(bosses.at(-1).multiplier,2);
 });
 
+test('lobby presence fallback and inactive-room detection are protected',()=>{
+  assert.match(teacher,/function registerStudent/);
+  assert.match(teacher,/joinFallback/);
+  assert.match(teacher,/event:'join'/);
+  assert.match(teacher,/event:'leave'/);
+  assert.match(student,/setTimeout\(announce,1000\)/);
+  assert.match(student,/setTimeout\(announce,3000\)/);
+  assert.match(student,/לא נמצא חדר פעיל/);
+  assert.match(student,/roomResponseTimer/);
+});
+
 test('replay, reconnect score restore and deadline grace are protected',()=>{
   assert.match(teacher,/runId:Date\.now\(\)/);
   assert.match(teacher,/game\.endsAt\+550/);
