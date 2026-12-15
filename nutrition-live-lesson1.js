@@ -37,10 +37,12 @@
       "id": "s003",
       "section": "פתיחה",
       "questionType": "quick_choice",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 1,
-      "commonMistake": "להיתפס לתשובה “קערה גדולה של אבטיח” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “קערה גדולה של אבטיח” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -59,10 +61,12 @@
       "id": "s004",
       "section": "פתיחה",
       "questionType": "compare",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 2,
-      "commonMistake": "להיתפס לתשובה “מי שסיים מהר יותר” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “מי שסיים מהר יותר” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "דו־קרב"
     },
     {
       "type": "question",
@@ -81,10 +85,12 @@
       "id": "s005",
       "section": "פתיחה",
       "questionType": "quick_choice",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 3,
-      "commonMistake": "להיתפס לתשובה “שומן 4, פחמימה 9, חלבון 4” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “שומן 4, פחמימה 9, חלבון 4” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -102,7 +108,7 @@
       "id": "s006",
       "section": "פתיחה",
       "questionType": "quick_choice",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 4,
       "commonMistake": "לבלבל בין כמות הזיעה לבין כמות האנרגיה שהגוף הוציא.",
@@ -116,7 +122,9 @@
         "correctIndex": 0,
         "explanation": "הזעה היא בעיקר מנגנון קירור, והיא מושפעת מגורמים נוספים מלבד ההוצאה האנרגטית.",
         "durationSec": 20
-      }
+      },
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -134,10 +142,12 @@
       "id": "s007",
       "section": "פתיחה",
       "questionType": "quick_choice",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 5,
-      "commonMistake": "להיתפס לתשובה “כן, מיד” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “כן, מיד” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "section",
@@ -163,10 +173,12 @@
       "id": "s009",
       "section": "הוצאה אנרגטית",
       "questionType": "compare",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 1,
-      "commonMistake": "להיתפס לתשובה “30 דקות ישיבה וצפייה בריקוד” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “30 דקות ישיבה וצפייה בריקוד” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "דו־קרב"
     },
     {
       "type": "question",
@@ -184,10 +196,12 @@
       "id": "s010",
       "section": "הוצאה אנרגטית",
       "questionType": "quick_choice",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 2,
-      "commonMistake": "להיתפס לתשובה “איזה שיר התנגן” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “איזה שיר התנגן” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -204,10 +218,12 @@
       "id": "s011",
       "section": "הוצאה אנרגטית",
       "questionType": "quick_choice",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 3,
-      "commonMistake": "להיתפס לתשובה “מעלית” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “מעלית” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -224,10 +240,12 @@
       "id": "s012",
       "section": "הוצאה אנרגטית",
       "questionType": "quick_choice",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 4,
-      "commonMistake": "להיתפס לתשובה “20 דקות ריקוד + 20 דקות ישיבה” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “20 דקות ריקוד + 20 דקות ישיבה” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -244,10 +262,12 @@
       "id": "s013",
       "section": "הוצאה אנרגטית",
       "questionType": "true_false",
-      "durationSec": 15,
+      "durationSec": 8,
       "weight": 1,
       "ordinalInGroup": 5,
-      "commonMistake": "להיתפס לתשובה “נועם בוודאות הוציא יותר אנרגיה” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “נועם בוודאות הוציא יותר אנרגיה” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 8000,
+      "gameLabel": "נכון / לא נכון"
     },
     {
       "type": "question",
@@ -265,7 +285,7 @@
       "id": "s014",
       "section": "הוצאה אנרגטית",
       "questionType": "missing_info",
-      "durationSec": 25,
+      "durationSec": 14,
       "weight": 1,
       "ordinalInGroup": 6,
       "commonMistake": "להניח שמי שסיים מהר יותר בהכרח הוציא יותר אנרגיה.",
@@ -279,7 +299,9 @@
         "correctIndex": 0,
         "explanation": "הוצאה אנרגטית היא תוצאה של כמה משתנים יחד.",
         "durationSec": 20
-      }
+      },
+      "durationMs": 14000,
+      "gameLabel": "מידע חסר"
     },
     {
       "type": "question",
@@ -297,10 +319,12 @@
       "id": "s015",
       "section": "הוצאה אנרגטית",
       "questionType": "who_right",
-      "durationSec": 25,
+      "durationSec": 14,
       "weight": 1,
       "ordinalInGroup": 7,
-      "commonMistake": "להיתפס לתשובה “אורי: “שעה תמיד מוציאה יותר מחצי שעה”” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “אורי: “שעה תמיד מוציאה יותר מחצי שעה”” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 14000,
+      "gameLabel": "מי צודק?"
     },
     {
       "type": "question",
@@ -318,10 +342,12 @@
       "id": "s016",
       "section": "הוצאה אנרגטית",
       "questionType": "compare",
-      "durationSec": 20,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 8,
-      "commonMistake": "להיתפס לתשובה “א׳ בוודאות” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “א׳ בוודאות” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "דו־קרב"
     },
     {
       "type": "question",
@@ -339,10 +365,12 @@
       "id": "s017",
       "section": "הוצאה אנרגטית",
       "questionType": "missing_info",
-      "durationSec": 25,
+      "durationSec": 14,
       "weight": 1,
       "ordinalInGroup": 9,
-      "commonMistake": "להיתפס לתשובה “צבע בגד הים” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “צבע בגד הים” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 14000,
+      "gameLabel": "מידע חסר"
     },
     {
       "type": "question",
@@ -359,10 +387,12 @@
       "id": "s018",
       "section": "הוצאה אנרגטית",
       "questionType": "quick_choice",
-      "durationSec": 20,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 10,
-      "commonMistake": "להיתפס לתשובה “במישור” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “במישור” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -380,7 +410,7 @@
       "id": "s019",
       "section": "הוצאה אנרגטית",
       "questionType": "calculation",
-      "durationSec": 35,
+      "durationSec": 20,
       "weight": 1.25,
       "ordinalInGroup": 11,
       "commonMistake": "להסתכל רק על היחידות לדקה ולשכוח להכפיל במשך.",
@@ -394,7 +424,9 @@
         "correctIndex": 0,
         "explanation": "סך ההוצאה בדוגמה מתקבל משילוב הקצב לדקה עם משך הפעילות.",
         "durationSec": 25
-      }
+      },
+      "durationMs": 20000,
+      "gameLabel": "אתגר חישוב"
     },
     {
       "type": "question",
@@ -412,10 +444,12 @@
       "id": "s020",
       "section": "הוצאה אנרגטית",
       "questionType": "calculation",
-      "durationSec": 35,
+      "durationSec": 20,
       "weight": 1.25,
       "ordinalInGroup": 12,
-      "commonMistake": "להיתפס לתשובה “פעילות א׳” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “פעילות א׳” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 20000,
+      "gameLabel": "אתגר חישוב"
     },
     {
       "type": "question",
@@ -433,10 +467,12 @@
       "id": "s021",
       "section": "הוצאה אנרגטית",
       "questionType": "calculation",
-      "durationSec": 35,
+      "durationSec": 20,
       "weight": 1.25,
       "ordinalInGroup": 13,
-      "commonMistake": "להיתפס לתשובה “הפעילות הקשה” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “הפעילות הקשה” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 20000,
+      "gameLabel": "אתגר חישוב"
     },
     {
       "type": "question",
@@ -454,10 +490,12 @@
       "id": "s022",
       "section": "הוצאה אנרגטית",
       "questionType": "order",
-      "durationSec": 25,
+      "durationSec": 18,
       "weight": 1.25,
       "ordinalInGroup": 14,
-      "commonMistake": "להיתפס לתשובה “ישיבה ← הליכה ← ריקוד” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “ישיבה ← הליכה ← ריקוד” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 18000,
+      "gameLabel": "סדר נכון"
     },
     {
       "type": "question",
@@ -475,10 +513,12 @@
       "id": "s023",
       "section": "הוצאה אנרגטית",
       "questionType": "order",
-      "durationSec": 25,
+      "durationSec": 18,
       "weight": 1.25,
       "ordinalInGroup": 15,
-      "commonMistake": "להיתפס לתשובה “קשה > בינוני > קל” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “קשה > בינוני > קל” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 18000,
+      "gameLabel": "סדר נכון"
     },
     {
       "type": "question",
@@ -496,10 +536,12 @@
       "id": "s024",
       "section": "הוצאה אנרגטית",
       "questionType": "boss",
-      "durationSec": 35,
+      "durationSec": 22,
       "weight": 1.5,
       "ordinalInGroup": 16,
-      "commonMistake": "להיתפס לתשובה “25 דקות אינטנסיבי” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “25 דקות אינטנסיבי” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 22000,
+      "gameLabel": "Final Boss"
     },
     {
       "type": "question",
@@ -516,10 +558,12 @@
       "id": "s025",
       "section": "הוצאה אנרגטית",
       "questionType": "boss",
-      "durationSec": 35,
+      "durationSec": 22,
       "weight": 1.5,
       "ordinalInGroup": 17,
-      "commonMistake": "להיתפס לתשובה “כן” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “כן” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 22000,
+      "gameLabel": "Final Boss"
     },
     {
       "type": "question",
@@ -537,10 +581,12 @@
       "id": "s026",
       "section": "הוצאה אנרגטית",
       "questionType": "boss",
-      "durationSec": 35,
+      "durationSec": 22,
       "weight": 1.5,
       "ordinalInGroup": 18,
-      "commonMistake": "להיתפס לתשובה “א׳” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “א׳” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 22000,
+      "gameLabel": "Final Boss"
     },
     {
       "type": "question",
@@ -558,10 +604,12 @@
       "id": "s027",
       "section": "הוצאה אנרגטית",
       "questionType": "boss",
-      "durationSec": 35,
+      "durationSec": 22,
       "weight": 1.5,
       "ordinalInGroup": 19,
-      "commonMistake": "להיתפס לתשובה “60 דקות עם המנוחות” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “60 דקות עם המנוחות” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 22000,
+      "gameLabel": "Final Boss"
     },
     {
       "type": "question",
@@ -579,10 +627,12 @@
       "id": "s028",
       "section": "הוצאה אנרגטית",
       "questionType": "boss",
-      "durationSec": 35,
+      "durationSec": 22,
       "weight": 1.5,
       "ordinalInGroup": 20,
-      "commonMistake": "להיתפס לתשובה “שם הספורט מספיק כדי לדעת כמה אנרגיה הוצאנו” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “שם הספורט מספיק כדי לדעת כמה אנרגיה הוצאנו” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 22000,
+      "gameLabel": "Final Boss"
     },
     {
       "type": "checkpoint",
@@ -641,10 +691,12 @@
       "id": "s034",
       "section": "צפיפות אנרגטית",
       "questionType": "compare",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 1,
-      "commonMistake": "להיתפס לתשובה “תפוח אחד” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “תפוח אחד” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "דו־קרב"
     },
     {
       "type": "question",
@@ -661,10 +713,12 @@
       "id": "s035",
       "section": "צפיפות אנרגטית",
       "questionType": "compare",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 2,
-      "commonMistake": "להיתפס לתשובה “100 גרם אבטיח” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “100 גרם אבטיח” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "דו־קרב"
     },
     {
       "type": "question",
@@ -681,10 +735,12 @@
       "id": "s036",
       "section": "צפיפות אנרגטית",
       "questionType": "quick_choice",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 3,
-      "commonMistake": "להיתפס לתשובה “תפוז אחד” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “תפוז אחד” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -701,10 +757,12 @@
       "id": "s037",
       "section": "צפיפות אנרגטית",
       "questionType": "quick_choice",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 4,
-      "commonMistake": "להיתפס לתשובה “מלפפון שלם” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “מלפפון שלם” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -721,10 +779,12 @@
       "id": "s038",
       "section": "צפיפות אנרגטית",
       "questionType": "quick_choice",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 5,
-      "commonMistake": "להיתפס לתשובה “מנה רגילה” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “מנה רגילה” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -742,10 +802,12 @@
       "id": "s039",
       "section": "צפיפות אנרגטית",
       "questionType": "missing_info",
-      "durationSec": 25,
+      "durationSec": 14,
       "weight": 1,
       "ordinalInGroup": 6,
-      "commonMistake": "להיתפס לתשובה “אגוזים” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “אגוזים” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 14000,
+      "gameLabel": "מידע חסר"
     },
     {
       "type": "question",
@@ -762,10 +824,12 @@
       "id": "s040",
       "section": "צפיפות אנרגטית",
       "questionType": "quick_choice",
-      "durationSec": 20,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 7,
-      "commonMistake": "להיתפס לתשובה “5 סוכריות גומי” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “5 סוכריות גומי” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -782,10 +846,12 @@
       "id": "s041",
       "section": "צפיפות אנרגטית",
       "questionType": "quick_choice",
-      "durationSec": 20,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 8,
-      "commonMistake": "להיתפס לתשובה “סוכרייה על מקל אחת” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “סוכרייה על מקל אחת” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -802,10 +868,12 @@
       "id": "s042",
       "section": "צפיפות אנרגטית",
       "questionType": "quick_choice",
-      "durationSec": 20,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 9,
-      "commonMistake": "להיתפס לתשובה “3 סוכריות גומי” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “3 סוכריות גומי” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -822,10 +890,12 @@
       "id": "s043",
       "section": "צפיפות אנרגטית",
       "questionType": "compare",
-      "durationSec": 20,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 10,
-      "commonMistake": "להיתפס לתשובה “תפוח גדול” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “תפוח גדול” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "דו־קרב"
     },
     {
       "type": "question",
@@ -843,7 +913,7 @@
       "id": "s044",
       "section": "צפיפות אנרגטית",
       "questionType": "quick_choice",
-      "durationSec": 20,
+      "durationSec": 10,
       "weight": 1,
       "ordinalInGroup": 11,
       "commonMistake": "להסיק שמספר קלוריות זהה אומר שהמזונות זהים תזונתית.",
@@ -857,7 +927,9 @@
         "correctIndex": 0,
         "explanation": "קלוריות הן מדד לאנרגיה. הן לא מתארות לבדן חלבון, סיבים, ויטמינים, מינרלים או שובע.",
         "durationSec": 20
-      }
+      },
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -874,10 +946,12 @@
       "id": "s045",
       "section": "צפיפות אנרגטית",
       "questionType": "compare",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1.25,
       "ordinalInGroup": 12,
-      "commonMistake": "להיתפס לתשובה “אורז מבושל” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “אורז מבושל” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "דו־קרב"
     },
     {
       "type": "question",
@@ -894,10 +968,12 @@
       "id": "s046",
       "section": "צפיפות אנרגטית",
       "questionType": "compare",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1.25,
       "ordinalInGroup": 13,
-      "commonMistake": "להיתפס לתשובה “בננה” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “בננה” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "דו־קרב"
     },
     {
       "type": "question",
@@ -915,10 +991,12 @@
       "id": "s047",
       "section": "צפיפות אנרגטית",
       "questionType": "quick_choice",
-      "durationSec": 15,
+      "durationSec": 10,
       "weight": 1.25,
       "ordinalInGroup": 14,
-      "commonMistake": "להיתפס לתשובה “90” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “90” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 10000,
+      "gameLabel": "בחירה מהירה"
     },
     {
       "type": "question",
@@ -936,10 +1014,12 @@
       "id": "s048",
       "section": "צפיפות אנרגטית",
       "questionType": "boss",
-      "durationSec": 35,
+      "durationSec": 22,
       "weight": 1.5,
       "ordinalInGroup": 15,
-      "commonMistake": "להיתפס לתשובה “ממתקים תמיד מכילים יותר קלוריות מכל אוכל רגיל” בלי לבדוק את כל המידע בשאלה."
+      "commonMistake": "להיתפס לתשובה “ממתקים תמיד מכילים יותר קלוריות מכל אוכל רגיל” בלי לבדוק את כל המידע בשאלה.",
+      "durationMs": 22000,
+      "gameLabel": "Final Boss"
     },
     {
       "type": "checkpoint",
@@ -1104,7 +1184,7 @@
       "title": "👑 Final Boss",
       "tag": "Final Boss · מידע חסר",
       "questionType": "boss",
-      "durationSec": 35,
+      "durationSec": 22,
       "weight": 1.5,
       "prompt": "תלמיד אומר: “הזעתי המון באימון, אז בטוח הוצאתי יותר אנרגיה מכל מי שהיה איתי.” מה התשובה המדויקת?",
       "options": [
@@ -1125,7 +1205,10 @@
         "correctIndex": 0,
         "explanation": "השוואה טובה נשענת על משתנים שקשורים לעבודה שהגוף ביצע.",
         "durationSec": 25
-      }
+      },
+      "durationMs": 22000,
+      "gameLabel": "Final Boss",
+      "multiplier": 1
     },
     {
       "id": "fb2",
@@ -1135,7 +1218,7 @@
       "title": "👑 Final Boss",
       "tag": "Final Boss · צפיפות אנרגטית",
       "questionType": "boss",
-      "durationSec": 35,
+      "durationSec": 22,
       "weight": 1.5,
       "prompt": "קערת סלט עם אבוקדו, אגוזים וטחינה מכילה יותר קלוריות מחטיף קטן. מה אפשר להסיק?",
       "options": [
@@ -1145,7 +1228,10 @@
       ],
       "correctIndex": 2,
       "explanation": "קלוריות מודדות אנרגיה, לא איכות תזונתית. מזונות שונים יכולים להיות שונים מאוד בהרכבם.",
-      "commonMistake": "להפוך את מספר הקלוריות לציון בריאות."
+      "commonMistake": "להפוך את מספר הקלוריות לציון בריאות.",
+      "durationMs": 22000,
+      "gameLabel": "Final Boss",
+      "multiplier": 1
     },
     {
       "id": "fb3",
@@ -1155,7 +1241,7 @@
       "title": "👑 Final Boss",
       "tag": "Final Boss · חישוב",
       "questionType": "boss",
-      "durationSec": 40,
+      "durationSec": 22,
       "weight": 1.5,
       "prompt": "פעילות א׳: 5 יחידות לדקה × 24 דקות. פעילות ב׳: 4 יחידות לדקה × 30 דקות. מי הוציא יותר בדוגמה?",
       "options": [
@@ -1165,7 +1251,10 @@
       ],
       "correctIndex": 2,
       "explanation": "5×24=120 וגם 4×30=120. עצימות גבוהה יותר לא תמיד נותנת סך גבוה יותר אם הזמן שונה.",
-      "commonMistake": "להסתכל רק על הקצב לדקה."
+      "commonMistake": "להסתכל רק על הקצב לדקה.",
+      "durationMs": 22000,
+      "gameLabel": "Final Boss",
+      "multiplier": 1
     },
     {
       "id": "fb4",
@@ -1175,7 +1264,7 @@
       "title": "👑 Final Boss",
       "tag": "Final Boss · יישום",
       "questionType": "boss",
-      "durationSec": 35,
+      "durationSec": 22,
       "weight": 1.5,
       "prompt": "איזה משפט מחבר הכי טוב את כל השיעור?",
       "options": [
@@ -1185,7 +1274,10 @@
       ],
       "correctIndex": 1,
       "explanation": "זהו החיבור בין אנרגיה במזון, הוצאה אנרגטית ומאזן אנרגיה לאורך זמן.",
-      "commonMistake": "לצמצם את מאזן האנרגיה רק לאימון."
+      "commonMistake": "לצמצם את מאזן האנרגיה רק לאימון.",
+      "durationMs": 22000,
+      "gameLabel": "Final Boss",
+      "multiplier": 2
     },
     {
       "type": "summary",
@@ -1394,5 +1486,60 @@
     30,
     45,
     90
-  ]
+  ],
+  "liveRules": {
+    "gameRules": {
+      "true_false": {
+        "durationMs": 8000,
+        "label": "נכון / לא נכון"
+      },
+      "quick_choice": {
+        "durationMs": 10000,
+        "label": "בחירה מהירה"
+      },
+      "compare": {
+        "durationMs": 10000,
+        "label": "דו־קרב"
+      },
+      "missing_info": {
+        "durationMs": 14000,
+        "label": "מידע חסר"
+      },
+      "who_right": {
+        "durationMs": 14000,
+        "label": "מי צודק?"
+      },
+      "order": {
+        "durationMs": 18000,
+        "label": "סדר נכון"
+      },
+      "calculation": {
+        "durationMs": 20000,
+        "label": "אתגר חישוב"
+      },
+      "boss": {
+        "durationMs": 22000,
+        "label": "Final Boss"
+      }
+    },
+    "scoring": {
+      "regular": {
+        "base": 500,
+        "speedMax": 500
+      },
+      "boss": {
+        "base": 800,
+        "speedMax": 700
+      },
+      "lastBossMultiplier": 2,
+      "wrong": 0,
+      "streakPoints": 0
+    },
+    "flow": {
+      "teacherStartsBlock": true,
+      "autoAdvanceQuestions": true,
+      "autoReviewAfterBlock": true,
+      "manualAdvanceAfterReview": true
+    }
+  }
 };})();
