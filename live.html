@@ -45,13 +45,12 @@
 
   function saveSession() {
     if (!session?.roomId) return;
-    L.setJson(L.playerStorageKey(session.roomId), session);
-    localStorage.setItem('or_live_last_player_room', session.roomId);
+    sessionStorage.setItem('or_live_current_player', JSON.stringify(session));
   }
 
   function findSavedSession() {
-    const roomId = localStorage.getItem('or_live_last_player_room');
-    return roomId ? L.getJson(L.playerStorageKey(roomId)) : null;
+    try { return JSON.parse(sessionStorage.getItem('or_live_current_player') || 'null'); }
+    catch { return null; }
   }
 
   async function tryResume(saved) {
