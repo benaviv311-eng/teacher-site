@@ -9,7 +9,7 @@
 </head>
 <body>
 <main class="wrap">
-<div class="brand"><h1>☀️ בית ספר אור</h1><p>מדעי התזונה · מאזן אנרגיה</p></div>
+<div class="brand"><h1>☀️ בית ספר אור</h1><p>מדעי התזונה · מאזן אנרגיה</p><button class="btn" id="fullscreenBtn" style="margin-top:9px;background:#ffffff20;border:1px solid #ffffff66;padding:9px 12px;font-size:13px">⛶ מסך מלא</button></div>
 <section class="card">
   <div id="joinView">
     <div class="join"><h2 style="text-align:center">כניסה לשיעור</h2><input class="field" id="roomInput" inputmode="numeric" maxlength="6" placeholder="קוד חדר"><input class="field" id="nameInput" maxlength="24" placeholder="השם שלך"><button class="btn" id="joinBtn">כניסה</button></div>
@@ -50,10 +50,10 @@ function join(){
   .on('broadcast',{event:'student_result'},({payload})=>{if(payload?.studentId===studentId){lastResult=payload;updatePersonal(payload)}})
   .on('broadcast',{event:'checkpoint_personal'},({payload})=>updatePersonal(payload))
   .on('broadcast',{event:'lesson_end'},()=>{clearInterval(timerHandle);$('endScore').textContent=personal.score||0;$('endRank').textContent=personal.rank||'—';$('endStreak').textContent=personal.bestStreak||0;setView('endView')})
-  .subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({role:'student',studentId,name,room,onlineAt:new Date().toISOString()});$('waitingCode').textContent=room;$('hello').textContent='שלום '+name+'!';setView('waitingView');broadcast('state_request',{room,studentId})}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){error('לא הצלחנו להתחבר לחדר. בדקו את הקוד ונסו שוב.');setView('joinView')}});
+  .subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({role:'student',studentId,name,room,onlineAt:new Date().toISOString()});$('waitingCode').textContent=room;$('hello').textContent='שלום '+name+'!';setView('waitingView');broadcast('state_request',{room,studentId,name})}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){error('לא הצלחנו להתחבר לחדר. בדקו את הקוד ונסו שוב.');setView('joinView')}});
 }
 function choose(i){
- if(!state||state.checkpointOpen)return;const s=state.stage,phase=s.questionState,part=s.part||'main';if(!['active','why_active'].includes(phase))return;const k=key(s.id,part);if(choices[k])return;choices[k]={choice:i,accepted:false};broadcast('student_answer',{room,studentId,stageId:s.id,part,choice:i});renderState()
+ if(!state||state.checkpointOpen)return;const s=state.stage,phase=s.questionState,part=s.part||'main';if(!['active','why_active'].includes(phase))return;const k=key(s.id,part);if(choices[k])return;choices[k]={choice:i,accepted:false};broadcast('student_answer',{room,studentId,name,stageId:s.id,part,choice:i});renderState()
 }
 function timerTick(){if(!state?.stage?.deadline)return;const s=state.stage,dur=(s.durationSec||15)*1000,left=Math.max(0,s.deadline-Date.now()),v=$('timerValue'),bar=$('timerFill');if(v)v.textContent=Math.ceil(left/1000);if(bar)bar.style.width=Math.max(0,Math.min(100,left/dur*100))+'%'}
 function startTimer(){clearInterval(timerHandle);timerTick();timerHandle=setInterval(timerTick,200)}
@@ -73,7 +73,7 @@ function renderQuestion(s){
  h+='<div class="choices">'+opts.map((o,i)=>'<button class="choice '+(rec&&rec.choice===i?'selected ':'')+(revealed&&i===s.correctIndex?'correct ':'')+(revealed&&rec&&rec.choice===i&&i!==s.correctIndex?'wrong ':'')+'" data-i="'+i+'" '+(!['active','why_active'].includes(phase)||rec?'disabled':'')+'>'+U.esc(o)+'</button>').join('')+'</div>';
  if(phase==='ready')h+='<div class="feedback">השאלה מוכנה. מחכים שהמורה יפתח את ההצבעה.</div>';
  if(phase==='why_ready')h+='<div class="feedback">🎯 שאלת “למה?” מוכנה. מחכים לפתיחה.</div>';
- if(rec&&['active','why_active'].includes(phase))h+='<div class="feedback good">✅ התשובה נקלטה. מחכים לכיתה.</div>';
+ if(rec&&['active','why_active'].includes(phase))h+='<div class="feedback good">'+(rec.accepted?'✅ התשובה נקלטה. מחכים לכיתה.':'↗ שולח תשובה...')+'</div>';
  if(['closed','why_closed'].includes(phase))h+='<div class="closed">'+(rec?'התשובה שלך שמורה.':'ההצבעה הסתיימה.')+' מחכים לחשיפה.</div>';
  if(revealed){
    const ok=!!rec&&rec.choice===s.correctIndex;h+='<div class="feedback '+(ok?'good':'bad')+'">'+(ok?'✅ נכון!':'❌ לא הפעם')+'</div>';
@@ -93,6 +93,9 @@ function renderState(){
  if(s.type==='claim_reveal'&&s.revealed)h+='<div class="reveal">'+U.esc(s.revealText||'')+'</div>';
  h+='<div class="sync">מחכים למורה.</div>';$('stage').innerHTML=h
 }
-$('joinBtn').onclick=join;
+function fullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+function syncFullscreenButton(){const b=$('fullscreenBtn');if(!b)return;const supported=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);b.disabled=!supported;b.textContent=fullscreenElement()?'✕ יציאה ממסך מלא':'⛶ מסך מלא'}
+async function toggleFullscreen(){try{if(fullscreenElement()){const ex=document.exitFullscreen||document.webkitExitFullscreen;if(ex)await ex.call(document)}else{const req=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(req)await req.call(document.documentElement)}}catch(e){}syncFullscreenButton()}
+$('fullscreenBtn').onclick=toggleFullscreen;document.addEventListener('fullscreenchange',syncFullscreenButton);document.addEventListener('webkitfullscreenchange',syncFullscreenButton);syncFullscreenButton();$('joinBtn').onclick=join;
 </script>
 </body></html>
