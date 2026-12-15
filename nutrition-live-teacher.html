@@ -61,7 +61,16 @@ let channel=null,room='',minutes=90,runtimeStages=[],stageIndex=0,lessonStarted=
 let students={},scores={},stageScores={},stageStats={},previousRanks={},streaks={},answered=new Set(),timerHandle=null,lastScoreGain=null;
 let game={active:false,completed:false,itemIndex:0,startedAt:0,endsAt:0};
 
-function gameKey(q){return [q.section||'',q.gameLabel||q.questionType||'שאלות',q.durationMs||10000].join('|')}
+function gameBucket(q){
+  if(q.section==='פתיחה')return {key:'opening',label:'פתיחת הראש',durationMs:10000,title:'🎤 פתיחת הראש'};
+  if(q.section==='Final Boss')return {key:'final-boss',label:'Final Boss',durationMs:22000,title:'👑 Final Boss'};
+  const tag=String(q.tag||'');
+  if(tag.includes('חימום'))return {key:'warmup',label:'חימום',durationMs:10000,title:q.section==='צפיפות אנרגטית'?'🍬 חימום — מה יותר קלורי?':'⚡ חימום — דו־קרב האנרגיה'};
+  if(tag.includes('חשיבה'))return {key:'thinking',label:'חשיבה',durationMs:14000,title:q.section==='צפיפות אנרגטית'?'🍬 חשיבה — מה יותר קלורי?':'🧠 חשיבה — מה באמת קובע?'};
+  if(tag.includes('אתגר'))return {key:'challenge',label:'אתגר',durationMs:20000,title:'🔥 אתגר'};
+  if(tag.includes('בוס')||tag.includes('גמר'))return {key:'boss',label:'Boss',durationMs:22000,title:'👑 Boss'};
+  return {key:'quick',label:'בחירה מהירה',durationMs:10000,title:q.title||'שאלות'};
+}
 function buildRuntimeStages(){
   const route=(L.paths[minutes]||L.paths[String(minutes)]||[]).slice(),out=[];
   let pending=null;
@@ -69,9 +78,9 @@ function buildRuntimeStages(){
   for(const sourceIndex of route){
     const s=L.stages[sourceIndex];if(!s||s.type==='teacher_sources'||s.type==='checkpoint')continue;
     if(s.type==='question'){
-      const key=gameKey(s);
+      const bucket=gameBucket(s),key=[s.section||'',bucket.key].join('|');
       if(!pending||pending._key!==key){
-        flush();pending={id:'game-'+sourceIndex,type:'game',_key:key,title:(s.section==='Final Boss'?'👑 Final Boss':s.title),section:s.section,gameLabel:s.gameLabel||'שאלות',durationMs:s.durationMs||10000,items:[]};
+        flush();pending={id:'game-'+sourceIndex,type:'game',_key:key,title:bucket.title,section:s.section,gameLabel:bucket.label,durationMs:bucket.durationMs,items:[]};
       }
       pending.items.push({id:s.id,prompt:s.prompt,options:s.options,answerIndex:s.correctIndex,explanation:s.explanation||'',commonMistake:s.commonMistake||'',tag:s.tag||'',questionType:s.questionType||'',multiplier:s.multiplier||1});
     }else{flush();out.push({...s,sourceIndex})}
