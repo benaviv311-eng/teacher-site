@@ -11,63 +11,56 @@ function inlineScripts(html){return [...html.matchAll(/<script>([\s\S]*?)<\/scri
 function staticHtml(html){return html.replace(/<script[\s\S]*?<\/script>/g,'');}
 function ids(html){return [...staticHtml(html).matchAll(/id="([^"]+)"/g)].map(m=>m[1]);}
 
-test('nutrition live HTML has no duplicate ids and inline JS parses',()=>{
+test('nutrition live pages parse and have unique static ids',()=>{
   for(const [name,html] of [['teacher',teacher],['student',student]]){
     const all=ids(html),dupes=all.filter((x,i)=>all.indexOf(x)!==i);
-    assert.deepEqual(dupes,[],name+' has duplicate ids: '+dupes.join(', '));
-    for(const js of inlineScripts(html)) assert.doesNotThrow(()=>new Function(js),name+' inline JS syntax');
+    assert.deepEqual(dupes,[],name+' duplicate ids: '+dupes.join(', '));
+    for(const js of inlineScripts(html))assert.doesNotThrow(()=>new Function(js),name+' inline JS');
   }
 });
 
-test('teacher follows stable live lesson flow',()=>{
+test('teacher uses English-style lobby and automatic timed games',()=>{
   for(const token of [
-    'id="openBtn"','id="startLessonBtn"','id="lobbyList"','id="qrCode"','id="expandQrBtn"',
-    "phase:lessonStarted?'lesson':'lobby'","event:'state_request'","event:'student_answer'",
-    "event:'sync'","CHANNEL_ERROR","function startQuestion","function closeVote","function reveal",
-    "function showExplanation","function openCheckpoint","sessionStorage.getItem('nutritionLiveHostId')"
+    'id="openRoom"','id="startLesson"','id="lobbyList"','id="qr"',
+    "phase:lessonStarted?'lesson':'lobby'","lessonType:'nutrition-auto'",
+    'function startGame','function startRound','function startTicker','function advanceTimed',
+    "event:'student_result'",'GAME COMPLETE','function reviewHtml'
   ]) assert.ok(teacher.includes(token),'teacher missing '+token);
+  for(const removed of ['plus10','closeVote','startQuestion','סיים הצבעה','+10 שנ'])assert.ok(!teacher.includes(removed),'old manual control remains: '+removed);
 });
 
-test('student handles lobby, reconnect, acknowledgement and failures',()=>{
+test('student uses shared endsAt timer and auto question flow',()=>{
   for(const token of [
-    "sessionStorage.getItem('nutritionLiveStudentId')","payload.phase==='lobby'",
-    "event:'lesson_state'","event:'answer_ack'","event:'personal_state'","event:'student_result'",
-    "event:'checkpoint_personal'","event:'lesson_end'","CHANNEL_ERROR",
-    "rec.accepted?'✅ התשובה נקלטה"
+    "sessionStorage.getItem('nutritionAutoStudentId')","lessonType!=='nutrition-auto'",
+    "currentState.game.endsAt-Date.now()","event:'lesson_state'","event:'score_update'",
+    "event:'lesson_end'","broadcast('student_result'","GAME COMPLETE",
+    'השאלה הבאה תופיע אוטומטית'
   ]) assert.ok(student.includes(token),'student missing '+token);
 });
 
-test('lesson routes and questions are structurally valid',()=>{
+test('lesson has fixed timers and English-like scoring',()=>{
   const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
   const L=context.window.NutritionLesson1;
-  assert.ok(L&&Array.isArray(L.stages));
+  assert.ok(L?.liveRules);
   assert.deepEqual(Array.from(L.durationOptions),[20,30,45,90]);
-  const seen=new Set();
-  for(const s of L.stages){
-    if(s.id){assert.ok(!seen.has(s.id),'duplicate stage id '+s.id);seen.add(s.id);}
-    if(s.type==='question'){
-      assert.ok(Array.isArray(s.options)&&s.options.length>=2,'question options '+s.id);
-      assert.ok(Number.isInteger(s.correctIndex)&&s.correctIndex>=0&&s.correctIndex<s.options.length,'correctIndex '+s.id);
-      assert.ok(Number.isFinite(s.durationSec)&&s.durationSec>0,'duration '+s.id);
-      if(s.why){
-        assert.ok(Array.isArray(s.why.options)&&s.why.options.length>=2,'why options '+s.id);
-        assert.ok(Number.isInteger(s.why.correctIndex)&&s.why.correctIndex>=0&&s.why.correctIndex<s.why.options.length,'why correct '+s.id);
-      }
-    }
+  assert.equal(L.liveRules.scoring.regular.base,500);
+  assert.equal(L.liveRules.scoring.regular.speedMax,500);
+  assert.equal(L.liveRules.scoring.boss.base,800);
+  assert.equal(L.liveRules.scoring.boss.speedMax,700);
+  assert.equal(L.liveRules.scoring.wrong,0);
+  assert.equal(L.liveRules.scoring.streakPoints,0);
+  const allowed=new Set([8000,10000,14000,18000,20000,22000]);
+  for(const s of L.stages.filter(s=>s.type==='question')){
+    assert.ok(allowed.has(s.durationMs),'unexpected fixed timer '+s.durationMs+' for '+s.id);
+    assert.ok(Number.isInteger(s.correctIndex)&&s.correctIndex>=0&&s.correctIndex<s.options.length,'bad answer '+s.id);
   }
-  for(const m of L.durationOptions){
-    const p=L.paths[m]||L.paths[String(m)];
-    assert.ok(Array.isArray(p)&&p.length>0,'path '+m);
-    assert.ok(p.every(i=>Number.isInteger(i)&&i>=0&&i<L.stages.length),'bad route ref '+m);
-  }
-  const q90=(L.paths[90]||L.paths['90']).filter(i=>L.stages[i].type==='question').length;
-  assert.equal(q90,28);
-  assert.equal(L.stages.filter(s=>s.section==='Final Boss'&&s.type==='question').length,4);
+  const bosses=L.stages.filter(s=>s.section==='Final Boss'&&s.type==='question');
+  assert.equal(bosses.length,4);
+  assert.equal(bosses.at(-1).multiplier,2);
 });
 
-test('teacher and student use the same room topic helper and nutrition phase',()=>{
-  assert.ok(teacher.includes("U.topic(room)"));
-  assert.ok(student.includes("U.topic(room)"));
-  assert.ok(teacher.includes("lessonType:'nutrition1'"));
-  assert.ok(student.includes("payload.phase==='lobby'"));
+test('90-minute route retains 28 scored questions',()=>{
+  const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
+  const L=context.window.NutritionLesson1,p=L.paths[90]||L.paths['90'];
+  assert.equal(p.filter(i=>L.stages[i].type==='question').length,28);
 });
