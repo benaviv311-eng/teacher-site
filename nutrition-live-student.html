@@ -32,19 +32,23 @@ const C=window.NUTRITION_LIVE_CONFIG,U=window.NutritionLive,$=id=>document.getEl
 const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
 const studentId=sessionStorage.getItem('nutritionAutoStudentId')||U.id();sessionStorage.setItem('nutritionAutoStudentId',studentId);
 let channel=null,roomCode='',studentName='',currentState=null,myScore=0,myStageScore=0,timerHandle=null;
-const myAnswersByStage={};
+const myAnswersByRun={};
 
 function setView(id){['joinView','waitingView','lessonView','endView'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
 function error(msg){$('joinError').textContent=msg;$('joinError').classList.remove('hidden')}
 function broadcast(event,payload){if(channel)return channel.send({type:'broadcast',event,payload})}
 function formatMs(ms){return Math.max(0,Math.ceil(ms/1000))+'s'}
-function stageKey(){return currentState?currentState.stageIndex+'|'+(currentState.game?.itemIndex||0):''}
+function runKey(){return currentState?currentState.stageIndex+'|'+(currentState.game?.runId||0):''}
+function stageKey(){return currentState?runKey()+'|'+(currentState.game?.itemIndex||0):''}
+function answerBucket(){const k=runKey();myAnswersByRun[k]??={};return myAnswersByRun[k]}
 function recordAnswer(answerIndex,correct){
-  const si=currentState.stageIndex,qi=currentState.game?.itemIndex||0;myAnswersByStage[si]??={};myAnswersByStage[si][qi]={answerIndex,correct}
+  const qi=currentState.game?.itemIndex||0;answerBucket()[qi]={answerIndex,correct}
 }
 function rankForMe(board){const i=(board||[]).findIndex(x=>x.studentId===studentId);return i>=0?board[i]:null}
 function updateHeader(board){
-  $('myScore').textContent=myScore;const me=rankForMe(board||currentState?.leaderboard||[]);$('rankChip').textContent=me?'מקום '+me.rank:'מקום —'
+  const me=rankForMe(board||currentState?.leaderboard||[]);
+  if(me){myScore=Number(me.score||0);myStageScore=Number(me.stageScore||0)}
+  $('myScore').textContent=myScore;$('rankChip').textContent=me?'מקום '+me.rank:'מקום —'
 }
 function renderLobby(p){
   currentState=p;$('waitingCode').textContent=roomCode;$('hello').textContent='שלום '+studentName+'!';
@@ -60,14 +64,14 @@ function lockChoices(){
   document.querySelectorAll('.choice').forEach(b=>b.classList.add('locked'))
 }
 function chooseAnswer(index,button){
-  if(!currentState?.game?.active)return;const key=stageKey(),si=currentState.stageIndex,qi=currentState.game.itemIndex;if(myAnswersByStage[si]?.[qi])return;
+  if(!currentState?.game?.active)return;const key=stageKey(),si=currentState.stageIndex,qi=currentState.game.itemIndex;if((myAnswersByRun[runKey()]||{})[qi])return;
   const item=currentState.stage.items[qi],correct=Number(index)===Number(item.answerIndex);recordAnswer(index,correct);
   button.classList.add(correct?'correct':'wrong');lockChoices();
   const f=$('feedback');if(f){f.className='feedback '+(correct?'good':'bad');f.textContent=correct?'✓ נכון!':'✗ לא נכון'}
   broadcast('student_result',{studentId,name:studentName,stageIndex:si,itemIndex:qi,answerIndex:index})
 }
 function personalAnswerHtml(s,i){
-  const rec=(myAnswersByStage[currentState.stageIndex]||{})[i],item=s.items[i],mine=rec?item.options[rec.answerIndex]:'לא ענית';
+  const rec=(myAnswersByRun[runKey()]||{})[i],item=s.items[i],mine=rec?item.options[rec.answerIndex]:'לא ענית';
   return '<div class="mine '+(rec?.correct?'good':'bad')+'">התשובה שלך: '+U.esc(mine)+'</div><div class="correct-answer">התשובה הנכונה: '+U.esc(item.options[item.answerIndex])+'</div>'
 }
 function medal(r){return r===1?'🥇':r===2?'🥈':r===3?'🥉':'#'+r}
@@ -77,14 +81,14 @@ function renderGameReview(c,p){
   const items=s.items.map((x,i)=>'<div class="review-item"><b>'+(i+1)+'. '+U.esc(x.prompt)+'</b><div style="margin:5px 0">'+U.esc(x.explanation||'')+'</div>'+personalAnswerHtml(s,i)+'</div>').join('');
   const rows=top.map(x=>'<div class="leader-row '+(x.rank===1?'first':'')+'"><div>'+medal(x.rank)+'</div><div><div class="leader-name">'+U.esc(x.name)+(x.streak>=2?' 🔥'+x.streak:'')+'</div><div class="leader-meta">במשחק: '+x.stageScore+(x.rank===1?' · מוביל':' · '+x.behindLeader+' מאחורי הראשון')+'</div></div><div class="leader-score">'+x.score+'</div></div>').join('');
   let target='הדירוג שלך יופיע אחרי שתצבור נקודות.';if(me){if(me.rank===1)target='🥇 אתה במקום הראשון — שמור על ההובלה!';else{const above=board[me.rank-2],gap=Math.max(1,(above?.score||0)-(me.score||0)+1);target=medal(me.rank)+' מקום '+me.rank+' · '+gap+' נקודות כדי לעבור את '+U.esc(above?.name||'המקום שמעליך')}}
-  c.innerHTML='<div class="badge">GAME COMPLETE</div><h2>תשובות והסברים</h2><div class="review-list">'+items+'</div><div class="score" style="text-align:center;margin:22px 0">במשחק: '+Number(me?.stageScore||myStageScore||0)+' · סה״כ: '+Number(me?.score||myScore||0)+'</div><h2 style="font-size:30px">🏆 Top 5</h2>'+(climber?'<div class="climber">🚀 Biggest Climber: '+U.esc(climber.name)+' · ↑ '+climber.rankChange+' מקומות</div>':'')+'<div class="leaderboard-showcase">'+rows+'</div><div class="personal-rank">'+target+'</div><div class="sync">מחכים שהמורה ימשיך.</div>'
+  c.innerHTML='<div class="badge">GAME COMPLETE</div><h2>תשובות והסברים</h2><div class="review-list">'+items+'</div><div class="score" style="text-align:center;margin:22px 0">במשחק: '+Number(me?.stageScore ?? myStageScore ?? 0)+' · סה״כ: '+Number(me?.score ?? myScore ?? 0)+'</div><h2 style="font-size:30px">🏆 Top 5</h2>'+(climber?'<div class="climber">🚀 Biggest Climber: '+U.esc(climber.name)+' · ↑ '+climber.rankChange+' מקומות</div>':'')+'<div class="leaderboard-showcase">'+rows+'</div><div class="personal-rank">'+target+'</div><div class="sync">מחכים שהמורה ימשיך.</div>'
 }
 function renderGame(c,p){
   const s=p.stage,g=p.game||{},item=s.items[g.itemIndex||0];
   if(g.completed){renderGameReview(c,p);return}
   c.innerHTML='<div class="timer" id="studentTimer">'+(g.active?formatMs(g.endsAt-Date.now()):(s.durationMs/1000)+'s')+'</div>';
   if(!g.active||!item){c.innerHTML+='<div class="badge">'+U.esc(s.gameLabel||'משחק')+'</div><h2>'+U.esc(s.title)+'</h2><div class="sync">המורה יתחיל את המשחק.</div>';return}
-  const rec=myAnswersByStage[p.stageIndex]?.[g.itemIndex];
+  const rec=(myAnswersByRun[runKey()]||{})[g.itemIndex];
   c.innerHTML+='<div class="badge">'+U.esc(s.gameLabel||'שאלה')+' · '+(g.itemIndex+1)+'/'+s.items.length+'</div><div class="prompt">'+U.esc(item.prompt)+'</div><div class="choices">'+item.options.map((o,i)=>'<button class="choice '+(rec&&rec.answerIndex===i?(rec.correct?'correct':'wrong'):'')+'" data-i="'+i+'">'+U.esc(o)+'</button>').join('')+'</div><div class="feedback '+(rec?(rec.correct?'good':'bad'):'')+'" id="feedback">'+(rec?(rec.correct?'✓ נכון!':'✗ לא נכון'):'')+'</div><div class="sync">השאלה הבאה תופיע אוטומטית כשהזמן ייגמר.</div>';
   document.querySelectorAll('.choice').forEach(b=>{if(rec)b.classList.add('locked');else b.onclick=()=>chooseAnswer(Number(b.dataset.i),b)})
 }
@@ -98,7 +102,7 @@ function renderLesson(p){
 function connect(){
   $('joinError').classList.add('hidden');roomCode=$('room').value.replace(/\D/g,'').slice(0,6);studentName=$('name').value.trim();
   if(!/^\d{6}$/.test(roomCode)){error('הכניסו קוד חדר בן 6 ספרות.');return}if(studentName.length<2){error('הכניסו שם.');return}
-  localStorage.setItem('nutritionLiveLastName',studentName);Object.keys(myAnswersByStage).forEach(k=>delete myAnswersByStage[k]);myScore=0;myStageScore=0;currentState=null;
+  localStorage.setItem('nutritionLiveLastName',studentName);Object.keys(myAnswersByRun).forEach(k=>delete myAnswersByRun[k]);myScore=0;myStageScore=0;currentState=null;
   if(channel)sb.removeChannel(channel);
   channel=sb.channel(U.topic(roomCode),{config:{broadcast:{ack:true,self:false},presence:{key:'student-'+studentId},private:false}})
     .on('broadcast',{event:'lesson_state'},({payload})=>{if(!payload||payload.room!==roomCode||payload.lessonType!=='nutrition-auto')return;if(payload.phase==='lobby')renderLobby(payload);else renderLesson(payload)})
