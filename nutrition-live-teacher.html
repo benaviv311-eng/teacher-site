@@ -58,7 +58,7 @@ const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
 const hostId=sessionStorage.getItem('nutritionAutoHostId')||U.id();sessionStorage.setItem('nutritionAutoHostId',hostId);
 
 let channel=null,room='',minutes=90,runtimeStages=[],stageIndex=0,lessonStarted=false;
-let students={},scores={},stageScores={},stageStats={},previousRanks={},streaks={},answered=new Set(),timerHandle=null,lastScoreGain=null;
+let students={},joinFallback={},scores={},stageScores={},stageStats={},previousRanks={},streaks={},answered=new Set(),timerHandle=null,lastScoreGain=null;
 let game={active:false,completed:false,itemIndex:0,startedAt:0,endsAt:0};
 
 function gameBucket(q){
@@ -98,13 +98,24 @@ function getLeaderboard(){
 function commitRanks(){previousRanks=Object.fromEntries(baseLeaderboard().map(x=>[x.studentId,x.rank]))}
 function currentPayload(){return {phase:lessonStarted?'lesson':'lobby',lessonType:'nutrition-auto',lessonTitle:L.title,lessonSubtitle:L.subtitle,room,minutes,players:Object.values(students),stageIndex,totalStages:runtimeStages.length,stage:stage(),game:{...game},leaderboard:getLeaderboard()}}
 function sendState(){if(channel&&runtimeStages.length)broadcast('lesson_state',currentPayload())}
-function syncStudents(){
-  if(!channel)return;const ps=channel.presenceState(),seen={};
-  Object.values(ps).flat().forEach(p=>{if(p.role==='student'&&p.studentId&&p.name){seen[p.studentId]={studentId:p.studentId,name:p.name};if(!scores[p.studentId])scores[p.studentId]={studentId:p.studentId,name:p.name,score:0};else scores[p.studentId].name=p.name}})
-  students=seen;const list=Object.values(students);$('studentCount').textContent=list.length;$('lobbyCount').textContent=list.length;
+function renderStudents(){
+  const list=Object.values(students);$('studentCount').textContent=list.length;$('lobbyCount').textContent=list.length;
   $('studentList').innerHTML=list.length?list.map(s=>'<div class="student"><span>'+U.esc(s.name)+'</span><span>✓</span></div>').join(''):'<div class="muted">עדיין אין תלמידים.</div>';
   $('lobbyList').innerHTML=list.length?list.map((s,i)=>'<div class="student"><span>'+(i+1)+'. '+U.esc(s.name)+'</span><span>✓ מחובר</span></div>').join(''):'<div class="muted">מחכים לתלמידים.</div>';
   renderLeaderboard()
+}
+function registerStudent(id,name){
+  if(!id||!name)return;
+  const rec={studentId:id,name,lastSeen:Date.now()};
+  joinFallback[id]=rec;students[id]={studentId:id,name};
+  if(!scores[id])scores[id]={studentId:id,name,score:0};else scores[id].name=name;
+  renderStudents()
+}
+function syncStudents(){
+  if(!channel)return;const ps=channel.presenceState(),seen={},now=Date.now();
+  Object.values(ps).flat().forEach(p=>{if(p.role==='student'&&p.studentId&&p.name){seen[p.studentId]={studentId:p.studentId,name:p.name};joinFallback[p.studentId]={studentId:p.studentId,name:p.name,lastSeen:now};if(!scores[p.studentId])scores[p.studentId]={studentId:p.studentId,name:p.name,score:0};else scores[p.studentId].name=p.name}})
+  for(const [id,rec] of Object.entries(joinFallback)){if(!seen[id]&&now-rec.lastSeen<15000)seen[id]={studentId:id,name:rec.name};if(now-rec.lastSeen>=15000&&!seen[id])delete joinFallback[id]}
+  students=seen;renderStudents();if(!lessonStarted)sendState()
 }
 function renderLeaderboard(){
   const list=getLeaderboard();
@@ -192,11 +203,13 @@ function renderDuration(){
   $('durationGrid').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{minutes=Number(b.dataset.m);renderDuration()})
 }
 function openRoom(){
-  buildRuntimeStages();room=U.roomCode();stageIndex=0;lessonStarted=false;students={};scores={};stageScores={};stageStats={};previousRanks={};streaks={};resetStageState();
+  buildRuntimeStages();room=U.roomCode();stageIndex=0;lessonStarted=false;students={};joinFallback={};scores={};stageScores={};stageStats={};previousRanks={};streaks={};resetStageState();
   if(channel)sb.removeChannel(channel);
   channel=sb.channel(U.topic(room),{config:{broadcast:{ack:true,self:false},presence:{key:'host-'+hostId},private:false}})
     .on('presence',{event:'sync'},syncStudents)
-    .on('broadcast',{event:'state_request'},({payload:p})=>{if(p?.studentId&&p?.name){students[p.studentId]={studentId:p.studentId,name:p.name};if(!scores[p.studentId])scores[p.studentId]={studentId:p.studentId,name:p.name,score:0}}syncStudents();sendState()})
+    .on('presence',{event:'join'},syncStudents)
+    .on('presence',{event:'leave'},syncStudents)
+    .on('broadcast',{event:'state_request'},({payload:p})=>{if(p?.studentId&&p?.name)registerStudent(p.studentId,p.name);sendState();setTimeout(syncStudents,1200)})
     .on('broadcast',{event:'student_result'},({payload})=>handleResult(payload))
     .subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({role:'host',hostId,room,lessonType:'nutrition-auto',onlineAt:new Date().toISOString()});sendState()}});
   $('roomCode').textContent=room;$('joinLink').textContent=joinUrl();$('qr').innerHTML='';if(window.QRCode)new QRCode($('qr'),{text:joinUrl(),width:160,height:160});
