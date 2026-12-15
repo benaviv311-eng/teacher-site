@@ -46,6 +46,7 @@
     </div>
     <div class="actions"><button class="btn soft" id="copyBtn">העתק קישור</button><button class="btn dark" id="expandQrBtn">⛶ הגדל QR</button></div>
   </div>
+  <div style="margin-top:16px"><h3>תלמידים בלובי: <span id="lobbyCount">0</span></h3><div class="studentlist" id="lobbyList"><div class="muted">מחכים לתלמידים.</div></div><div class="actions" style="margin-top:12px"><button class="btn primary" id="startLessonBtn">התחל שיעור</button></div></div>
 </section>
 
 <section class="card hidden" id="mapCard"><div class="mapbar" id="mapBar"></div></section>
@@ -91,7 +92,7 @@ const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
 const hostId=sessionStorage.getItem('nutritionLiveHostId')||U.id();sessionStorage.setItem('nutritionLiveHostId',hostId);
 
 let minutes=90,path=[],pos=0,index=0,channel=null,room='',students={},scores={},studentStats={},answers={},mainScored={},whyScored={};
-let qPhase='view',startedAt=0,deadline=0,timerHandle=null,activePart='main',checkpointOpen=false,checkpointCount=0,lastCheckpointAt=0,previousRanks={},currentTab='class',lastClimber=null;
+let lessonStarted=false,qPhase='view',startedAt=0,deadline=0,timerHandle=null,activePart='main',checkpointOpen=false,checkpointCount=0,lastCheckpointAt=0,previousRanks={},currentTab='class',lastClimber=null;
 
 function stage(){return L.stages[index]}
 function stageKey(){return stage().id||String(index)}
@@ -124,16 +125,17 @@ function publicStage(){
  }else if(s.type==='claim_reveal'){p.revealed=qPhase==='revealed';if(p.revealed)p.revealText=s.revealText||''}
  return p
 }
-function statePayload(){return {phase:'nutrition_lesson1_v2',room,lessonTitle:L.title,lessonSubtitle:L.subtitle,minutes,pos,total:path.length,index,stage:publicStage(),checkpointOpen,checkpoint:checkpointOpen?checkpointPayload():null,top5:top5()}}
+function statePayload(){return {phase:lessonStarted?'lesson':'lobby',lessonType:'nutrition1',room,lessonTitle:L.title,lessonSubtitle:L.subtitle,minutes,pos,total:path.length,index,stage:publicStage(),checkpointOpen,checkpoint:checkpointOpen?checkpointPayload():null,top5:top5()}}
 function sendState(){if(channel)broadcast('lesson_state',statePayload())}
-function syncStudents(){if(!channel)return;const ps=channel.presenceState(),seen={};Object.values(ps).flat().forEach(p=>{if(p.role==='student'&&p.studentId&&p.name){seen[p.studentId]={name:p.name};ensureStudent(p.studentId)}});students=seen;renderSide();sendState();sendAllPersonal()}
-function openRoom(){room=U.roomCode();route();pos=0;index=path[0];students={};scores={};studentStats={};answers={};mainScored={};whyScored={};previousRanks={};checkpointCount=0;lastCheckpointAt=0;resetPhase();if(channel)sb.removeChannel(channel);channel=sb.channel(topic(),{config:{broadcast:{ack:true,self:false},presence:{key:'host-'+hostId},private:false}})
+function syncStudents(){if(!channel)return;const ps=channel.presenceState(),seen={};Object.values(ps).flat().forEach(p=>{if(p.role==='student'&&p.studentId&&p.name){seen[p.studentId]={name:p.name};ensureStudent(p.studentId)}});students=seen;$('lobbyCount').textContent=Object.keys(students).length;$('lobbyList').innerHTML=Object.values(students).length?Object.values(students).map(s=>'<div class="student"><span>'+U.esc(s.name)+'</span><span class="answered">✓ מחובר</span></div>').join(''):'<div class="muted">מחכים לתלמידים.</div>';renderSide();sendState();sendAllPersonal()}
+function openRoom(){room=U.roomCode();route();pos=0;index=path[0];students={};scores={};studentStats={};answers={};mainScored={};whyScored={};previousRanks={};checkpointCount=0;lastCheckpointAt=0;lessonStarted=false;resetPhase();if(channel)sb.removeChannel(channel);channel=sb.channel(topic(),{config:{broadcast:{ack:true,self:false},presence:{key:'host-'+hostId},private:false}})
  .on('presence',{event:'sync'},syncStudents)
  .on('broadcast',{event:'state_request'},()=>{sendState();sendAllPersonal()})
  .on('broadcast',{event:'student_answer'},({payload})=>handleAnswer(payload))
  .subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({role:'host',hostId,room,onlineAt:new Date().toISOString()});sendState()}});
- $('startCard').classList.add('hidden');$('roomCard').classList.remove('hidden');$('mapCard').classList.remove('hidden');$('liveGrid').classList.remove('hidden');$('controlBar').classList.remove('hidden');$('endBtn').classList.remove('hidden');
+ $('startCard').classList.add('hidden');$('roomCard').classList.remove('hidden');$('mapCard').classList.add('hidden');$('liveGrid').classList.add('hidden');$('controlBar').classList.add('hidden');$('endBtn').classList.remove('hidden');
  $('roomCode').textContent=room;$('roomChip').textContent='חדר: '+room;$('joinLink').textContent=joinUrl();$('qrCode').innerHTML='';if(window.QRCode)new QRCode($('qrCode'),{text:joinUrl(),width:164,height:164,correctLevel:QRCode.CorrectLevel.H});renderAll()}
+function startLesson(){if(!channel)return;lessonStarted=true;$('roomCard').classList.add('hidden');$('mapCard').classList.remove('hidden');$('liveGrid').classList.remove('hidden');$('controlBar').classList.remove('hidden');renderAll();sendState()}
 function resetPhase(){clearInterval(timerHandle);timerHandle=null;deadline=0;startedAt=0;activePart='main';checkpointOpen=false;qPhase=stage().type==='question'?'ready':stage().type==='claim_reveal'?'ready':'view'}
 function startQuestion(part='main'){const s=stage();if(s.type!=='question')return;activePart=part;const dur=part==='why'?(s.why?.durationSec||20):(s.durationSec||15);qPhase=part==='why'?'why_active':'active';startedAt=Date.now();deadline=startedAt+dur*1000;startTimer();renderAll();sendState()}
 function startTimer(){clearInterval(timerHandle);timerHandle=setInterval(()=>{if(!deadline)return;const left=deadline-Date.now();renderTimerOnly();if(left<=0){closeVote()}},200)}
@@ -209,8 +211,8 @@ function renderAll(){renderMap();renderMain();renderControls();renderInline();re
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 function openQrFull(){if(!room)return;$('qrFullRoom').textContent=room;$('qrFullCode').innerHTML='';if(window.QRCode)new QRCode($('qrFullCode'),{text:joinUrl(),width:340,height:340,correctLevel:QRCode.CorrectLevel.H});$('qrFull').classList.add('show');$('qrFull').setAttribute('aria-hidden','false')}
 function closeQrFull(){$('qrFull').classList.remove('show');$('qrFull').setAttribute('aria-hidden','true')}
-$('openBtn').onclick=openRoom;$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copyBtn').textContent='הועתק ✓';setTimeout(()=>$('copyBtn').textContent='העתק קישור',1200)}catch(e){prompt('העתק:',joinUrl())}};$('expandQrBtn').onclick=openQrFull;$('closeQrBtn').onclick=closeQrFull;$('qrFull').onclick=e=>{if(e.target===$('qrFull'))closeQrFull()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeQrFull()});
-$('endBtn').onclick=()=>{broadcast('lesson_end',{lessonTitle:L.title});if(channel){sb.removeChannel(channel);channel=null}$('finalScore')?.remove();$('roomCard').classList.add('hidden');$('mapCard').classList.add('hidden');$('liveGrid').classList.add('hidden');$('controlBar').classList.add('hidden');$('startCard').classList.remove('hidden');$('endBtn').classList.add('hidden');$('roomChip').textContent='חדר: —'};
+$('openBtn').onclick=openRoom;$('startLessonBtn').onclick=startLesson;$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copyBtn').textContent='הועתק ✓';setTimeout(()=>$('copyBtn').textContent='העתק קישור',1200)}catch(e){prompt('העתק:',joinUrl())}};$('expandQrBtn').onclick=openQrFull;$('closeQrBtn').onclick=closeQrFull;$('qrFull').onclick=e=>{if(e.target===$('qrFull'))closeQrFull()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeQrFull()});
+$('endBtn').onclick=()=>{broadcast('lesson_end',{lessonTitle:L.title});if(channel){sb.removeChannel(channel);channel=null}$('finalScore')?.remove();lessonStarted=false;$('roomCard').classList.add('hidden');$('mapCard').classList.add('hidden');$('liveGrid').classList.add('hidden');$('controlBar').classList.add('hidden');$('startCard').classList.remove('hidden');$('endBtn').classList.add('hidden');$('roomChip').textContent='חדר: —'};
 renderDuration();route();
 </script>
 </body></html>
