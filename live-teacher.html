@@ -10,7 +10,7 @@
 <section class="live-card live-hero"><div>👨‍🏫 משחק חי</div><h1>ניהול משחק</h1><p>פותחים חדר, רואים מי הצטרף, שולטים בטיימר, חושפים תשובה ומתקדמים בקצב הכיתה.</p></section>
 <section class="live-card" id="gamesCard"><div class="live-status"><div><h2 style="margin:0">משחקים זמינים</h2><div class="live-muted">בחר מצב ואז פתח חדר.</div></div><div class="live-field"><label for="modeSelect">מצב משחק</label><select id="modeSelect" class="live-select"><option value="competitive">🏆 תחרותי</option><option value="learning">🧠 למידה</option><option value="discussion">💬 דיון</option></select></div></div><div id="gamesList" class="live-grid two" style="margin-top:14px"><div class="live-note">טוען משחקים…</div></div></section>
 <section class="live-card live-hidden" id="roomCard">
-  <div class="live-status"><div><b id="roomTitle">חדר חי</b><div class="live-muted" id="roomStateLabel"></div></div><div><button class="live-button soft" id="copyInvite">📋 העתק הזמנה</button></div></div>
+  <div class="live-status"><div><b id="roomTitle">חדר חי</b><div class="live-muted" id="roomStateLabel"></div></div><div class="live-actions"><button class="live-button soft" id="copyInvite">📋 העתק הזמנה</button><a class="live-button primary" href="live-teacher.html?new=1" target="_blank" rel="noopener">➕ פתח משחק נוסף</a></div></div>
   <div class="live-code" id="roomCode">000000</div>
   <div class="live-note" id="joinLink"></div><div class="live-qr" id="qrCode" aria-label="QR להצטרפות"></div>
   <div class="live-grid four" style="margin-top:14px"><div class="live-stat"><span>מחוברים</span><b id="participantCount">0</b></div><div class="live-stat"><span>ענו</span><b id="answeredCount">0</b></div><div class="live-stat"><span>שאלה</span><b id="questionCount">—</b></div><div class="live-stat"><span>זמן</span><b id="teacherTimer">—</b></div></div>
@@ -31,7 +31,7 @@ async function loadGames(){
   catch(e){gamesList.innerHTML=`<div class="live-note">${L.escape(e.message)}</div>`;}
 }
 async function createRoom(gameSlug){
-  try{const mode=document.getElementById('modeSelect').value; const data=await L.api('create_room',{gameSlug,mode}); host={roomId:data.room.id,hostToken:data.hostToken,code:data.room.code,title:data.room.title}; L.setJson(L.hostStorageKey(host.roomId),host); localStorage.setItem('or_live_last_host_room',host.roomId); history.replaceState({},'',`live-teacher.html?room=${host.roomId}`); enterRoom(data); L.toast('החדר נפתח','success');}
+  try{const mode=document.getElementById('modeSelect').value; const data=await L.api('create_room',{gameSlug,mode}); host={roomId:data.room.id,hostToken:data.hostToken,code:data.room.code,title:data.room.title}; L.setJson(L.hostStorageKey(host.roomId),host); history.replaceState({},'',`live-teacher.html?room=${host.roomId}`); enterRoom(data); L.toast('החדר נפתח','success');}
   catch(e){L.toast(e.message,'error');}
 }
 async function resumeRoom(roomId){const saved=L.getJson(L.hostStorageKey(roomId)); if(!saved?.hostToken)return false; try{const data=await L.api('host_state',{roomId,hostToken:saved.hostToken}); host={...saved,title:data.room.title,code:data.room.code}; enterRoom(data); return true;}catch{return false;}}
@@ -51,7 +51,7 @@ function renderTeacherScreen(data){const r=data.room,q=data.question;if(r.state=
 function answerBars(counts,n){const map=new Map(counts.map(x=>[Number(x.answerIndex),Number(x.count)]));const total=[...map.values()].reduce((a,b)=>a+b,0)||1;return `<div class="live-bars" style="margin-top:18px">${Array.from({length:n},(_,i)=>{const c=map.get(i)||0;const p=Math.round(c/total*100);return `<div class="live-bar-row"><b>${String.fromCharCode(65+i)}</b><div class="live-bar"><span style="width:${p}%"></span></div><span>${c}</span></div>`}).join('')}</div>`;}
 function leaderTable(players){return `<table class="live-table"><thead><tr><th>#</th><th>שם</th><th>ניקוד</th></tr></thead><tbody>${players.slice(0,10).map((p,i)=>`<tr><td>${i+1}</td><td>${L.escape(p.nickname)}</td><td><b>${p.score}</b></td></tr>`).join('')}</tbody></table>`;}
 function podium(players){const p=[...players];const get=i=>p[i]?L.escape(p[i].nickname):'—';return `<div class="live-podium"><div class="second">🥈<br>${get(1)}<br>${p[1]?.score||''}</div><div class="first">🥇<br>${get(0)}<br>${p[0]?.score||''}</div><div class="third">🥉<br>${get(2)}<br>${p[2]?.score||''}</div></div>`;}
-const roomId=params.get('room')||localStorage.getItem('or_live_last_host_room');if(roomId)resumeRoom(roomId).then(ok=>{if(!ok)loadGames();});else loadGames();
+const roomId=params.get('room');if(roomId)resumeRoom(roomId).then(ok=>{if(!ok)loadGames();});else loadGames();
 })();
 </script>
 </body></html>
