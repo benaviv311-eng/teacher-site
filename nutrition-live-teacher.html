@@ -59,7 +59,7 @@ const hostId=sessionStorage.getItem('nutritionAutoHostId')||U.id();sessionStorag
 
 let channel=null,room='',minutes=90,runtimeStages=[],stageIndex=0,lessonStarted=false;
 let students={},joinFallback={},scores={},stageScores={},stageStats={},previousRanks={},streaks={},answered=new Set(),timerHandle=null,lastScoreGain=null;
-let game={active:false,completed:false,itemIndex:0,startedAt:0,endsAt:0};
+let game={active:false,completed:false,itemIndex:0,startedAt:0,endsAt:0,runId:0};
 
 function gameBucket(q){
   if(q.section==='פתיחה')return {key:'opening',label:'פתיחת הראש',durationMs:10000,title:'🎤 פתיחת הראש'};
@@ -147,20 +147,20 @@ function handleResult(p){
   let delta=rule.base+Math.round(rule.speedMax*ratio);delta*=Number(item.multiplier||1);award(p.studentId,delta)
 }
 function clearTimer(){if(timerHandle)clearInterval(timerHandle);timerHandle=null}
-function resetStageState(){clearTimer();game={active:false,completed:false,itemIndex:0,startedAt:0,endsAt:0};answered=new Set()}
+function resetStageState(){clearTimer();game={active:false,completed:false,itemIndex:0,startedAt:0,endsAt:0,runId:0};answered=new Set()}
 function goStage(delta){
   const n=stageIndex+delta;if(n<0||n>=runtimeStages.length)return;if(game.active)return;
   if(game.completed)commitRanks();resetStageState();stageIndex=n;renderTeacher();sendState()
 }
 function startGame(){
   const s=stage();if(s.type!=='game')return;if(game.completed)commitRanks();
-  answered=new Set();stageScores[stageIndex]={};stageStats[stageIndex]={};game={active:true,completed:false,itemIndex:0,startedAt:0,endsAt:0};startRound()
+  answered=new Set();stageScores[stageIndex]={};stageStats[stageIndex]={};game={active:true,completed:false,itemIndex:0,startedAt:0,endsAt:0,runId:Date.now()};startRound()
 }
 function startRound(){
   const s=stage();game.active=true;game.startedAt=Date.now();game.endsAt=game.startedAt+s.durationMs;renderTeacher();sendState();startTicker()
 }
 function startTicker(){
-  clearTimer();timerHandle=setInterval(()=>{renderTeacher();if(game.active&&Date.now()>=game.endsAt)advanceTimed()},250)
+  clearTimer();timerHandle=setInterval(()=>{renderTeacher();if(game.active&&Date.now()>=game.endsAt+550)advanceTimed()},250)
 }
 function advanceTimed(){
   const s=stage();
