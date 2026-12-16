@@ -19,7 +19,11 @@ function applyState(st){
  if(st.phase==="lobby"||st.phase==="connecting"){stopTimer();show("waiting");$("waitMessage").textContent="הצטרפת לחדר. המורה יתחיל את השיעור.";return}
  if(st.phase==="finished"){stopTimer();show("finished");renderLeader(st.leaderboard,"finalLeaders");return}
  if(!s){stopTimer();show("waiting");return}
- if(st.phase==="slide"){stopTimer();show("content");$("contentStage").textContent=s.stage;$("contentTitle").textContent=s.title;$("contentText").innerHTML=U.format(s.text);return}
+ if(st.phase==="slide"){stopTimer();show("content");$("contentStage").textContent=s.stage;$("contentTitle").textContent=s.title;$("contentText").innerHTML=U.format(s.text);
+ $("studentTakeaway").textContent=s.takeaway||"";
+ $("studentDiscussion").textContent=s.discussion||"";
+ $("studentTakeawayBox").classList.toggle("hidden",!s.takeaway);
+ $("studentDiscussionBox").classList.toggle("hidden",!s.discussion);return}
  if(st.phase==="question"){
   const q=s.question;if(!q)return;
   const key=q.id+"|"+st.endsAt;
