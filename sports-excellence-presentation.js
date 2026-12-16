@@ -93,7 +93,7 @@ function evaluate(onTimeout){
  const q=question();if(!q)return;
  const r=response();if(r.revealed)return;
  const complete=takeAnswer(q,r);
- if(!complete&&!onTimeout){$("gameStatus").textContent="לא נבחרה תשובה מלאה. אפשר לבחור או ללחוץ שוב כדי לחשוף הסבר.";if(r.hasAttempt)return}
+ if(!complete&&!onTimeout){$("gameStatus").textContent="לא נבחרה תשובה מלאה; נציג את הפתרון וההסבר.";}
  stop();r.revealed=true;r.hasAttempt=complete||r.hasAttempt;
  const score=complete?correctness(q,r.answer):0;
  let result=q.type==="decision"?"דילמה לדיון — אין ציון לתשובה":!complete?"מוצג פתרון ללא תשובה מלאה":score===1?"תשובה נכונה!":score>0?"יש חלקים נכונים — בדקו את הפתרון":"נבדוק מה אפשר ללמוד מן התשובה";
