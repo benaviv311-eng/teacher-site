@@ -4,7 +4,7 @@
 <title>מסך מורה חי — מעבדת המצוינות | בית אור</title>
 <link rel="stylesheet" href="sports-excellence-live.css"></head>
 <body><main class="wrap">
-<header class="header"><div class="brand">🎓 מסך מורה · מעבדת המצוינות<small>שיעור 50 דקות · מצוינות, אימון, משוב וכישלון · 29 מסכים ו־9 משחקים</small></div><div class="row"><span id="netStatus" class="status" role="status">מתחבר...</span><a class="btn secondary" href="sports-excellence.html">ספריית השיעורים</a></div></header>
+<header class="header"><div class="brand">🎓 מסך מורה · מעבדת המצוינות<small>שיעור 50 דקות · מצוינות, אימון, משוב וכישלון · 35 מסכים ו־9 משחקים</small></div><div class="row"><span id="netStatus" class="status" role="status">מתחבר...</span><a class="btn secondary" href="sports-excellence.html">ספריית השיעורים</a></div></header>
 <div class="cols">
 <section class="stack">
  <div class="card" id="lobbyPane">
@@ -13,8 +13,10 @@
  </div>
  <div class="card hidden" id="slidePane">
     <div class="row space"><div class="label" id="slidePhase">פרק 1</div><span class="badge" id="teacherStage">הסבר</span></div>
-    <div id="slideTitle" class="title"></div>
+    <div id="slideTitle" class="title"></div><div id="lessonPace" class="label" style="margin-bottom:11px"></div>
     <div id="slideText" class="copy"></div>
+    <div id="teacherTakeawayBox" class="feedback hidden" style="margin-top:16px"><strong>המסר המרכזי:</strong> <span id="takeawayTeacher"></span></div>
+    <div id="teacherDiscussionBox" class="teacher-note hidden" style="margin-top:11px"><strong>שאלה לדיון:</strong> <span id="discussionTeacher"></span></div>
     <section id="questionDetails" class="hidden">
       <div class="lessonbar row space"><strong id="questionType"></strong><span class="timer" id="countdown">00</span></div>
       <h3 id="questionPreview"></h3><div id="answersPreview"></div>
@@ -27,7 +29,7 @@
     </section>
     <h3 style="margin-top:22px">תסריט המורה</h3><div id="teacherNotes" class="teacher-note"></div>
     <div class="row space" style="margin-top:17px"><button id="prev" type="button" class="btn">→ המסך הקודם</button><span id="slideCount" class="badge">0 / 29</span><button id="next" type="button" class="btn primary">המסך הבא ←</button></div>
-    <button id="finish" class="btn secondary" type="button" style="margin-top:13px">סיים והצג טבלת ניקוד</button>
+    <div class="row" style="margin-top:13px"><button id="nextGame" class="btn secondary" type="button">דלג למשחק הבא</button><button id="finish" class="btn secondary" type="button">סיים והצג טבלת ניקוד</button></div>
  </div>
  <div id="waitingPane" class="card">
    <h2 id="waitingTitle">מתחבר לחדר</h2><p class="muted">במסך המורה יוצגו הנחיות וחלוקת הניקוד. במצגת החיה ובמסך התלמיד לא נחשוף את הפתרונות לפני סיום הזמן.</p>
