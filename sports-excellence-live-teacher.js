@@ -4,7 +4,7 @@ const U=window.ExcellenceLive,$=U.$,lesson=window.EXCELLENCE_TODAY_LESSON;
 if(!U.client||!lesson||!Array.isArray(lesson.screens)){document.body.insertAdjacentHTML("afterbegin","<p role='alert'>לא ניתן לטעון את מערכת השיעור</p>");return}
 const slides=lesson.screens;
 const hostId=sessionStorage.getItem("excellenceHostId")||U.id();sessionStorage.setItem("excellenceHostId",hostId);
-let code="",ch=null,phase="connecting",index=-1,endsAt=0,timer=null,players={},scores={},answers={},points={},ledger={},connected=false,attempt=0;
+let code="",ch=null,phase="connecting",index=-1,endsAt=0,timer=null,players={},scores={},answers={},points={},ledger={},connected=false,attempt=0,matchRightCache={};
 let current=()=>slides[index]||null,question=()=>current()?.question||null;
 const el=(id,v)=>{if(v!==undefined)$(id).textContent=String(v);return $(id)};
 function link(page){const u=new URL(page,location.href);u.searchParams.set("room",code);return u.href}
@@ -25,9 +25,20 @@ function syncPresence(){
  renderPeople();
  if(phase==="question")send("progress",{room:code,index,answered:Object.keys(answers).length,total:Object.keys(players).length});
 }
+function getPublicQuestion(q){
+ const safe=U.publicQuestion(q);
+ if(q.type==="matching"){
+  if(!matchRightCache[q.id]){
+    const shuffled=q.pairs.map(p=>({id:U.id(),text:p.right,original:p.id})).sort(()=>Math.random()-.5);
+    matchRightCache[q.id]=shuffled;
+  }
+  safe.pairs.right=matchRightCache[q.id].map(x=>({id:x.id,text:x.text}));
+ }
+ return safe;
+}
 function makePublicSlide(){
  const s=current();if(!s)return null;
- return {index,stage:s.stage,title:s.title,text:s.student,kind:s.kind,minute:s.targetMinute,question:s.question?U.publicQuestion(s.question):null};
+ return {index,stage:s.stage,title:s.title,text:s.student,kind:s.kind,minute:s.targetMinute,question:s.question?getPublicQuestion(s.question):null};
 }
 function distFor(q){
  if(!q)return[];const n=(q.parts||q.choices||[]).length,dist=Array(n).fill(0);
@@ -48,7 +59,7 @@ function navTo(i){
 }
 function makeRoom(){
  clearClock();if(ch){U.client.removeChannel(ch);ch=null}
- code=U.roomCode();phase="connecting";index=-1;players={};scores={};answers={};points={};ledger={};connected=false;
+ code=U.roomCode();phase="connecting";index=-1;players={};scores={};answers={};points={};ledger={};matchRightCache={};connected=false;
  el("roomCode",code);el("studentLink",link("sports-excellence-live-student.html"));el("slideLink",link("sports-excellence-live-slides.html"));
  $("slidesOpen").href=link("sports-excellence-live-slides.html");
  $("copyStudent").disabled=false;$("copySlides").disabled=false;
@@ -82,8 +93,20 @@ function startQuestion(){
 function receiveAnswer(p){
  const q=question();
  if(!connected||phase!=="question"||!q||!p||p.room!==code||p.questionId!==q.id||!players[p.playerId]||Object.hasOwn(answers,p.playerId)||Date.now()>endsAt+350)return;
- if(!U.validateAnswer(q,p.choice))return;
- answers[p.playerId]={choice:p.choice,received:Date.now()};
+ let answer=p.choice;
+ if(q.type==="matching"){
+  const publicRight=matchRightCache[q.id]||[];
+  if(!answer||typeof answer!=="object"||Array.isArray(answer))return;
+  const normalized={};
+  for(const [left,rightToken] of Object.entries(answer)){
+    const match=publicRight.find(x=>x.id===rightToken);
+    if(!match)return;
+    normalized[left]=match.original;
+  }
+  answer=normalized;
+ }
+ if(!U.validateAnswer(q,answer))return;
+ answers[p.playerId]={choice:answer,received:Date.now()};
  el("responseCount",Object.keys(answers).length);
  send("progress",{room:code,index,answered:Object.keys(answers).length,total:Object.keys(players).length});
  renderPeople();
