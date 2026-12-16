@@ -8,12 +8,12 @@ const file = p => readFileSync(new URL(p,root),'utf8');
 function lesson(path){return runInNewContext(file(path)+';window.EXCELLENCE_TODAY_LESSON',{window:{}})}
 const game=lesson('goggins-game-data.js');
 const course=lesson('sports-excellence-goggins-deep-data.js');
-const sourceBank=JSON.parse(file('data/goggins-derived-game-bank-v1.json'));
+const sourceBank=JSON.parse(file('data/goggins-derived-game-bank-v2.json'));
 const qById=Object.fromEntries(sourceBank.questions.map(q=>[q.id,q]));
-test('game contains 27 distinct teacher-scored questions in four source-aligned rounds',()=>{
- assert.equal(game.screens.length,27);
- assert.equal(new Set(game.screens.map(s=>s.question.id)).size,27);
- assert.equal(Array.from(game.topics, t=>t.questionCount).join(','),'7,8,6,6');
+test('game contains 54 distinct teacher-scored questions in four source-aligned rounds',()=>{
+ assert.equal(game.screens.length,54);
+ assert.equal(new Set(game.screens.map(s=>s.question.id)).size,54);
+ assert.equal(Array.from(game.topics, t=>t.questionCount).join(','),'14,16,12,12');
  for(const s of game.screens){
   assert.equal(s.kind,'quiz');
   assert.ok([1,2,3,4].includes(s.topic));
