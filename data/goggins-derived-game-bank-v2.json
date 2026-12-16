@@ -1,0 +1,595 @@
+{
+  "title": "מאגר שאלות נגזר ממצגת גוגינס — תכנון משחק נפרד",
+  "version": "2026-12-16-goggins-derived-game-bank-v2",
+  "presentation": "sports-excellence-goggins-deep.html",
+  "presentationVersion": "2026-12-16-goggins-psychology-expanded-content-v3",
+  "notPartOfPresentation": true,
+  "sourceRule": "כל שאלה נובעת ממלל שקופית מסוימת. אין להוסיף עובדות שלא הופיעו במצגת. שאלות על גבולות ידע לא מוצגות כעובדות אחרות.",
+  "rounds": [
+    {
+      "title": "מה מתועד ומה סיפור?",
+      "focus": "הבחנה בין עובדה, עדות אישית ופרשנות",
+      "types": "שאלות מקוריות, עובדות וסדר כרונולוגי",
+      "topics": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "title": "הפסיכולוגיה מאחורי ההחלטה",
+      "focus": "הגדרה, הבחנה ומנגנון פסיכולוגי",
+      "types": "התאמות מושג–דוגמה ובחירה מנומקת",
+      "topics": [
+        3,
+        5,
+        8
+      ]
+    },
+    {
+      "title": "מה עושה תלמיד או מאמן?",
+      "focus": "יישום תרגול שליפה, משוב והתמודדות עם כישלון",
+      "types": "תרחישים בכיתה ובכדורעף",
+      "topics": [
+        4,
+        7
+      ]
+    },
+    {
+      "title": "מה אנחנו יודעים בוודאות?",
+      "focus": "בחינת גבולות טענה, מקורות ובטיחות",
+      "types": "זיהוי הסקה שגויה, שאלת דיון ביקורתית",
+      "topics": [
+        1,
+        6,
+        8,
+        9
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "GOG-Q01",
+      "topic": 1,
+      "slide": 2,
+      "slideTitle": "התעלומה: 25 שעות, 49 דקות ו־40 שניות",
+      "skill": "זכירה",
+      "prompt": "מה אפשר לבדוק במקור הרשמי של Badwater 2007?",
+      "answer": "שגוגינס סיים במקום השלישי בזמן 25:49:40",
+      "sourceUrl": "https://dbase.adventurecorps.com/results-compact.php?bw_eid=1&bwr=Go"
+    },
+    {
+      "id": "GOG-Q02",
+      "topic": 1,
+      "slide": 3,
+      "slideTitle": "האם התמונה מספרת את כל האמת?",
+      "skill": "הבחנה",
+      "prompt": "מה אי אפשר להסיק מתמונת ספורטאי עם הישג?",
+      "answer": "האם היה תלמיד מצליח, מה הרגיש ומה עזר לו להגיע להישג",
+      "sourceUrl": "https://dbase.adventurecorps.com/results-compact.php?bw_eid=1&bwr=Go"
+    },
+    {
+      "id": "GOG-Q03",
+      "topic": 1,
+      "slide": 5,
+      "slideTitle": "סיפור אמיתי, שלוש רמות של ידע",
+      "skill": "הבנה",
+      "prompt": "מה ההבדל בין תוצאת מרוץ, עדות אישית ופרשנות לימודית?",
+      "answer": "תוצאה רשמית מאמתת הישג; עדות אישית מתארת חוויה; פרשנות מציעה יישום ואינה ראיה מחקרית",
+      "sourceUrl": "https://dbase.adventurecorps.com/results-compact.php?bw_eid=1&bwr=Go"
+    },
+    {
+      "id": "GOG-Q04",
+      "topic": 2,
+      "slide": 6,
+      "slideTitle": "הבעיה שלא נפתרה בהעתקה",
+      "skill": "הבנה",
+      "prompt": "מדוע העתקה אינה פותרת קושי לימודי?",
+      "answer": "אפשר להגיש תשובה בלי לדעת להסביר ולפתור בעיה דומה באופן עצמאי",
+      "sourceUrl": "https://www.cbsnews.com/news/retired-navy-seal-david-goggins-on-motivation-and-achieving-your-true-potential/"
+    },
+    {
+      "id": "GOG-Q05",
+      "topic": 2,
+      "slide": 7,
+      "slideTitle": "הפתקים על המראה",
+      "skill": "יישום",
+      "prompt": "מה הפך את הפתקים לכלי מעשי ולא רק לסיסמה?",
+      "answer": "הקשר בין תזכורת לבין פעולה מוגדרת, מועד ובדיקה של התקדמות",
+      "sourceUrl": "https://www.cbsnews.com/news/retired-navy-seal-david-goggins-on-motivation-and-achieving-your-true-potential/"
+    },
+    {
+      "id": "GOG-Q06",
+      "topic": 2,
+      "slide": 8,
+      "slideTitle": "האם אחריות היא להאשים את עצמך?",
+      "skill": "גבולות",
+      "prompt": "מה ההבדל בין אחריות לפעולה לבין אשמה על פגיעה?",
+      "answer": "אפשר לבחור מה לנסות בהמשך; אין להאשים אדם באלימות או בגזענות שחווה",
+      "sourceUrl": "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition"
+    },
+    {
+      "id": "GOG-Q07",
+      "topic": 3,
+      "slide": 10,
+      "slideTitle": "מהי מסוגלות עצמית?",
+      "skill": "מושג",
+      "prompt": "מהי מסוגלות עצמית לפי בנדורה?",
+      "answer": "אמונה ביכולת לבצע פעולה או להתמודד עם משימה מסוימת, לא הוכחה ליכולת בפועל",
+      "sourceUrl": "https://www.apa.org/research-practice/conduct-research/self-efficacy-human-agency.html"
+    },
+    {
+      "id": "GOG-Q08",
+      "topic": 3,
+      "slide": 11,
+      "slideTitle": "מאיפה נוצרת תחושת המסוגלות?",
+      "skill": "ידע",
+      "prompt": "מהם ארבעת מקורות המסוגלות העצמית?",
+      "answer": "התנסות מוצלחת, למידה מצפייה, עידוד אמין, ופירוש תחושות גופניות ורגשות",
+      "sourceUrl": "https://www.apa.org/research-practice/conduct-research/self-efficacy-human-agency.html"
+    },
+    {
+      "id": "GOG-Q09",
+      "topic": 3,
+      "slide": 12,
+      "slideTitle": "צנצנת העוגיות של גוגינס: דמיון והבדל",
+      "skill": "הבחנה",
+      "prompt": "מה הקשר וההבדל בין צנצנת העוגיות למסוגלות עצמית?",
+      "answer": "שניהם עשויים להסתמך על זיכרונות הישג; הראשון כלי אישי של גוגינס והשני מושג מחקרי רחב",
+      "sourceUrl": "https://davidgoggins.com/book/"
+    },
+    {
+      "id": "GOG-Q10",
+      "topic": 4,
+      "slide": 14,
+      "slideTitle": "סוד שלא נראה בצילום הריצה",
+      "skill": "הבנה",
+      "prompt": "מדוע מספר שעות לימוד לבדו אינו מדד להבנה?",
+      "answer": "צריך לבדוק מה הלומד יודע להסביר, לזכור או להפעיל ולא רק כמה זמן למד",
+      "sourceUrl": "https://www.cbsnews.com/news/retired-navy-seal-david-goggins-on-motivation-and-achieving-your-true-potential/"
+    },
+    {
+      "id": "GOG-Q11",
+      "topic": 4,
+      "slide": 15,
+      "slideTitle": "ניסוי מחשבתי: שתי מחברות",
+      "skill": "יישום",
+      "prompt": "מדוע ניסיון להסביר חומר בלי להציץ מועיל?",
+      "answer": "הוא בודק מה נשלף ומגלה פערים שקריאה חוזרת יכולה להסתיר",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10648-026-10225-5"
+    },
+    {
+      "id": "GOG-Q12",
+      "topic": 4,
+      "slide": 16,
+      "slideTitle": "שליפה פעילה: לנסות להיזכר",
+      "skill": "תהליך",
+      "prompt": "מה כדאי לעשות אחרי שניסינו להיזכר ונכשלנו?",
+      "answer": "לבדוק את התשובה, לקבל משוב ולחזור לחומר החסר",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10648-026-10225-5"
+    },
+    {
+      "id": "GOG-Q13",
+      "topic": 5,
+      "slide": 18,
+      "slideTitle": "ויסות עצמי: מה קורה אחרי ההחלטה?",
+      "skill": "מושג",
+      "prompt": "מהו ויסות עצמי בלמידה?",
+      "answer": "קביעת מטרה, בחירת דרך פעולה, מעקב אחר הביצוע והערכה כדי להתאים את הצעד הבא",
+      "sourceUrl": "https://eric.ed.gov/?id=EJ656632"
+    },
+    {
+      "id": "GOG-Q14",
+      "topic": 5,
+      "slide": 19,
+      "slideTitle": "שלושה שלבים של למידה מכוונת",
+      "skill": "ידע",
+      "prompt": "מהם שלושת שלבי מחזור הלמידה של צימרמן?",
+      "answer": "תכנון מראש, פעולה ומעקב, הערכה והתאמה לאחר הביצוע",
+      "sourceUrl": "https://eric.ed.gov/?id=EJ656632"
+    },
+    {
+      "id": "GOG-Q15",
+      "topic": 5,
+      "slide": 21,
+      "slideTitle": "ויסות עצמי אינו להישאר לבד",
+      "skill": "יישום",
+      "prompt": "למה בקשת עזרה יכולה להיחשב לוויסות עצמי טוב?",
+      "answer": "הלומד מזהה מה חסר, בוחר מקור תמיכה ומכוון את התהליך",
+      "sourceUrl": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/metacognition-and-self-regulation"
+    },
+    {
+      "id": "GOG-Q16",
+      "topic": 6,
+      "slide": 22,
+      "slideTitle": "כשהסיפור כמעט נעצר",
+      "skill": "זכירה",
+      "prompt": "איזו תקופה בחייו קדמה להחלטה לבדוק את מסלול ה-SEAL?",
+      "answer": "שירות בחיל האוויר ולאחריו עבודה בהדברת מזיקים",
+      "sourceUrl": "https://www.dvidshub.net/news/301115/toughest-man-alive-interview-with-retired-navy-seal-david-goggins"
+    },
+    {
+      "id": "GOG-Q17",
+      "topic": 6,
+      "slide": 23,
+      "slideTitle": "הסרט שהצית שאלה",
+      "skill": "הבנה",
+      "prompt": "למה תוכנית טלוויזיה מעוררת השראה אינה תוכנית אימון?",
+      "answer": "מפני שהיא יכולה לעורר רצון אך אינה מגדירה יעד, צעדים, סיוע ובטיחות",
+      "sourceUrl": "https://www.dvidshub.net/news/301115/toughest-man-alive-interview-with-retired-navy-seal-david-goggins"
+    },
+    {
+      "id": "GOG-Q18",
+      "topic": 6,
+      "slide": 25,
+      "slideTitle": "שתי נקודות מפנה, עיקרון אחד",
+      "skill": "השוואה",
+      "prompt": "מה משותף לשינוי בתקופת התיכון ולשינוי בבגרותו?",
+      "answer": "מעבר מתחושת קושי או שאיפה לבחירת פעולה ולבירור אפשרויות",
+      "sourceUrl": "https://www.dvidshub.net/news/301115/toughest-man-alive-interview-with-retired-navy-seal-david-goggins"
+    },
+    {
+      "id": "GOG-Q19",
+      "topic": 7,
+      "slide": 27,
+      "slideTitle": "מחקר כדורעף: על מה להתמקד?",
+      "skill": "מחקר",
+      "prompt": "איזה סוג רמז קשב נמצא מועיל במחקר ההגשות המתואר?",
+      "answer": "מיקוד בתוצאת התנועה, למשל כיוון הכדור לאזור יעד, בתנאי המחקר",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/12057890/"
+    },
+    {
+      "id": "GOG-Q20",
+      "topic": 7,
+      "slide": 29,
+      "slideTitle": "לוח ניסוי: 10 הגשות",
+      "skill": "הסקה",
+      "prompt": "אם שחקן השתפר מ-4 ל-6 מתוך 10, מה ניתן להסיק בזהירות?",
+      "answer": "נמדד שינוי במדגם קטן; צריך לבדוק שוב כדי להעריך יציבות וסיבה",
+      "sourceUrl": null
+    },
+    {
+      "id": "GOG-Q21",
+      "topic": 7,
+      "slide": 30,
+      "slideTitle": "מה עושים אחרי החטאה?",
+      "skill": "יישום",
+      "prompt": "איזה משוב מועיל יותר מ'אני גרוע'?",
+      "answer": "תיאור של מה שקרה לביצוע, למשל שלוש הגשות קצרות, ותוכנית לבדיקה נוספת",
+      "sourceUrl": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedback"
+    },
+    {
+      "id": "GOG-Q22",
+      "topic": 8,
+      "slide": 32,
+      "slideTitle": "מהי הערכה מחדש קוגניטיבית?",
+      "skill": "מושג",
+      "prompt": "מהי הערכה מחדש קוגניטיבית לפי גרוס?",
+      "answer": "בחינת משמעות האירוע מנקודת מבט אחרת כדי להשפיע על החוויה והתגובה הרגשית",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/12212647/"
+    },
+    {
+      "id": "GOG-Q23",
+      "topic": 8,
+      "slide": 33,
+      "slideTitle": "ההבדל בין פרשנות מדויקת לחשיבה חיובית ריקה",
+      "skill": "הבחנה",
+      "prompt": "למה 'לא קרה כלום' אינו בהכרח הערכה מחדש מועילה?",
+      "answer": "משפט כזה יכול להכחיש אירוע או רגש; הערכה מחדש מדויקת מכירה בקושי ומשנה את פירושו",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3887268/"
+    },
+    {
+      "id": "GOG-Q24",
+      "topic": 8,
+      "slide": 34,
+      "slideTitle": "מחברים לגוגינס — בלי לאבחן אותו",
+      "skill": "גבולות",
+      "prompt": "האם אפשר לקבוע בוודאות שגוגינס השתמש במודל של גרוס?",
+      "answer": "לא. אפשר להציע פירוש חינוכי, אך אי אפשר לאבחן תהליך נפשי מתוך אוטוביוגרפיה",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/12212647/"
+    },
+    {
+      "id": "GOG-Q25",
+      "topic": 9,
+      "slide": 35,
+      "slideTitle": "המיתוס של 40 האחוזים",
+      "skill": "ביקורת",
+      "prompt": "מהו המעמד המחקרי של 'חוק 40%'?",
+      "answer": "זהו רעיון מוטיבציוני של גוגינס ולא כלל פיזיולוגי מוכח לכל אדם",
+      "sourceUrl": "https://davidgoggins.com/book/"
+    },
+    {
+      "id": "GOG-Q26",
+      "topic": 9,
+      "slide": 36,
+      "slideTitle": "קושי, עייפות וסכנה",
+      "skill": "בטיחות",
+      "prompt": "מה יש לעשות במקרה של כאב חד או סימני פציעה במהלך אימון?",
+      "answer": "לעצור, לדווח ולקבל עזרה מתאימה; אין להוכיח נחישות באמצעות סיכון",
+      "sourceUrl": null
+    },
+    {
+      "id": "GOG-Q27",
+      "topic": 9,
+      "slide": 36,
+      "slideTitle": "קושי, עייפות וסכנה",
+      "skill": "יישום",
+      "prompt": "כיצד מנוחה וההתאוששות משתלבות בשיפור?",
+      "answer": "הן חלק מניהול עומס ומבריאות הספורטאי, ולא עדות לחולשה",
+      "sourceUrl": null
+    },
+    {
+      "id": "GOG-Q28",
+      "topic": 1,
+      "slide": 4,
+      "slideTitle": "ילד שלא נראה כמו הסוף של הסיפור",
+      "skill": "יישום",
+      "prompt": "תלמיד מסתיר קושי בלימודים כי הוא מתבייש. מה עשוי לעזור לו ללמוד באמת?",
+      "answer": "סביבה בטוחה, הסבר מותאם ואפשרות לבקש עזרה",
+      "sourceUrl": "https://www.dvidshub.net/news/301115/toughest-man-alive-interview-with-retired-navy-seal-david-goggins"
+    },
+    {
+      "id": "GOG-Q29",
+      "topic": 1,
+      "slide": 3,
+      "slideTitle": "האם התמונה מספרת את כל האמת?",
+      "skill": "הסקה",
+      "prompt": "מה חשוב לזכור כשרואים תמונה של שחקן מניף גביע?",
+      "answer": "התמונה מציגה רגע; היא לא חושפת את כל התמיכה והאימונים שקדמו לו",
+      "sourceUrl": "https://dbase.adventurecorps.com/results-compact.php?bw_eid=1&bwr=Go"
+    },
+    {
+      "id": "GOG-Q30",
+      "topic": 1,
+      "slide": 5,
+      "slideTitle": "סיפור אמיתי, שלוש רמות של ידע",
+      "skill": "הבחנת מקורות",
+      "prompt": "מהו המקור המתאים ביותר לבדוק את זמן הסיום הרשמי של מרוץ?",
+      "answer": "מאגר התוצאות של מארגני המרוץ",
+      "sourceUrl": "https://dbase.adventurecorps.com/results-compact.php?bw_eid=1&bwr=Go"
+    },
+    {
+      "id": "GOG-Q31",
+      "topic": 2,
+      "slide": 9,
+      "slideTitle": "מראה טובה לעומת מראה פוגענית",
+      "skill": "יישום",
+      "prompt": "איזה פתק מתאים ל'מראת אחריות' שמסייעת ללמוד?",
+      "answer": "מחר אתרגל שתי שאלות בשברים ואבדוק היכן טעיתי",
+      "sourceUrl": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedback"
+    },
+    {
+      "id": "GOG-Q32",
+      "topic": 2,
+      "slide": 7,
+      "slideTitle": "הפתקים על המראה",
+      "skill": "הבנת תהליך",
+      "prompt": "מה חסר בפתק שכתוב עליו רק 'להשתפר השנה'?",
+      "answer": "פעולה ברורה, מועד ובדיקה של ההתקדמות",
+      "sourceUrl": "https://www.cbsnews.com/news/retired-navy-seal-david-goggins-on-motivation-and-achieving-your-true-potential/"
+    },
+    {
+      "id": "GOG-Q33",
+      "topic": 6,
+      "slide": 24,
+      "slideTitle": "השראה אינה מחליפה בדיקה",
+      "skill": "יישום",
+      "prompt": "תלמיד התלהב מסרטון על ספורטאי. מהו הצעד האחראי הבא?",
+      "answer": "לברר את דרישות המשימה ולבנות תוכנית מתאימה ובטוחה",
+      "sourceUrl": "https://www.dvidshub.net/news/301115/toughest-man-alive-interview-with-retired-navy-seal-david-goggins"
+    },
+    {
+      "id": "GOG-Q34",
+      "topic": 6,
+      "slide": 25,
+      "slideTitle": "שתי נקודות מפנה, עיקרון אחד",
+      "skill": "הבנה",
+      "prompt": "מה אפשר ללמוד משתי נקודות המפנה בחיי גוגינס בלי לחקות את דרכו?",
+      "answer": "לזהות קושי או שאיפה ואז לבחור פעולה שאפשר לבדוק",
+      "sourceUrl": "https://www.dvidshub.net/news/301115/toughest-man-alive-interview-with-retired-navy-seal-david-goggins"
+    },
+    {
+      "id": "GOG-Q35",
+      "topic": 3,
+      "slide": 10,
+      "slideTitle": "מהי מסוגלות עצמית?",
+      "skill": "הבחנת מושגים",
+      "prompt": "איזה משפט מבטא מסוגלות עצמית ולא רק רצון להצליח?",
+      "answer": "אני מאמין שאוכל לבצע את ההגשה הזאת אחרי תרגול",
+      "sourceUrl": "https://www.apa.org/research-practice/conduct-research/self-efficacy-human-agency.html"
+    },
+    {
+      "id": "GOG-Q36",
+      "topic": 3,
+      "slide": 11,
+      "slideTitle": "מאיפה נוצרת תחושת המסוגלות?",
+      "skill": "זיהוי מקור",
+      "prompt": "שחקנית רואה חברה ברמה דומה לומדת לקבל כדור. איזה מקור מסוגלות זה?",
+      "answer": "למידה מצפייה באדם אחר",
+      "sourceUrl": "https://www.apa.org/research-practice/conduct-research/self-efficacy-human-agency.html"
+    },
+    {
+      "id": "GOG-Q37",
+      "topic": 3,
+      "slide": 11,
+      "slideTitle": "מאיפה נוצרת תחושת המסוגלות?",
+      "skill": "משוב",
+      "prompt": "איזה משפט של מאמן מספק עידוד אמין שמחזק מסוגלות?",
+      "answer": "בתרגיל היום הצלחת שש פעמים, לעומת שלוש בשבוע שעבר",
+      "sourceUrl": "https://www.apa.org/research-practice/conduct-research/self-efficacy-human-agency.html"
+    },
+    {
+      "id": "GOG-Q38",
+      "topic": 3,
+      "slide": 13,
+      "slideTitle": "מסוגלות עצמית בכדורעף: שחקן חדש",
+      "skill": "יישום",
+      "prompt": "שחקן שיפר קבלות כדור מאחת לארבע מתוך עשר. מהי מסקנה מדויקת?",
+      "answer": "יש סימן להתקדמות במשימה מסוימת, וכדאי לבדוק מה עזר",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3540350/"
+    },
+    {
+      "id": "GOG-Q39",
+      "topic": 5,
+      "slide": 18,
+      "slideTitle": "ויסות עצמי: מה קורה אחרי ההחלטה?",
+      "skill": "ויסות עצמי",
+      "prompt": "איזו מטרה מאפשרת מעקב בתהליך ויסות עצמי?",
+      "answer": "אבצע עשר הגשות לאזור יעד ואספור כמה פגעו בו",
+      "sourceUrl": "https://eric.ed.gov/?id=EJ656632"
+    },
+    {
+      "id": "GOG-Q40",
+      "topic": 5,
+      "slide": 20,
+      "slideTitle": "גוגינס והפתקים: מה הופך תזכורת לכלי?",
+      "skill": "יישום",
+      "prompt": "למה תזכורת בטלפון אינה מספיקה לבדה לוויסות עצמי?",
+      "answer": "צריך לחבר אותה לפעולה, תרגול ובדיקת התוצאה",
+      "sourceUrl": "https://www.cbsnews.com/news/retired-navy-seal-david-goggins-on-motivation-and-achieving-your-true-potential/"
+    },
+    {
+      "id": "GOG-Q41",
+      "topic": 8,
+      "slide": 31,
+      "slideTitle": "אירוע אחד, שתי פרשנויות",
+      "skill": "וויסות רגשי",
+      "prompt": "שחקנית החטיאה הגשה והיא מאוכזבת. מהי הערכה מחדש מועילה?",
+      "answer": "החטאתי הגשה חשובה; זה מאכזב, ואפשר לבדוק מה לשפר",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/12212647/"
+    },
+    {
+      "id": "GOG-Q42",
+      "topic": 8,
+      "slide": 32,
+      "slideTitle": "מהי הערכה מחדש קוגניטיבית?",
+      "skill": "הבחנת מושגים",
+      "prompt": "מה ההבדל בין הערכה מחדש קוגניטיבית לבין דיכוי רגשות?",
+      "answer": "הערכה מחדש משנה פירוש אירוע; דיכוי מנסה להסתיר ביטוי של רגש",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/12212647/"
+    },
+    {
+      "id": "GOG-Q43",
+      "topic": 4,
+      "slide": 15,
+      "slideTitle": "ניסוי מחשבתי: שתי מחברות",
+      "skill": "שליפה פעילה",
+      "prompt": "איזו דרך בודקת טוב יותר אם הבנתי פסקה שקראתי?",
+      "answer": "לסגור את הספר ולנסות להסביר אותה ואז לבדוק מה חסר",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10648-026-10225-5"
+    },
+    {
+      "id": "GOG-Q44",
+      "topic": 4,
+      "slide": 16,
+      "slideTitle": "שליפה פעילה: לנסות להיזכר",
+      "skill": "למידה",
+      "prompt": "מה מומלץ אחרי ניסיון שליפה שלא הצליח?",
+      "answer": "לבדוק את המידע החסר, לקבל משוב ולחזור אליו שוב בהמשך",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10648-026-10225-5"
+    },
+    {
+      "id": "GOG-Q45",
+      "topic": 4,
+      "slide": 17,
+      "slideTitle": "תכנון, מעקב והערכה",
+      "skill": "הערכה עצמית",
+      "prompt": "תלמיד למד חצי שעה, אך לא יודע אם התקדם. מה יעזור לו לבדוק?",
+      "answer": "לנסות לפתור שאלה חדשה ולהעריך מה הבין ומה חסר",
+      "sourceUrl": "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition"
+    },
+    {
+      "id": "GOG-Q46",
+      "topic": 7,
+      "slide": 26,
+      "slideTitle": "השחקן שמתקשה בהגשה",
+      "skill": "יישום במגרש",
+      "prompt": "איזה משפט של מאמן הופך תלונה כללית על הגשה לנתון שימושי?",
+      "answer": "חמש הגשות נחתו קצרות; נבדוק היכן הכדור פוגע",
+      "sourceUrl": null
+    },
+    {
+      "id": "GOG-Q47",
+      "topic": 7,
+      "slide": 28,
+      "slideTitle": "אבל מחקר אחד אינו כלל מוחלט",
+      "skill": "התאמת הוראה",
+      "prompt": "למה מאמן עשוי לתת רמז אחר למתחיל ולשחקן מנוסה?",
+      "answer": "רמת המיומנות, מטרת התרגול והקושי שלהם עשויים להיות שונים",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/12057890/"
+    },
+    {
+      "id": "GOG-Q48",
+      "topic": 7,
+      "slide": 29,
+      "slideTitle": "לוח ניסוי: 10 הגשות",
+      "skill": "הסקה ממדידה",
+      "prompt": "שחקן שיפר תוצאה מארבע לשש הצלחות בעשר הגשות. מה עדיין לא הוכחנו?",
+      "answer": "שהשינוי יציב ונגרם דווקא מההתאמה בתרגיל",
+      "sourceUrl": null
+    },
+    {
+      "id": "GOG-Q49",
+      "topic": 9,
+      "slide": 35,
+      "slideTitle": "המיתוס של 40 האחוזים",
+      "skill": "חשיבה ביקורתית",
+      "prompt": "מורה אומר 'לפי חוק 40% נשארו לכולם בדיוק 60% כוחות'. מה הבעיה?",
+      "answer": "זה רעיון מוטיבציוני ולא מדידה פיזיולוגית מוכחת",
+      "sourceUrl": "https://davidgoggins.com/book/"
+    },
+    {
+      "id": "GOG-Q50",
+      "topic": 9,
+      "slide": 36,
+      "slideTitle": "קושי, עייפות וסכנה",
+      "skill": "בטיחות",
+      "prompt": "מהי תגובה אחראית לספורטאי שמתלונן על כאב חד במהלך אימון?",
+      "answer": "לעצור את הפעילות, לדווח ולפנות לעזרה מתאימה",
+      "sourceUrl": null
+    },
+    {
+      "id": "GOG-Q51",
+      "topic": 8,
+      "slide": 34,
+      "slideTitle": "מחברים לגוגינס — בלי לאבחן אותו",
+      "skill": "מקורות ועדויות",
+      "prompt": "מה אפשר לומר בזהירות על החיבור בין הסיפור של גוגינס לתאוריה של גרוס?",
+      "answer": "זו פרשנות חינוכית; אי אפשר לאבחן את תהליכי מחשבתו מן הספר",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/12212647/"
+    },
+    {
+      "id": "GOG-Q52",
+      "topic": 1,
+      "slide": 5,
+      "slideTitle": "סיפור אמיתי, שלוש רמות של ידע",
+      "skill": "הבחנה",
+      "prompt": "מישהו אומר 'גוגינס הצליח, לכן השיטה שלו מוכחת לכולם'. מה חסר בטענה?",
+      "answer": "הצלחה של אדם יחיד אינה מחקר שמוכיח התאמה לכל אדם",
+      "sourceUrl": "https://dbase.adventurecorps.com/results-compact.php?bw_eid=1&bwr=Go"
+    },
+    {
+      "id": "GOG-Q53",
+      "topic": 8,
+      "slide": 33,
+      "slideTitle": "ההבדל בין פרשנות מדויקת לחשיבה חיובית ריקה",
+      "skill": "וויסות רגשי",
+      "prompt": "למה 'הכול נהדר, לא קרה כלום' עלול להיות תגובה לא מועילה להפסד?",
+      "answer": "הוא עלול להכחיש קושי ממשי במקום להכיר בו ולבדוק מה ללמוד",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3887268/"
+    },
+    {
+      "id": "GOG-Q54",
+      "topic": 9,
+      "slide": 36,
+      "slideTitle": "קושי, עייפות וסכנה",
+      "skill": "התאוששות",
+      "prompt": "איזה משפט מסביר היטב את מקומה של מנוחה בשיפור ספורטיבי?",
+      "answer": "התאוששות ותכנון עומס הם חלק מלמידה ובריאות, לא סימן לחולשה",
+      "sourceUrl": null
+    }
+  ],
+  "total": 54,
+  "extraNotes": "27 שאלות הרחבה מצטרפות ל־27 שאלות קיימות; כל שאלה נגזרת משקופית מפורשת, והמצגת עצמה אינה משחק.",
+  "gamePath": "goggins-game-teacher.html"
+}
