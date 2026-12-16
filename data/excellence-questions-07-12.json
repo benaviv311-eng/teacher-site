@@ -17,12 +17,13 @@
       "explanation": "צילום של הישג בבגרות אינו מלמד באופן ודאי על ילדות, בית או תחושת שייכות.",
       "sourceDoc": "docs/excellence-lab-chapter-07.md",
       "choices": [
+        "אי אפשר להסיק על הילדות מתוך הצילום בלבד",
         "הוא גדל במשפחה עשירה",
         "הוא תמיד הרגיש בטוח",
-        "הוא התאמן כל יום מגיל ארבע",
-        "אי אפשר להסיק על הילדות מתוך הצילום בלבד"
+        "הוא התאמן כל יום מגיל ארבע"
       ],
-      "answer": 3
+      "answer": 0,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX07-02",
@@ -59,7 +60,8 @@
         "b",
         "c",
         "d"
-      ]
+      ],
+      "shuffleOnPlay": true
     },
     {
       "id": "EX07-03",
@@ -77,7 +79,8 @@
         "נכון",
         "לא נכון"
       ],
-      "answer": 0
+      "answer": 0,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX07-04",
@@ -118,7 +121,9 @@
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX07-05",
@@ -138,7 +143,8 @@
         "לשמור על כללי כבוד שתקפים לכל הקבוצה",
         "להיעזר באיש צוות כשנדרשת תמיכה נוספת"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX08-01",
@@ -149,14 +155,15 @@
       "timeSeconds": 15,
       "scored": true,
       "difficulty": 2,
-      "prompt": "אם תלמיד חווה איום גזעני, האחריות לפגיעה מוטלת עליו כי הוא צריך להיות קשוח יותר.",
-      "explanation": "האחריות היא של הפוגע ושל המבוגרים הנדרשים להגן. גזענות אינה מבחן אופי של מי שנפגע.",
+      "prompt": "איום גזעני בבית הספר מחייב תגובה של המבוגרים והמערכת ולא האשמת הנפגע.",
+      "explanation": "האחריות על הפגיעה אינה מוטלת על התלמיד שנפגע. בית הספר נדרש לפעול להגנה ולמענה מתאים.",
       "sourceDoc": "docs/excellence-lab-chapter-08.md",
       "choices": [
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 0,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX08-02",
@@ -176,7 +183,8 @@
         "לערב גורמים מתאימים כשנדרש",
         "להמשיך ללוות את התלמיד ולא להטיל עליו לפתור זאת לבדו"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX08-03",
@@ -192,11 +200,12 @@
       "sourceDoc": "docs/excellence-lab-chapter-08.md",
       "choices": [
         "הוא למד יותר לעומק מכל האחרים",
-        "הפער הלימודי הוסתר ולא נפתר",
         "לא היה צורך במבחנים בכלל",
-        "קיבל תרגול מכוון מצוין"
+        "קיבל תרגול מכוון מצוין",
+        "הפער הלימודי הוסתר ולא נפתר"
       ],
-      "answer": 1
+      "answer": 3,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX08-04",
@@ -237,7 +246,9 @@
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX08-05",
@@ -253,12 +264,13 @@
       "sourceDoc": "docs/excellence-lab-chapter-08.md",
       "parts": [
         "גוגינס סיפר על קשיים בלמידה.",
-        "הוא תיאר פגיעה גזענית בבית הספר.",
         "מי שסובל מהדרה חייב לפתור הכול לבדו כדי להתחשל.",
+        "הוא תיאר פגיעה גזענית בבית הספר.",
         "עזרה למידה יכולה לאפשר להתמודד עם פערים."
       ],
       "correction": "פגיעה והדרה מחייבות תגובה של מבוגרים ושל המערכת; אין להטיל את האחריות על הנפגע.",
-      "answer": 2
+      "answer": 1,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX09-01",
@@ -296,7 +308,8 @@
         "c",
         "d"
       ],
-      "externalSource": "https://www.dvidshub.net/news/301115/toughest-man-alive-interview-with-retired-navy-seal-david-goggins"
+      "externalSource": "https://www.dvidshub.net/news/301115/toughest-man-alive-interview-with-retired-navy-seal-david-goggins",
+      "shuffleOnPlay": true
     },
     {
       "id": "EX09-02",
@@ -312,11 +325,12 @@
       "sourceDoc": "docs/excellence-lab-chapter-09.md",
       "choices": [
         "הוא הסתפק בלספר לחברים על הסרט",
-        "הוא פנה למגייסים ובדק דרישות",
         "הוא החליט שאינו צריך הכנה כלל",
-        "הוא הפסיק לשאול שאלות על המסלול"
+        "הוא הפסיק לשאול שאלות על המסלול",
+        "הוא פנה למגייסים ובדק דרישות"
       ],
-      "answer": 1
+      "answer": 3,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX09-03",
@@ -327,14 +341,15 @@
       "timeSeconds": 15,
       "scored": true,
       "difficulty": 1,
-      "prompt": "סרט מעורר השראה מוכיח שאימון קיצוני שבו מופיעים בסרט מתאים גם לילדי חטיבת ביניים.",
-      "explanation": "השראה אינה אישור לחקות עומס או סיכון. בונים תוכנית לפי גיל, בריאות, יכולת והדרכה.",
+      "prompt": "השראה מאימון מקצועני אינה תחליף לתוכנית שמותאמת לגיל וליכולת.",
+      "explanation": "סרטון עשוי להלהיב, אך הוא אינו נותן אישור לחקות עומס או סיכון. תוכנית אחראית דורשת התאמה והדרכה.",
       "sourceDoc": "docs/excellence-lab-chapter-09.md",
       "choices": [
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 0,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX09-04",
@@ -349,12 +364,13 @@
       "explanation": "לימוד הדרישות ותכנון מדורג מייצרים מסלול שאפשר לבדוק ולשפר.",
       "sourceDoc": "docs/excellence-lab-chapter-09.md",
       "choices": [
-        "תוכנית מותאמת",
         "עונש למי שלא הצליח",
+        "תוכנית מותאמת",
         "תחרות על מי סובל יותר",
         "הבטחה להצלחה מיידית"
       ],
-      "answer": 0
+      "answer": 1,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX09-05",
@@ -369,16 +385,17 @@
       "explanation": "תהליך טוב מתחיל בבירור הרמה, קביעת מטרה והכנה בטוחה.",
       "sourceDoc": "docs/excellence-lab-chapter-09.md",
       "choices": [
+        "להתעלם מכאב כדי להוכיח רצינות",
+        "להחליט שאימון ללא מאמץ קיצוני אינו חשוב",
         "לבקש מהמאמן יעד התקדמות שמתאים ליכולת",
         "להעתיק מחר אימון מסוכן של מקצוענים",
-        "להעריך את הרמה הנוכחית ולבחור תרגול מדורג",
-        "להתעלם מכאב כדי להוכיח רצינות",
-        "להחליט שאימון ללא מאמץ קיצוני אינו חשוב"
+        "להעריך את הרמה הנוכחית ולבחור תרגול מדורג"
       ],
       "answer": [
-        0,
-        2
-      ]
+        2,
+        4
+      ],
+      "shuffleOnPlay": true
     },
     {
       "id": "EX10-01",
@@ -393,12 +410,13 @@
       "explanation": "המטאפורה בכיתה מתייחסת לבחירות, תזכורות ופעולות מדידות.",
       "sourceDoc": "docs/excellence-lab-chapter-10.md",
       "choices": [
-        "אפשר",
         "בלתי אפשרי לחלוטין",
         "אחרים צריכים לנחש",
+        "אפשר",
         "כתוב על מראה הגוף"
       ],
-      "answer": 0
+      "answer": 2,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX10-02",
@@ -419,7 +437,8 @@
         "בניסיון הבא אספור כמה הגשות הגיעו למטרה."
       ],
       "correction": "החליפו תווית פוגענית בתיאור פעולה מסוימת ובצעד לשיפור.",
-      "answer": 2
+      "answer": 2,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX10-03",
@@ -434,12 +453,13 @@
       "explanation": "הפתקים שימשו תזכורות ותכנון עצמי, לא כלי קסום.",
       "sourceDoc": "docs/excellence-lab-chapter-10.md",
       "choices": [
-        "השתמש בהם כתזכורת למטרות ולפעולות",
         "צייר עליהם מפות של משחקי NBA",
+        "השתמש בהם כתזכורת למטרות ולפעולות",
         "הוכיח שמראה משנה יכולת גופנית",
         "הפך אותם למבחן מדעי של ביטחון עצמי"
       ],
-      "answer": 0
+      "answer": 1,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX10-04",
@@ -480,7 +500,9 @@
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX10-05",
@@ -500,7 +522,8 @@
         "לבקש תמיכה או משוב בנושא מסוים",
         "להקטין את גודל הפעולה לזמן קצר ולהתחיל מחדש"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX11-01",
@@ -515,12 +538,13 @@
       "explanation": "ההבדל בין מוטיבציה למשמעת הוסבר לפני משחק ההבנה; תוכניות אם–אז נלמדות רק בחלק הבא של הפרק.",
       "sourceDoc": "docs/excellence-lab-chapter-11.md",
       "choices": [
-        "משמעת",
         "מזל",
         "תחרות על מי סובל יותר",
-        "הבטחה שלא נחלה לעולם"
+        "הבטחה שלא נחלה לעולם",
+        "משמעת"
       ],
-      "answer": 0
+      "answer": 3,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX11-02",
@@ -540,7 +564,8 @@
         "אם המשימה קשה מדי — לחלק אותה לצעדים קטנים",
         "אם הוא לא מבין — לבקש הסבר ולא להמשיך ללא כיוון"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX11-03",
@@ -558,7 +583,8 @@
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 1,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX11-04",
@@ -578,7 +604,8 @@
         "שלוש פעמים בשבוע אחרי ארוחת ערב אתרגל עשר דקות",
         "לעולם לא אטעה שוב"
       ],
-      "answer": 2
+      "answer": 2,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX11-05",
@@ -619,7 +646,9 @@
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX12-01",
@@ -657,7 +686,8 @@
         "c",
         "d"
       ],
-      "externalSource": "https://davidgoggins.com/athletic-achievements/"
+      "externalSource": "https://davidgoggins.com/athletic-achievements/",
+      "shuffleOnPlay": true
     },
     {
       "id": "EX12-02",
@@ -698,7 +728,9 @@
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX12-03",
@@ -713,13 +745,14 @@
       "explanation": "לפי התוצאות הרשמיות של Badwater, גוגינס סיים שלישי בשנת 2007.",
       "sourceDoc": "docs/excellence-lab-chapter-12.md",
       "choices": [
+        "שלישי",
         "ראשון",
         "שני",
-        "שלישי",
         "עשירי"
       ],
-      "answer": 2,
-      "externalSource": "https://dbase.adventurecorps.com/results-compact.php?bw_eid=1&bwr=Go"
+      "answer": 0,
+      "externalSource": "https://dbase.adventurecorps.com/results-compact.php?bw_eid=1&bwr=Go",
+      "shuffleOnPlay": true
     },
     {
       "id": "EX12-04",
@@ -737,7 +770,8 @@
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 1,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX12-05",
@@ -761,7 +795,8 @@
       "answer": [
         0,
         3
-      ]
+      ],
+      "shuffleOnPlay": true
     }
   ]
 }
