@@ -6,6 +6,13 @@ let channel=null,room="",lastState=null,timer=null;
 function stop(){if(timer){clearInterval(timer);timer=null}}
 function show(id){["setup","lobby","slide","question","reveal","finished"].forEach(v=>$(v).classList.toggle("hidden",v!==id))}
 function send(event,payload){return U.send(channel,event,payload)}
+function renderLobbyQR(){
+ $("lobbyRoomCode").textContent=room||"------";
+ const u=new URL("sports-excellence-live-student.html",location.href);u.searchParams.set("room",room);
+ $("lobbyQr").innerHTML="";
+ if(window.QRCode)new QRCode($("lobbyQr"),{text:u.href,width:154,height:154});
+ else $("lobbyQr").innerHTML="<a href='"+U.esc(u.href)+"'>הצטרפו מכאן</a>";
+}
 function leaders(rows,el){
  $(el).innerHTML=(rows||[]).slice(0,10).map((v,i)=>"<div class='rank'><span>"+(i+1)+". "+U.esc(v.name)+"</span><b>"+v.score+"</b></div>").join("");
 }
@@ -30,7 +37,7 @@ function render(st){
  if(!st||st.room!==room)return;
  lastState=st;$("roomBadge").textContent="חדר "+room;
  const s=st.slide;
- if(st.phase==="lobby"||!s){stop();show("lobby");return}
+ if(st.phase==="lobby"||!s){stop();show("lobby");renderLobbyQR();return}
  if(st.phase==="finished"){stop();show("finished");leaders(st.leaderboard,"finalLeaders");return}
  $("stageTitle").textContent=s.stage+" · מסך "+(st.index+1)+" מתוך 29";
  if(st.phase==="slide"){
@@ -61,7 +68,7 @@ function connect(){
  channel.on("broadcast",{event:"state"},({payload})=>render(payload))
    .on("broadcast",{event:"progress"},({payload})=>{if(lastState?.phase==="question"&&payload?.room===room&&payload.index===lastState.index){$("answered").textContent=payload.answered||0;$("total").textContent=payload.total||0}})
    .subscribe(async st=>{
-     if(st==="SUBSCRIBED"){await channel.track({role:"display",room});show("lobby");$("roomBadge").textContent="חדר "+room;send("state_request",{room})}
+     if(st==="SUBSCRIBED"){await channel.track({role:"display",room});show("lobby");$("roomBadge").textContent="חדר "+room;renderLobbyQR();send("state_request",{room})}
      else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){show("setup");$("connectStatus").textContent="לא ניתן להתחבר. ודאו שהחדר פתוח והאינטרנט פעיל."}
    });
  $("connectStatus").textContent="מתחבר...";
