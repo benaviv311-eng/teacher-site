@@ -104,3 +104,26 @@ test('answer positions stay varied across lesson routes',()=>{
   const dist=[0,0,0];q90.forEach(q=>dist[q.correctIndex]++);
   assert.deepEqual(dist,[17,17,16]);
 });
+
+
+test('authored game blocks stay compact and use per-question timers',()=>{
+  const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
+  const L=context.window.NutritionLesson1;
+  for(const m of [20,30,45,90]){
+    const blocks=[];
+    let current=null;
+    for(const i of L.paths[m]){
+      const s=L.stages[i];
+      if(s.type!=='question'){current=null;continue;}
+      const key=s.gameBlock;
+      assert.ok(key,'missing gameBlock on '+s.id);
+      if(!current||current.key!==key){current={key,count:0};blocks.push(current);}
+      current.count++;
+    }
+    assert.ok(blocks.every(b=>b.count>=2),'single-question block in '+m+' min route');
+    assert.ok(blocks.every(b=>b.count<=5),'oversized block in '+m+' min route');
+  }
+  assert.match(teacher,/item\?\.durationMs\|\|10000/);
+  assert.match(teacher,/remain\/durationMs/);
+  assert.match(student,/הזמנים מוגדרים מראש/);
+});
