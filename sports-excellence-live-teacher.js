@@ -38,7 +38,7 @@ function getPublicQuestion(q){
 }
 function makePublicSlide(){
  const s=current();if(!s)return null;
- return {index,stage:s.stage,title:s.title,text:s.student,kind:s.kind,minute:s.targetMinute,question:s.question?getPublicQuestion(s.question):null};
+ return {index,total:slides.length,stage:s.stage,title:s.title,text:s.student,takeaway:s.takeaway||"",discussion:s.discussion||"",topic:s.topic||0,topicTitle:s.topicTitle||"",kind:s.kind,minute:s.targetMinute,question:s.question?getPublicQuestion(s.question):null};
 }
 function distFor(q){
  if(!q)return[];const n=(q.parts||q.choices||[]).length,dist=Array(n).fill(0);
@@ -127,7 +127,7 @@ function reveal(){
 function finish(){clearClock();phase="finished";render();pushState()}
 function render(){
  el("roomCode",code||"------");
- el("slideCount",index<0?"התחלת שיעור":(index+1)+" / "+slides.length);
+ el("slideCount",index<0?"התחלת שיעור":(index+1)+" / "+slides.length);el("lessonPace",index<0?"":("דקה מומלצת "+current().targetMinute+" מתוך 50 · "+(current().topicTitle||"")) );
  $("prev").disabled=!connected||index<=0;
  $("next").disabled=!connected||index>=slides.length-1;
  $("startQuestion").disabled=!connected||phase!=="slide"||!question();
@@ -143,6 +143,10 @@ function render(){
  const s=current(),q=question();
  el("slidePhase",s.stage);el("slideTitle",s.title);
  $("slideText").innerHTML=U.format(s.student);
+ $("takeawayTeacher").textContent=s.takeaway||"";
+ $("discussionTeacher").textContent=s.discussion||"";
+ $("teacherTakeawayBox").classList.toggle("hidden",!s.takeaway);
+ $("teacherDiscussionBox").classList.toggle("hidden",!s.discussion);
  $("teacherNotes").textContent=s.teacher||"";
  $("questionDetails").classList.toggle("hidden",!q);
  if(q){
@@ -162,6 +166,7 @@ function render(){
 $("newRoom").onclick=()=>{if(confirm("לפתוח חדר חדש? החדר הקודם והניקוד שלו לא יישמרו."))makeRoom()};
 $("startLesson").onclick=()=>{if(phase==="lobby")navTo(0)};
 $("prev").onclick=()=>navTo(index-1);$("next").onclick=()=>navTo(index+1);
+$("nextGame").onclick=()=>{const i=slides.findIndex((s,j)=>j>index&&s.question);if(i>=0)navTo(i)};
 $("startQuestion").onclick=startQuestion;$("reveal").onclick=reveal;$("finish").onclick=finish;
 $("copyStudent").onclick=()=>navigator.clipboard.writeText(link("sports-excellence-live-student.html")).then(()=>status("קישור התלמידים הועתק")).catch(()=>prompt("העתיקו את הקישור",link("sports-excellence-live-student.html")));
 $("copySlides").onclick=()=>navigator.clipboard.writeText(link("sports-excellence-live-slides.html")).then(()=>status("קישור המצגת הועתק")).catch(()=>prompt("העתיקו את הקישור",link("sports-excellence-live-slides.html")));
