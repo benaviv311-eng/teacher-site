@@ -109,7 +109,7 @@ function renderQuestion(q){
  $("quizContainer").classList.remove("hidden");
  $("questionType").textContent=typeText(q)+" · "+q.timeSeconds+" שניות";
  $("question").textContent=q.prompt;
- $("quizTimer").textContent=String(questionRemaining||q.timeSeconds).padStart(2,"0");
+ $("quizTimer").textContent=String(timerExpired[ix]?0:(questionRemaining||q.timeSeconds)).padStart(2,"0");
  $("quizTimer").classList.toggle("expired",!!timerExpired[ix]);
  $("timerBtn").disabled=!!revealed[ix]||!!timerHandle;
  $("timerBtn").textContent=timerHandle?"הטיימר פועל...":timerExpired[ix]?"הזמן הסתיים":"התחל טיימר";
@@ -138,7 +138,7 @@ function renderQuestion(q){
  }
 }
 function render(){
- stopQuestion();if(ix<0)ix=0;if(ix>=slides.length)ix=slides.length-1;
+ if(ix<0)ix=0;if(ix>=slides.length)ix=slides.length-1;
  var s=slides[ix];
  $("overline").textContent=s.stage+" · "+(s.kind==="quiz"?"משחק "+s.question.id:"הסבר ושיח");
  $("title").textContent=s.title;
@@ -163,7 +163,7 @@ function initClock(){if(started)return;started=true;classHandle=setInterval(func
 $("classClockBtn").onclick=function(){if(!started){initClock();return}if(classHandle){clearInterval(classHandle);classHandle=null;$("classClockBtn").textContent="המשך שעון"}else{classHandle=setInterval(function(){classElapsed++;$("clockLabel").textContent="שעון שיעור: "+formatTime(classElapsed)},1000);$("classClockBtn").textContent="עצור שעון"}};
 $("teacherToggle").onclick=function(){showTeacher=!showTeacher;render()};
 $("prevBtn").onclick=function(){move(-1)};$("nextBtn").onclick=function(){move(1)};
-$("jumpReview").onclick=function(){var k=slides.findIndex(s=>s.stage==="חידון סיכום");if(k>=0){ix=k;questionRemaining=0;render()}};
+$("jumpReview").onclick=function(){var k=slides.findIndex(s=>s.stage==="חידון סיכום");if(k>=0){stopQuestion();ix=k;questionRemaining=0;render()}};
 $("answerUI").addEventListener("click",function(e){
  var btn=e.target.closest("[data-choice]");if(!btn||revealed[ix])return;
  var q=slides[ix]?.question;if(!q)return;
