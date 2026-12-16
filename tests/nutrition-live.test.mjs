@@ -88,3 +88,19 @@ test('nutrition routes use expanded scored question bank',()=>{
   assert.equal((L.paths[30]||L.paths['30']).filter(i=>L.stages[i].type==='question').length,20);
   assert.equal((L.paths[20]||L.paths['20']).filter(i=>L.stages[i].type==='question').length,12);
 });
+
+
+test('answer positions stay varied across lesson routes',()=>{
+  const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
+  const L=context.window.NutritionLesson1;
+  for(const m of [20,30,45,90]){
+    const qs=L.paths[m].map(i=>L.stages[i]).filter(s=>s.type==='question');
+    const seq=qs.map(q=>q.correctIndex);
+    let run=1,maxRun=1;
+    for(let i=1;i<seq.length;i++){run=seq[i]===seq[i-1]?run+1:1;maxRun=Math.max(maxRun,run);}
+    assert.ok(maxRun<=2,'too many identical answer positions in '+m+' min route');
+  }
+  const q90=L.paths[90].map(i=>L.stages[i]).filter(s=>s.type==='question');
+  const dist=[0,0,0];q90.forEach(q=>dist[q.correctIndex]++);
+  assert.deepEqual(dist,[17,17,16]);
+});
