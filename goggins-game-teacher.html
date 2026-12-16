@@ -1,0 +1,59 @@
+<!doctype html><html lang="he" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10283b">
+<title>משחק גוגינס · מסך מורה חי | בית אור</title>
+<link rel="stylesheet" href="sports-excellence-live.css"></head>
+<body><main class="wrap">
+<header class="header"><div class="brand">🎓 מסך מורה · משחק גוגינס<small>27 שאלות מתוך 38 שקופיות הלימוד · ארבעה סבבים · ניקוד חי</small></div><div class="row"><span id="netStatus" class="status" role="status">מתחבר...</span><a class="btn secondary" href="sports-excellence.html">ספריית השיעורים</a></div></header>
+<div class="cols">
+<section class="stack">
+ <div class="card" id="lobbyPane">
+   <div class="label">שלב 1 · פתיחת חדר</div><h1 class="big">החדר מוכן לתלמידים</h1><p>הציגו את קוד החדר ואת ה־QR על המקרן. התלמידים נכנסים מהטלפון או מהמחשב, בוחרים שם וממתינים.</p>
+   <button id="startLesson" type="button" class="btn primary">התחל את המשחק · שאלה 1</button>
+ </div>
+ <div class="card hidden" id="slidePane">
+    <div class="row space"><div class="label" id="slidePhase">פרק 1</div><span class="badge" id="teacherStage">הסבר</span></div>
+    <div id="slideTitle" class="title"></div><div id="lessonPace" class="label" style="margin-bottom:11px"></div>
+    <div id="slideText" class="copy"></div>
+    <div id="teacherTakeawayBox" class="feedback hidden" style="margin-top:16px"><strong>המסר המרכזי:</strong> <span id="takeawayTeacher"></span></div>
+    <div id="teacherDiscussionBox" class="teacher-note hidden" style="margin-top:11px"><strong>שאלה לדיון:</strong> <span id="discussionTeacher"></span></div>
+    <section id="questionDetails" class="hidden">
+      <div class="lessonbar row space"><strong id="questionType"></strong><span class="timer" id="countdown">00</span></div>
+      <h3 id="questionPreview"></h3><div id="answersPreview"></div>
+    </section>
+    <section id="quizActions" class="hidden">
+      <div class="row"><button id="startQuestion" class="btn primary" type="button">הפעל שאלה וטיימר לתלמידים</button><button id="reveal" class="btn gold" type="button">סגור וחשוף תשובה</button><span class="badge">ענו: <b id="responseCount">0</b> / <b id="playerCount">0</b></span></div>
+    </section>
+    <section id="resultPane" class="hidden">
+      <h3>תוצאות השאלה</h3><div id="resultText" class="feedback"></div><div id="distribution" class="small"></div>
+    </section>
+    <h3 style="margin-top:22px">תשובת מפתח והסבר למורה</h3><div id="teacherNotes" class="teacher-note"></div>
+ <a id="sourceSlideLink" class="btn secondary hidden" style="margin-top:11px;display:inline-block" target="_blank" rel="noopener noreferrer" href="sports-excellence-goggins-deep.html">לשקופית המקור</a>
+    <div class="row space" style="margin-top:17px"><button id="prev" type="button" class="btn">→ המסך הקודם</button><span id="slideCount" class="badge">0 / 27</span><button id="next" type="button" class="btn primary">המסך הבא ←</button></div>
+    <div class="row" style="margin-top:13px"><button id="nextGame" class="btn secondary" type="button">דלג לסבב הבא</button><button id="finish" class="btn secondary" type="button">סיים והצג טבלת ניקוד</button></div>
+ </div>
+ <div id="waitingPane" class="card">
+   <h2 id="waitingTitle">מתחבר לחדר</h2><p class="muted">במסך המורה יוצגו הנחיות וחלוקת הניקוד. במצגת החיה ובמסך התלמיד לא נחשוף את הפתרונות לפני סיום הזמן.</p>
+ </div>
+</section>
+<aside class="stack">
+ <div class="card">
+  <div class="label">קוד חדר · כמו באנגלית</div><div id="roomCode" class="code">------</div>
+  <div class="row"><div id="qr" class="qr"></div><div style="flex:1;min-width:140px"><div class="small muted">קישור לתלמידים</div><div id="studentLink" class="small" style="overflow-wrap:anywhere;direction:ltr;text-align:left"></div><button id="copyStudent" class="btn tiny" type="button">העתק קישור תלמיד</button></div></div>
+  <div class="small muted" style="margin-top:10px">מסך מקרן מסונכרן לשאלות המשחק</div><div id="slideLink" class="small" style="overflow-wrap:anywhere;direction:ltr;text-align:left"></div>
+  <div class="row" style="margin-top:8px"><a id="slidesOpen" class="btn primary" target="_blank" rel="noopener" href="goggins-game-projector.html">פתח מסך הקרנה מסונכרן</a><button id="copySlides" class="btn tiny" type="button">העתק קישור הקרנה</button></div>
+  <a class="btn secondary" href="sports-excellence-goggins-deep.html" target="_blank" rel="noopener" style="margin-top:12px;display:inline-block">פתח את מצגת הלימוד · מקור השאלות</a> <button id="newRoom" class="btn secondary" type="button" style="margin-top:12px">פתח חדר חדש</button>
+ </div>
+ <div class="card"><h3>משתתפים מחוברים</h3><div id="playerList" class="list"><p class="muted">ממתין לתלמידים...</p></div></div>
+ <div class="card"><h3>טבלת הניקוד</h3><div id="leaderboard"></div><p class="small muted">עד 1,000 נקודות לשאלה: נכונות ומהירות. לכל שאלה תשובה שנלמדה במצגת.</p></div>
+</aside>
+</div>
+<p class="small muted" style="margin-top:17px">המערכת משתמשת בערוץ Realtime של מנגנון האנגלית. זהו תרגול כיתתי ולא בחינה מאובטחת; שמות וניקוד נשמרים בחדר כל עוד מסך המורה פתוח. לצורך שימוש כיתתי ודאו שהחיבור יציב.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="english-kahoot-live-common.js"></script>
+<script src="goggins-game-common.js"></script>
+<script src="goggins-game-data.js"></script>
+<script src="goggins-game-teacher.js"></script>
+</body></html>
