@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מעבדת המצוינות — 17 פרקים | בית ספר אור</title>
+<meta name="description" content="מעבדת המצוינות: 17 פרקים, 136 מסכי תוכן, תסריטי מורה ומלל לתלמידים — גרסת תצוגה לפני המשחק החי.">
+<style>
+:root{--bg:#eef3f6;--ink:#183044;--mute:#546f7c;--teal:#08756d;--line:#d6e3e9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.65 Arial,system-ui,sans-serif;color:var(--ink)}button{font:inherit;cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #df9c42;outline-offset:2px}.hidden{display:none!important}
+.top{background:#0c2c3e;color:white;padding:13px 19px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.top strong{font-size:19px}.top nav{display:flex;gap:8px;flex-wrap:wrap}.top a{color:white;border:1px solid #ffffff40;border-radius:10px;padding:7px 11px;text-decoration:none;font-size:13px;font-weight:800}
+.main{max-width:1450px;width:calc(100% - 26px);margin:20px auto 70px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:17px;align-items:start}.sidebar{position:sticky;top:15px;max-height:calc(100vh - 30px);overflow:auto;background:white;border:1px solid var(--line);border-radius:18px;padding:16px}.sidebar h2{margin:3px 0 7px;font-size:20px}.hint{font-size:12px;color:var(--mute);margin-bottom:12px}.chapters{display:grid;gap:6px}.chapters button{display:flex;align-items:start;text-align:right;gap:7px;border:1px solid transparent;background:#f0f6f7;color:var(--ink);border-radius:11px;padding:9px;font-size:13px;line-height:1.45}.chapters button.active{border-color:#53bcb0;background:#d9f6ed;font-weight:900}.chapters button span:first-child{font-weight:900;color:#0a7772}
+.panel{min-width:0}.hero{background:linear-gradient(110deg,#235767,#102f43);border-radius:22px;color:#fff;padding:23px 29px;display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap}.hero small{color:#b0eee3;font-weight:900}.hero h1{font-size:clamp(26px,3vw,38px);margin:8px 0;line-height:1.25}.hero p{color:#daeaed;margin:0;font-size:13px}.hero .tag{border:1px solid #ffffff62;border-radius:100px;font-weight:900;padding:5px 12px;font-size:12px}
+.controls{display:flex;align-items:center;gap:11px;flex-wrap:wrap;background:white;border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:14px 0}.mode{display:flex;border-radius:11px;background:#eff5f6;padding:3px;gap:3px}.mode button{border:0;background:transparent;color:#476672;font-size:14px;font-weight:800;border-radius:8px;padding:8px 13px}.mode button.active{background:#06746e;color:white}.mode-info{flex:1;font-size:12px;color:var(--mute)}.btn{border:1px solid #bfced5;border-radius:10px;padding:9px 14px;background:#f6fafb;color:var(--ink);font-weight:900}.btn.primary{background:#117e7a;color:white;border-color:#117e7a}
+.stage{border:1px solid var(--line);background:white;border-radius:22px;overflow:hidden;min-height:520px}.stage-head{padding:19px 25px 15px;border-bottom:1px solid var(--line)}.stage-head small{color:#0c877c;font-size:12px;font-weight:900}.stage-head h2{font-size:clamp(23px,2.8vw,32px);margin:8px 0;line-height:1.3}.progress{height:7px;border-radius:100px;background:#e7f1f2;margin-top:15px;overflow:hidden}.progress span{display:block;height:100%;background:#10a48d;width:0}.stage-body{display:grid;grid-template-columns:1fr}.stage-body.teacher{grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr)}.student-pane{padding:27px 29px}.role{font-size:12px;color:#0b877d;font-weight:950;margin-bottom:12px}.student-text{font-size:clamp(17px,1.8vw,21px);line-height:1.85}.student-text h1,.student-text h2,.student-text h3{line-height:1.3;margin:8px 0 14px}.student-text p{margin:9px 0}.student-text strong{color:#07575c}.teacher-pane{padding:26px;background:#f2f8f9;border-right:1px solid #d9e7eb}.teacher-pane h3{margin:3px 0 14px;font-size:19px}.teacher-text{line-height:1.9;font-size:15px;white-space:pre-line}.note{background:#e2f0ec;border:1px solid #bcdfd8;border-radius:12px;padding:12px;margin-top:17px;font-size:12px;color:#37635b}.game-tag{background:#fff2dc;color:#81511b;border:1px solid #f0d6ad;border-radius:12px;margin-top:19px;padding:12px;font-size:13px;font-weight:850}
+.footnav{margin:14px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.count{font-size:13px;color:var(--mute);font-weight:800}.caution{font-size:13px;color:#715a2f;border:1px solid #eed4a3;background:#fff8e8;border-radius:13px;padding:12px 17px}
+@media(max-width:1040px){.main{grid-template-columns:215px minmax(0,1fr)}.stage-body.teacher{grid-template-columns:1fr}.teacher-pane{border-right:0;border-top:1px solid var(--line)}}
+@media(max-width:700px){.main{display:block;width:calc(100% - 16px)}.sidebar{position:static;max-height:none;margin-bottom:14px}.chapters{display:flex;overflow:auto}.chapters button{min-width:170px}.student-pane{padding:18px}.stage-head{padding:17px}.hero{padding:18px}.count{width:100%;text-align:center}}
+@media print{.top,.sidebar,.controls,.footnav,.caution{display:none!important}body{background:white}.main{display:block;width:100%;margin:0}.hero{color:#111;background:white;padding:0}.stage{border:0;min-height:auto}.stage-body.teacher{display:block}.teacher-pane{background:white}.student-pane,.teacher-pane{padding:13px}}
+</style></head>
+<body>
+<header class="top"><strong>☀️ בית ספר אור · מעבדת המצוינות</strong><nav><a href="sports-excellence.html">ספריית הקורס</a><a href="sports-excellence-goggins.html">יחידת גוגינס</a><a href="sports-excellence-lab.html">תרגול עצמאי</a></nav></header>
+<main class="main"><aside class="sidebar"><h2>17 פרקים</h2><div class="hint">בחרו פרק וקראו את שמונת המסכים</div><div class="chapters" id="chapterList"></div></aside>
+<section class="panel"><header class="hero"><div><small>תצוגת תוכן — אינה משחק חי</small><h1 id="chapterTitle"></h1><p>מלל תלמיד, תסריט מורה, הסבר, יישום וסדר משחקים</p></div><span class="tag" id="chapterTag">1 / 17</span></header>
+<div class="controls"><div class="mode" role="group" aria-label="מצבי צפייה"><button id="studentMode" type="button">תצוגת תלמיד</button><button id="teacherMode" type="button">תצוגת מורה</button></div><span class="mode-info" id="modeInfo">ללא סנכרון בין מחשבים</span><button class="btn" id="printBtn" type="button">הדפס</button></div>
+<article class="stage"><header class="stage-head"><small id="screenLabel"></small><h2 id="screenTitle"></h2><div class="hint" id="screenMeta"></div><div class="progress"><span id="progressBar"></span></div></header>
+<div class="stage-body" id="stageBody"><section class="student-pane"><div class="role">מסך התלמיד</div><div class="student-text" id="studentText"></div><div class="game-tag hidden" id="gameNote">🎮 כאן יופיע המשחק המתוכנן. עדיין אין כאן הצבעה כיתתית חיה.</div></section><section class="teacher-pane" id="teacherPane"><h3>תסריט המורה</h3><div class="teacher-text" id="teacherText"></div><div class="note">זהו מלל הכנה והוראה. המשחקים עדיין ממתינים לבניית שאלות, ניקוד וחיבור לחדר החי.</div></section></div></article>
+<div class="footnav"><button id="prevBtn" class="btn" type="button">→ המסך הקודם</button><span id="screenCount" class="count"></span><button id="nextBtn" class="btn primary" type="button">המסך הבא ←</button></div>
+<div class="caution">הערה: הושלמו כל מסכי התוכן, אך אין בעמוד זה קוד חדר, QR, טיימר, ניקוד או סנכרון כיתתי. מערכת האנגלית הקיימת לא שונתה.</div>
+</section></main>
+<script src="sports-excellence-course-data.js"></script>
+<script>
+(function(){
+"use strict";
+var d=window.EXCELLENCE_COURSE_DATA;
+var chapters=d&&d.chapters||[];
+var el=function(id){return document.getElementById(id)};
+if(chapters.length!==17){document.body.insertAdjacentHTML("afterbegin",'<div role="alert">לא ניתן לטעון את הפרקים.</div>');return}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rich(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>")}
+function format(s){
+ var output=[],buffer=[];
+ function flush(){if(buffer.length){output.push("<p>"+rich(buffer.join(" ").trim())+"</p>");buffer=[]}}
+ String(s||"").split("\n").forEach(function(line){
+  var t=line.trim();if(!t){flush();return}
+  var h=t.match(/^(#{1,3})\s+(.+)$/);
+  if(h){flush();var z=h[1].length;output.push("<h"+z+">"+rich(h[2])+"</h"+z+">");return}
+  var bullet=t.match(/^(?:[-•]|\d+[.)])\s+(.+)$/);
+  if(bullet){flush();output.push("<p>• "+rich(bullet[1])+"</p>");return}
+  buffer.push(t);
+ });flush();return output.join("")
+}
+var p=new URLSearchParams(location.search);
+var chapter=Math.max(0,Math.min(16,Number(p.get("chapter")||1)-1||0));
+var screen=Math.max(0,Math.min(7,Number(p.get("screen")||1)-1||0));
+var showTeacher=p.get("view")!=="student";
+function render(){
+ var c=chapters[chapter],s=c.screens[screen];
+ el("chapterList").innerHTML=chapters.map(function(x,i){return '<button type="button" class="'+(i===chapter?"active":"")+'" data-chapter="'+i+'"><span>'+String(i+1).padStart(2,"0")+'</span><span>'+esc(x.title)+'</span></button>'}).join("");
+ el("chapterTitle").textContent=c.title;el("chapterTag").textContent="פרק "+(chapter+1)+" / 17";
+ el("screenTitle").textContent=s.title;el("screenLabel").textContent="פרק "+(chapter+1)+" · מסך "+(screen+1)+" מתוך 8";
+ el("screenMeta").textContent=s.type?"מקום למשחק מתוכנן — טרם נבנה מנוע שאלות":"הסבר ודיון";
+ el("studentText").innerHTML=format(s.student);el("teacherText").textContent=s.teacher;
+ el("gameNote").classList.toggle("hidden",!s.type);
+ el("teacherPane").classList.toggle("hidden",!showTeacher);el("stageBody").classList.toggle("teacher",showTeacher);
+ el("studentMode").classList.toggle("active",!showTeacher);el("teacherMode").classList.toggle("active",showTeacher);
+ el("studentMode").setAttribute("aria-pressed",String(!showTeacher));el("teacherMode").setAttribute("aria-pressed",String(showTeacher));
+ el("modeInfo").textContent=showTeacher?"הנחיות המורה מוצגות לצד מלל התלמיד":"תצוגת תלמיד בלבד — מתאימה למקרן";
+ var count=chapter*8+screen+1;
+ el("screenCount").textContent=count+" מתוך 136 מסכים";
+ el("progressBar").style.width=(count/136*100)+"%";
+ el("prevBtn").disabled=count===1;el("nextBtn").disabled=count===136;
+ var u=new URL(location.href);u.searchParams.set("chapter",String(chapter+1));u.searchParams.set("screen",String(screen+1));u.searchParams.set("view",showTeacher?"teacher":"student");history.replaceState(null,"",u.href);
+}
+function move(step){var pos=chapter*8+screen+step;if(pos<0||pos>=136)return;chapter=Math.floor(pos/8);screen=pos%8;render();window.scrollTo({top:0,behavior:"smooth"})}
+el("chapterList").addEventListener("click",function(e){var b=e.target.closest("[data-chapter]");if(!b)return;chapter=Number(b.dataset.chapter);screen=0;render();window.scrollTo({top:0,behavior:"smooth"})});
+el("studentMode").onclick=function(){showTeacher=false;render()};
+el("teacherMode").onclick=function(){showTeacher=true;render()};
+el("prevBtn").onclick=function(){move(-1)};
+el("nextBtn").onclick=function(){move(1)};
+el("printBtn").onclick=function(){window.print()};
+document.addEventListener("keydown",function(e){if(["INPUT","TEXTAREA","SELECT"].includes(document.activeElement&&document.activeElement.tagName))return;if(e.key==="ArrowLeft")move(1);if(e.key==="ArrowRight")move(-1)});
+window.EXCELLENCE_CONTENT_PREVIEW={getChapter:function(){return chapter+1},getScreen:function(){return screen+1},getCount:function(){return 136},move:move};
+render();
+})();
+</script>
+</body></html>
