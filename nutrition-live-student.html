@@ -86,8 +86,8 @@ function renderGameReview(c,p){
 function renderGame(c,p){
   const s=p.stage,g=p.game||{},item=s.items[g.itemIndex||0];
   if(g.completed){renderGameReview(c,p);return}
-  c.innerHTML='<div class="timer" id="studentTimer">'+(g.active?formatMs(g.endsAt-Date.now()):(s.durationMs/1000)+'s')+'</div>';
-  if(!g.active||!item){c.innerHTML+='<div class="badge">'+U.esc(s.gameLabel||'משחק')+'</div><h2>'+U.esc(s.title)+'</h2><div class="sync">המורה יתחיל את המשחק.</div>';return}
+  c.innerHTML='<div class="timer" id="studentTimer">'+(g.active?formatMs(g.endsAt-Date.now()):'⏱️')+'</div>';
+  if(!g.active||!item){c.innerHTML+='<div class="badge">'+U.esc(s.gameLabel||'משחק')+' · '+s.items.length+' שאלות</div><h2>'+U.esc(s.title)+'</h2><div class="sync">הזמנים מוגדרים מראש. המורה יתחיל את המשחק.</div>';return}
   const rec=(myAnswersByRun[runKey()]||{})[g.itemIndex];
   c.innerHTML+='<div class="badge">'+U.esc(s.gameLabel||'שאלה')+' · '+(g.itemIndex+1)+'/'+s.items.length+'</div><div class="prompt">'+U.esc(item.prompt)+'</div><div class="choices">'+item.options.map((o,i)=>'<button class="choice '+(rec&&rec.answerIndex===i?(rec.correct?'correct':'wrong'):'')+'" data-i="'+i+'">'+U.esc(o)+'</button>').join('')+'</div><div class="feedback '+(rec?(rec.correct?'good':'bad'):'')+'" id="feedback">'+(rec?(rec.correct?'✓ נכון!':'✗ לא נכון'):'')+'</div><div class="sync">השאלה הבאה תופיע אוטומטית כשהזמן ייגמר.</div>';
   document.querySelectorAll('.choice').forEach(b=>{if(rec)b.classList.add('locked');else b.onclick=()=>chooseAnswer(Number(b.dataset.i),b)})
