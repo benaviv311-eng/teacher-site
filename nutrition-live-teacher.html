@@ -79,11 +79,11 @@ function buildRuntimeStages(){
   for(const sourceIndex of route){
     const s=L.stages[sourceIndex];if(!s||s.type==='teacher_sources'||s.type==='checkpoint')continue;
     if(s.type==='question'){
-      const bucket=gameBucket(s),key=[s.section||'',bucket.key].join('|');
+      const bucket=gameBucket(s),key=s.gameBlock||[s.section||'',bucket.key].join('|');
       if(!pending||pending._key!==key){
-        flush();pending={id:'game-'+sourceIndex,type:'game',_key:key,title:bucket.title,section:s.section,gameLabel:bucket.label,durationMs:bucket.durationMs,items:[]};
+        flush();pending={id:'game-'+sourceIndex,type:'game',_key:key,title:s.gameTitle||bucket.title,section:s.section,gameLabel:s.gameLabel||bucket.label,items:[]};
       }
-      pending.items.push({id:s.id,prompt:s.prompt,options:s.options,answerIndex:s.correctIndex,explanation:s.explanation||'',commonMistake:s.commonMistake||'',tag:s.tag||'',questionType:s.questionType||'',multiplier:s.multiplier||1});
+      pending.items.push({id:s.id,prompt:s.prompt,options:s.options,answerIndex:s.correctIndex,explanation:s.explanation||'',commonMistake:s.commonMistake||'',tag:s.tag||'',questionType:s.questionType||'',durationMs:s.durationMs||bucket.durationMs||10000,multiplier:s.multiplier||1});
     }else{flush();out.push({...s,sourceIndex})}
   }
   flush();runtimeStages=out;
@@ -142,7 +142,7 @@ function handleResult(p){
   const key=p.studentId+'|'+stageIndex+'|'+game.itemIndex;if(answered.has(key))return;answered.add(key);
   const correct=Number(p.answerIndex)===Number(item.answerIndex);recordResult(game.itemIndex,correct);updateStreak(p.studentId,correct);
   if(!correct)return;
-  const remain=Math.max(0,game.endsAt-now),ratio=Math.min(1,remain/s.durationMs);
+  const durationMs=item.durationMs||10000,remain=Math.max(0,game.endsAt-now),ratio=Math.min(1,remain/durationMs);
   const isBoss=item.questionType==='boss'||s.section==='Final Boss';
   const rule=isBoss?L.liveRules.scoring.boss:L.liveRules.scoring.regular;
   let delta=rule.base+Math.round(rule.speedMax*ratio);delta*=Number(item.multiplier||1);award(p.studentId,delta)
@@ -158,7 +158,7 @@ function startGame(){
   answered=new Set();stageScores[stageIndex]={};stageStats[stageIndex]={};game={active:true,completed:false,itemIndex:0,startedAt:0,endsAt:0,runId:Date.now()};startRound()
 }
 function startRound(){
-  const s=stage();game.active=true;game.startedAt=Date.now();game.endsAt=game.startedAt+s.durationMs;renderTeacher();sendState();startTicker()
+  const s=stage(),item=s.items[game.itemIndex],durationMs=item?.durationMs||10000;game.active=true;game.startedAt=Date.now();game.endsAt=game.startedAt+durationMs;renderTeacher();sendState();startTicker()
 }
 function startTicker(){
   clearTimer();timerHandle=setInterval(()=>{renderTeacher();if(game.active&&Date.now()>=game.endsAt+550)advanceTimed()},250)
@@ -188,7 +188,7 @@ function renderTeacher(){
     if(game.completed){c.innerHTML=reviewHtml(s);const b=document.createElement('button');b.className='btn soft';b.textContent='הפעל שוב';b.onclick=startGame;ctrl.appendChild(b)}
     else{
       const item=s.items[game.itemIndex];
-      c.innerHTML='<div class="timer">'+(game.active?formatMs(game.endsAt-Date.now()):(s.durationMs/1000)+'s לכל שאלה')+'</div><div class="kicker">'+s.gameLabel+(game.active?' · שאלה '+(game.itemIndex+1)+' מתוך '+s.items.length:' · '+s.items.length+' שאלות')+'</div>'+(item?'<div class="qword">'+U.esc(item.prompt)+'</div><div class="options">'+item.options.map((o,i)=>'<div class="option">'+U.esc(o)+'</div>').join('')+'</div><div class="solution">תשובה למורה: '+U.esc(item.options[item.answerIndex])+'</div>':'');
+      c.innerHTML='<div class="timer">'+(game.active?formatMs(game.endsAt-Date.now()):'⏱️')+'</div><div class="kicker">'+s.gameLabel+(game.active?' · שאלה '+(game.itemIndex+1)+' מתוך '+s.items.length+' · '+Math.round((item?.durationMs||10000)/1000)+' שנ׳':' · '+s.items.length+' שאלות · זמנים קבועים מראש')+'</div>'+(item?'<div class="qword">'+U.esc(item.prompt)+'</div><div class="options">'+item.options.map((o,i)=>'<div class="option">'+U.esc(o)+'</div>').join('')+'</div><div class="solution">תשובה למורה: '+U.esc(item.options[item.answerIndex])+'</div>':'');
       const b=document.createElement('button');b.className='btn primary';b.textContent=game.active?'המשחק רץ…':'התחל משחק';b.disabled=game.active;b.onclick=startGame;ctrl.appendChild(b)
     }
   }else if(s.type==='claim_reveal'){
