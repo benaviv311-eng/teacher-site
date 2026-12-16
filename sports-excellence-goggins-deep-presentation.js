@@ -143,7 +143,7 @@ function render(){
  }
  const tSelect=$("topicSelect");tSelect.value=String(s.topic||0);
  const url=new URL(location.href);url.searchParams.set("slide",idx+1);
- history.replaceState(null,"",url.href);
+ try{history.replaceState(null,"",url.href)}catch(e){/* Offline file:// presentations may not permit history mutation. */}
  $("frame").scrollTop=0;
 }
 function go(next){
