@@ -1,0 +1,46 @@
+<!doctype html><html lang="he" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10283b"><title>מסך הקרנה מסונכרן — מעבדת המצוינות | בית אור</title>
+<link rel="stylesheet" href="sports-excellence-live.css">
+<style>.projector{max-width:1500px;margin:auto;padding:2vw}.projector .card{min-height:70vh;padding:clamp(24px,4.2vw,70px)}.projector .title{font-size:clamp(35px,5vw,78px)}.projector .copy{font-size:clamp(23px,3.2vw,48px)}.projector .opt{min-height:110px;font-size:clamp(19px,2.2vw,33px)}.projector .big{font-size:clamp(32px,4.3vw,59px)}.projector .timer{font-size:clamp(57px,8vw,120px)}.projector .label{font-size:clamp(14px,1.4vw,22px)}.projector .feedback{font-size:clamp(19px,2vw,28px)}@media(max-width:700px){.projector .card{min-height:60vh;padding:22px}.projector .title{font-size:30px}.projector .copy{font-size:19px}.projector .opt{font-size:18px;min-height:70px}}</style>
+</head><body><main class="projector">
+<header class="header"><div class="brand">★ מעבדת המצוינות · המצגת החיה<small>בית ספר אור · נושא → הסבר ודוגמה → דיון → משחק חי → תשובה</small></div><div class="row"><span id="roomBadge" class="badge">מצגת בהמתנה</span><span class="muted small">המורה שולט במעברים</span></div></header>
+<section id="setup" class="card" style="max-width:800px;margin:auto">
+  <h1 class="title">התחברות למצגת החיה</h1><p>הקלידו את קוד החדר ממסך המורה. לאחר החיבור המצגת תתקדם אוטומטית.</p>
+  <label for="roomInput">קוד חדר</label><input id="roomInput" maxlength="6" inputmode="numeric" placeholder="123456">
+  <button id="connectBtn" type="button" class="btn primary" style="margin-top:15px">התחבר למצגת</button><p id="connectStatus" class="status" role="status"></p>
+</section>
+<section id="lobby" class="card hidden">
+  <div class="label">המתנה לתחילת השיעור</div><h1 class="title">ברוכים הבאים למעבדת המצוינות!</h1>
+  <div class="big">כישרון · אימון · משוב · התמודדות עם כישלון</div>
+  <div class="row" style="margin-top:23px"><div><div class="label">קוד הצטרפות</div><div id="lobbyRoomCode" class="code">------</div><p class="muted">התלמידים יכולים לסרוק את הברקוד ולהקליד שם.</p></div><div class="qr" id="lobbyQr"></div></div>
+  <p class="muted">התלמידים מצטרפים מהמחשבים שלהם. המורה יתחיל את השיעור.</p>
+</section>
+<section id="slide" class="card hidden">
+  <div id="stageTitle" class="label"></div><h1 id="slideTitle" class="title"></h1>
+  <div id="slideText" class="copy"></div>
+  <div id="takeawayBlock" class="feedback hidden" style="margin-top:22px;font-size:clamp(18px,2.2vw,30px)"><strong>הרעיון החשוב:</strong> <span id="takeawayText"></span></div>
+  <div id="discussionBlock" class="card light hidden" style="margin-top:16px;min-height:0;border-color:#5e99a1"><div class="label">שאלה לכיתה · לפני המשחק</div><div id="discussionText" style="font-size:clamp(18px,2.4vw,32px);font-weight:900"></div></div>
+</section>
+<section id="question" class="card hidden">
+  <div class="row space"><span id="qType" class="badge"></span><span id="timer" class="timer">00</span></div>
+  <div class="label" id="qStage">שאלה</div><h1 id="qPrompt" class="title"></h1><div id="qOptions"></div>
+  <div class="row space"><div class="stat" style="min-width:190px"><strong><span id="answered">0</span> / <span id="total">0</span></strong><span>תלמידים ענו</span></div><p class="muted">בחרו תשובה במסך התלמיד ושלחו אותה לפני סיום הזמן.</p></div>
+</section>
+<section id="reveal" class="card hidden">
+  <div class="label">התשובה וההסבר</div><h1 id="revealQuestion" class="title"></h1>
+  <div id="revealOptions"></div><div class="feedback"><strong>תשובה:</strong> <span id="answerText"></span><p id="explanation"></p></div>
+  <div class="cols" style="margin-top:15px"><section><h3>התפלגות תשובות</h3><div id="distribution"></div></section><section><h3>דירוג משתתפים</h3><div id="leaders"></div></section></div>
+</section>
+<section id="finished" class="card hidden">
+  <div class="label">סיכום</div><h1 class="title">כל הכבוד על ההשתתפות!</h1>
+  <p class="big">מצוינות היא תהליך של למידה, משוב ותיקון.</p><h2>טבלת הניקוד</h2><div id="finalLeaders"></div>
+</section>
+<p class="muted small" style="margin-top:12px">זו המצגת למסך הכיתה. כדי לנהל את השיעור, פתחו את מסך המורה במחשב או בלשונית נפרדת. התלמידים שולחים תשובות במסך התלמיד.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="english-kahoot-live-common.js"></script>
+<script src="sports-excellence-live-common.js"></script>
+<script src="sports-excellence-live-slides.js"></script>
+</body></html>
