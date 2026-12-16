@@ -1,0 +1,599 @@
+{
+  "version": "draft-2026-12-16",
+  "kind": "question-bank-part",
+  "chapters": "13-17",
+  "status": "pending-teacher-review",
+  "questions": [
+    {
+      "id": "EX13-01",
+      "chapter": 13,
+      "sequence": 1,
+      "placement": "lesson_first",
+      "type": "true_false",
+      "timeSeconds": 15,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "'חוק 40 האחוזים' של גוגינס הוא מדידה פיזיולוגית מוכחת של כמה כוח נותר לכל אדם.",
+      "explanation": "זהו רעיון מוטיבציוני של גוגינס, לא מספר שהוכח כמדד אישי תקף של היכולת.",
+      "sourceDoc": "docs/excellence-lab-chapter-13.md",
+      "choices": [
+        "נכון",
+        "לא נכון"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "EX13-02",
+      "chapter": 13,
+      "sequence": 2,
+      "placement": "lesson_second",
+      "type": "decision",
+      "timeSeconds": 45,
+      "scored": false,
+      "difficulty": 2,
+      "prompt": "שני שחקנים אומרים 'אני לא יכול'. איך תבדילו בין המצבים?",
+      "explanation": "יש להבחין בין תסכול וקושי לימודי לבין סימנים שמחייבים עצירה. דילמת הבחירה אינה מעניקה ניקוד על נכונות לסבול.",
+      "sourceDoc": "docs/excellence-lab-chapter-13.md",
+      "choices": [
+        "לשאול את הראשון, שמתוסכל בלי כאב, במה נדרש שינוי בתרגיל",
+        "לעצור כששחקן מדווח על כאב חד ולפנות לגורם מתאים",
+        "לבקש מהמאמן להתאים קושי במקרה של תסכול חוזר",
+        "לברר מה בדיוק משמעות המשפט לפני שמחליטים להמשיך"
+      ],
+      "answer": null
+    },
+    {
+      "id": "EX13-03",
+      "chapter": 13,
+      "sequence": 3,
+      "placement": "review",
+      "type": "single_choice",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 1,
+      "prompt": "איך נכון לפרש את המספר 40 בביטוי של גוגינס?",
+      "explanation": "המספר נועד לעודד מחשבה על קושי, אבל אין לו משמעות כמדידה פיזיולוגית מוכחת.",
+      "sourceDoc": "docs/excellence-lab-chapter-13.md",
+      "choices": [
+        "אחוז מדויק של מאגר האנרגיה בגוף",
+        "כלל מדעי שנבדק בכל הגילים",
+        "מטאפורה שנועדה לעורר חשיבה על תחושת הגבול",
+        "אחוז הזמן שחייבים להתאמן ביום"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "EX13-04",
+      "chapter": 13,
+      "sequence": 4,
+      "placement": "review",
+      "type": "spot_error",
+      "timeSeconds": 40,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "באיזו אמירה על מאמץ יש טעות בטיחותית?",
+      "explanation": "התעלמות מכאב חד אינה מדד לנחישות ואינה תרגול חינוכי בטוח.",
+      "sourceDoc": "docs/excellence-lab-chapter-13.md",
+      "parts": [
+        "אפשר להעלות קושי בהדרגה כאשר האימון מותאם.",
+        "תסכול אינו תמיד אות לכך שאי אפשר ללמוד.",
+        "כאב חד הוא סימן שצריך להתעלם ממנו כדי להתחשל.",
+        "משוב יכול לעזור להחליט אם לשנות תרגיל."
+      ],
+      "correction": "כאב חד מצריך עצירה ודיווח למאמן או למבוגר אחראי; אין לדרוש המשך מאמץ.",
+      "answer": 2
+    },
+    {
+      "id": "EX13-05",
+      "chapter": 13,
+      "sequence": 5,
+      "placement": "review",
+      "type": "matching",
+      "timeSeconds": 50,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "התאימו מצב לתגובה ראשונית אחראית.",
+      "explanation": "תגובה טובה נקבעת לפי הנסיבות, לא לפי סיסמה אחת על מאמץ.",
+      "sourceDoc": "docs/excellence-lab-chapter-13.md",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "תסכול עקב החטאות",
+          "right": "לבקש משוב ולשנות משימה"
+        },
+        {
+          "id": "b",
+          "left": "כאב חד בקרסול",
+          "right": "לעצור ולדווח"
+        },
+        {
+          "id": "c",
+          "left": "התרגיל נעשה קל מדי",
+          "right": "לבדוק קושי מתאים חדש"
+        },
+        {
+          "id": "d",
+          "left": "שיפור איטי לאורך זמן",
+          "right": "לבדוק מדדים ותוכנית תרגול"
+        }
+      ],
+      "answer": {
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d"
+      }
+    },
+    {
+      "id": "EX14-01",
+      "chapter": 14,
+      "sequence": 1,
+      "placement": "lesson_first",
+      "type": "matching",
+      "timeSeconds": 50,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "התאימו מושג מן הפרק לדוגמה.",
+      "explanation": "צנצנת העוגיות מתבססת על דברים שקרו, ולא על הבטחה לתוצאה עתידית.",
+      "sourceDoc": "docs/excellence-lab-chapter-14.md",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "זיכרון הצלחה",
+          "right": "בעבר הצלחתי להגיש לאזור שסימנתי"
+        },
+        {
+          "id": "b",
+          "left": "זיכרון התמודדות",
+          "right": "ניסיתי שוב אחרי משוב"
+        },
+        {
+          "id": "c",
+          "left": "הבטחה לא מבוססת",
+          "right": "בוודאות אנצח בכל משחק"
+        },
+        {
+          "id": "d",
+          "left": "פעולת המשך",
+          "right": "אבחר יעד קטן לאימון הבא"
+        }
+      ],
+      "answer": {
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d"
+      }
+    },
+    {
+      "id": "EX14-02",
+      "chapter": 14,
+      "sequence": 2,
+      "placement": "lesson_second",
+      "type": "fill_blank",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "'צנצנת העוגיות' של גוגינס היא מטאפורה לאוסף ___ שניתן להיזכר בהם בזמן אתגר.",
+      "explanation": "הצנצנת היא אסטרטגיית זכירה אישית, לא חפץ או מדד מדעי.",
+      "sourceDoc": "docs/excellence-lab-chapter-14.md",
+      "choices": [
+        "זיכרונות של התמודדות והתקדמות",
+        "עוגיות אנרגיה לפני מרוץ",
+        "הבטחות שאף פעם לא ניכשל",
+        "מדדים רפואיים על כוח השריר"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "EX14-03",
+      "chapter": 14,
+      "sequence": 3,
+      "placement": "review",
+      "type": "true_false",
+      "timeSeconds": 15,
+      "scored": true,
+      "difficulty": 1,
+      "prompt": "רק מי שזכה במדליה רשאי להוסיף 'עוגייה' לצנצנת האישית.",
+      "explanation": "גם בקשת עזרה, תרגול עקבי, שיפור קטן או עזרה לחבר הם רגעים בעלי משמעות.",
+      "sourceDoc": "docs/excellence-lab-chapter-14.md",
+      "choices": [
+        "נכון",
+        "לא נכון"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "EX14-04",
+      "chapter": 14,
+      "sequence": 4,
+      "placement": "review",
+      "type": "best_two",
+      "timeSeconds": 35,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "אילו שתי אמירות מדגימות שימוש שקול בזיכרונות הצלחה?",
+      "explanation": "זיכרון של פעולה אמיתית יכול להציע דרך פעולה נוספת. הוא אינו מבטיח תוצאה.",
+      "sourceDoc": "docs/excellence-lab-chapter-14.md",
+      "choices": [
+        "הצלחתי לתרגל בשבוע שעבר, ולכן אנסה תוכנית דומה",
+        "כבר ניצחתי פעם, ולכן בטוח אנצח מחר",
+        "פעם ביקשתי עזרה והתקדמתי, אז כדאי לבקש משוב שוב",
+        "כל מי שלא זכה בגביע אינו מסוגל להתקדם",
+        "אם לא הצליח לי הפעם, כל הזיכרונות הטובים אינם שווים"
+      ],
+      "answer": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "EX14-05",
+      "chapter": 14,
+      "sequence": 5,
+      "placement": "review",
+      "type": "decision",
+      "timeSeconds": 45,
+      "scored": false,
+      "difficulty": 3,
+      "prompt": "שחקנית מתקשה למצוא הישג גדול שהיא גאה בו. איך אפשר להציג לה את הצנצנת?",
+      "explanation": "הכלי אינו מיועד לדירוג תלמידים. מותר לבחור דוגמה קטנה או לא לשתף.",
+      "sourceDoc": "docs/excellence-lab-chapter-14.md",
+      "choices": [
+        "להציע לזכור משימה קטנה שהשלימה",
+        "להזכיר שהתמודדות עם פחד עשויה להיות הישג",
+        "לאפשר לה לעבוד על דוגמה בדויה בלי לחשוף חוויות פרטיות",
+        "להדגיש שגם נתינת עזרה לחבר היא פעולה משמעותית"
+      ],
+      "answer": null
+    },
+    {
+      "id": "EX15-01",
+      "chapter": 15,
+      "sequence": 1,
+      "placement": "lesson_first",
+      "type": "spot_error",
+      "timeSeconds": 40,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "איזה משפט מערבב בין הישג ספורטיבי לבין השפלת היריב?",
+      "explanation": "Taking Souls הוא ביטוי של גוגינס בהקשר תחרותי. בכיתה בוחנים את הרעיון ולא מאמצים פגיעה באחר.",
+      "sourceDoc": "docs/excellence-lab-chapter-15.md",
+      "parts": [
+        "אני רוצה לנצח לפי הכללים.",
+        "אשמור על מיקוד גם אחרי נקודה קשה.",
+        "כדי להראות שאני חזק, אשפיל את השחקן שמולי.",
+        "אחגוג עם חברי הקבוצה אחרי חסימה טובה."
+      ],
+      "correction": "אפשר להתחרות בעוצמה ולשאוף לניצחון בלי להעליב או להשפיל יריב.",
+      "answer": 2
+    },
+    {
+      "id": "EX15-02",
+      "chapter": 15,
+      "sequence": 2,
+      "placement": "lesson_second",
+      "type": "decision",
+      "timeSeconds": 45,
+      "scored": false,
+      "difficulty": 2,
+      "prompt": "שחקן ביצע חסימה שהכריעה משחק. איך אפשר לבטא שמחה ולשמור על כבוד?",
+      "explanation": "כל התגובות עשויות לשלב שמחת הישג וכבוד ליריב ולחברים; לא נעניק ניקוד על סגנון חגיגה אישי.",
+      "sourceDoc": "docs/excellence-lab-chapter-15.md",
+      "choices": [
+        "לחגוג עם חברי הקבוצה",
+        "ללחוץ יד ליריב בסיום המשחק",
+        "לחזור להתנהלות לפי כללי הטורניר",
+        "להודות לחבר שקרא את ההתקפה והכין את החסימה"
+      ],
+      "answer": null
+    },
+    {
+      "id": "EX15-03",
+      "chapter": 15,
+      "sequence": 3,
+      "placement": "review",
+      "type": "true_false",
+      "timeSeconds": 15,
+      "scored": true,
+      "difficulty": 1,
+      "prompt": "תחרותיות חזקה פירושה בהכרח התגרות פוגענית ביריבים.",
+      "explanation": "תחרותיות יכולה לבוא לידי ביטוי במאמץ, במוכנות ובשיפור ביצועים, בלי פגיעה מכוונת באדם אחר.",
+      "sourceDoc": "docs/excellence-lab-chapter-15.md",
+      "choices": [
+        "נכון",
+        "לא נכון"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "EX15-04",
+      "chapter": 15,
+      "sequence": 4,
+      "placement": "review",
+      "type": "single_choice",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "איך נציג בכיתה את הביטוי Taking Souls?",
+      "explanation": "הביטוי מגיע מגישתו של גוגינס; השיעור בוחן תחרותיות עם כבוד ושליטה עצמית.",
+      "sourceDoc": "docs/excellence-lab-chapter-15.md",
+      "choices": [
+        "כדרישה להשפיל יריבים חלשים",
+        "כמושג שמתאר יתרון פסיכולוגי אצל גוגינס ונבחן באופן ביקורתי",
+        "ככלל רשמי של כדורעף",
+        "כמדד מדעי המנבא ניצחון"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "EX15-05",
+      "chapter": 15,
+      "sequence": 5,
+      "placement": "review",
+      "type": "matching",
+      "timeSeconds": 50,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "התאימו בין מרכיב בתחרות לבין פעולה.",
+      "explanation": "השגת יתרון תחרותי אינה מחייבת פגיעה בערך האחר.",
+      "sourceDoc": "docs/excellence-lab-chapter-15.md",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "ביצוע",
+          "right": "הגשה מדויקת לאזור יעד"
+        },
+        {
+          "id": "b",
+          "left": "שליטה עצמית",
+          "right": "תגובה רגועה גם לאחר טעות"
+        },
+        {
+          "id": "c",
+          "left": "כבוד ליריב",
+          "right": "הימנעות מהשפלה מכוונת"
+        },
+        {
+          "id": "d",
+          "left": "אחריות קבוצתית",
+          "right": "תמיכה בחבר אחרי נקודה שהפסיד"
+        }
+      ],
+      "answer": {
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d"
+      }
+    },
+    {
+      "id": "EX16-01",
+      "chapter": 16,
+      "sequence": 1,
+      "placement": "lesson_first",
+      "type": "best_two",
+      "timeSeconds": 35,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "אילו שתי פעולות שומרות על מצוינות ובריאות לאורך זמן?",
+      "explanation": "התאמת עומס והתאוששות הן חלק מתהליך שיפור אחראי, ולא מכשול בדרך להישג.",
+      "sourceDoc": "docs/excellence-lab-chapter-16.md",
+      "choices": [
+        "לבנות עומס תרגול מדורג ומותאם",
+        "להתעלם מעייפות חריגה בגלל טורניר",
+        "להקפיד על התאוששות ומנוחה מתאימה",
+        "להסתיר פציעה מהמאמן",
+        "להעתיק תוכנית אימון קיצונית של מבוגר"
+      ],
+      "answer": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "EX16-02",
+      "chapter": 16,
+      "sequence": 2,
+      "placement": "lesson_second",
+      "type": "single_choice",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "שחקנית מדווחת על כאב חד בקרסול לפני משחק חשוב. מה נכון לעשות?",
+      "explanation": "החלטה בטיחותית אינה מוכרעת על ידי רוב הכיתה או לחץ קבוצתי. עוצרים ופועלים לפי נהלי הבריאות.",
+      "sourceDoc": "docs/excellence-lab-chapter-16.md",
+      "choices": [
+        "לעלות לשחק כי הקבוצה צריכה אותה",
+        "להתעלם מהכאב עד סוף המשחק",
+        "לעצור, לדווח ולקבל הערכה מתאימה",
+        "לשאול את הקהל אם כדאי שתשחק"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "EX16-03",
+      "chapter": 16,
+      "sequence": 3,
+      "placement": "review",
+      "type": "spot_error",
+      "timeSeconds": 40,
+      "scored": true,
+      "difficulty": 1,
+      "prompt": "מהי הטעות בתוכנית של ספורטאי שמנסה להיות מצוין?",
+      "explanation": "היעדר מנוחה עלול לפגוע בביצוע ובבריאות. אין לקדש חוסר שינה.",
+      "sourceDoc": "docs/excellence-lab-chapter-16.md",
+      "parts": [
+        "הוא מגדיר מטרה מדידה.",
+        "הוא מבקש משוב על הביצוע.",
+        "הוא מחליט ששינה היא בזבוז זמן ולא מקצה מקום להתאוששות.",
+        "הוא בודק אם העומס מתאים ליכולת."
+      ],
+      "correction": "התאוששות ושינה הן רכיבים חיוניים בניהול אימון, ולא זמן מבוזבז.",
+      "answer": 2
+    },
+    {
+      "id": "EX16-04",
+      "chapter": 16,
+      "sequence": 4,
+      "placement": "review",
+      "type": "true_false",
+      "timeSeconds": 15,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "הישג של גוגינס במרוץ סיבולת מוכיח שכל בחירות האימון שלו היו בריאות.",
+      "explanation": "הישג מרשים ופציעות אפשריים באותו סיפור; התוצאה אינה בודקת בדיעבד את בטיחות כל הבחירות.",
+      "sourceDoc": "docs/excellence-lab-chapter-16.md",
+      "choices": [
+        "נכון",
+        "לא נכון"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "EX16-05",
+      "chapter": 16,
+      "sequence": 5,
+      "placement": "review",
+      "type": "decision",
+      "timeSeconds": 45,
+      "scored": false,
+      "difficulty": 3,
+      "prompt": "שחקנית לא יכולה להשתתף במשחק בגלל פציעה. איך הקבוצה יכולה לתמוך בה?",
+      "explanation": "יש דרכים שונות לתמוך בחברה פצועה. אין להפוך פציעה למבחן נאמנות.",
+      "sourceDoc": "docs/excellence-lab-chapter-16.md",
+      "choices": [
+        "להימנע מהאשמה ולדאוג שתוכל להיות חלק מהקבוצה",
+        "לעדכן אותה בתוכנית בהתאם לרצונה",
+        "לעזור לה למצוא דרכים בטוחות להשתתף חברתית",
+        "לברר עם מבוגרים מה מתאים לצורכי ההחלמה שלה"
+      ],
+      "answer": null
+    },
+    {
+      "id": "EX17-01",
+      "chapter": 17,
+      "sequence": 1,
+      "placement": "lesson_first",
+      "type": "matching",
+      "timeSeconds": 50,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "התאימו עיקרון מסכם לפעולה שמבטאת אותו.",
+      "explanation": "בסיכום הקורס מגלים שהעקרונות מתחברים זה לזה ולא פועלים כתחליף אחד לשני.",
+      "sourceDoc": "docs/excellence-lab-chapter-17.md",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "מראת האחריות",
+          "right": "לזהות מה ניתן לשנות בפועל"
+        },
+        {
+          "id": "b",
+          "left": "אימון מכוון",
+          "right": "לתרגל מטרה ולקבל משוב"
+        },
+        {
+          "id": "c",
+          "left": "צנצנת העוגיות",
+          "right": "להיזכר בהתקדמות אמיתית"
+        },
+        {
+          "id": "d",
+          "left": "התאוששות",
+          "right": "להתאים עומס ולנוח בעת הצורך"
+        }
+      ],
+      "answer": {
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d"
+      }
+    },
+    {
+      "id": "EX17-02",
+      "chapter": 17,
+      "sequence": 2,
+      "placement": "lesson_second",
+      "type": "decision",
+      "timeSeconds": 45,
+      "scored": false,
+      "difficulty": 2,
+      "prompt": "שחקן זכה בטורניר ורוצה לבחור יעד חדש. מה כדאי לשקול?",
+      "explanation": "Never Finished אינו דרישה להיות לא מרוצה. אפשר להעריך הצלחה ולהמשיך ללמוד.",
+      "sourceDoc": "docs/excellence-lab-chapter-17.md",
+      "choices": [
+        "לחגוג את ההישג ולתת מקום למנוחה",
+        "לבחור מיומנות אחת להמשך שיפור",
+        "להתייעץ עם המאמן על אתגר שמתאים לשלב הבא",
+        "להודות לחברי הקבוצה שעזרו בדרך"
+      ],
+      "answer": null
+    },
+    {
+      "id": "EX17-03",
+      "chapter": 17,
+      "sequence": 3,
+      "placement": "review",
+      "type": "single_choice",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 1,
+      "prompt": "מה פירוש הרעיון Never Finished בהקשר החינוכי שלנו?",
+      "explanation": "התפתחות יכולה להימשך לאחר הצלחה, לצד מנוחה, שמחה ותמיכה.",
+      "sourceDoc": "docs/excellence-lab-chapter-17.md",
+      "choices": [
+        "אסור לשמוח מהצלחות",
+        "אי אפשר לעולם להפסיק להתאמן",
+        "אפשר להמשיך ללמוד ולהתפתח גם אחרי הישג",
+        "צריך להיות טוב מכל האחרים בכל תחום"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "EX17-04",
+      "chapter": 17,
+      "sequence": 4,
+      "placement": "review",
+      "type": "best_two",
+      "timeSeconds": 35,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "אילו שתי שאלות הופכות סיכום משחק למועיל ללמידה?",
+      "explanation": "הערכה של התקדמות ובחירת תיקון מאפשרות להמשיך ללמוד בלי לפגוע בערך העצמי או באחרים.",
+      "sourceDoc": "docs/excellence-lab-chapter-17.md",
+      "choices": [
+        "איזה שינוי ראינו בביצוע ביחס לפעם הקודמת?",
+        "מי שווה פחות בגלל ההפסד?",
+        "מה ננסה לשנות באימון הבא?",
+        "כמה אנשים יחשבו שאנחנו מושלמים?",
+        "איך נוכיח שהיריבים חסרי כישרון?"
+      ],
+      "answer": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "EX17-05",
+      "chapter": 17,
+      "sequence": 5,
+      "placement": "review",
+      "type": "fill_blank",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "המשפט שמסכם את הקורס: מצוינות היא תהליך שמשלב מטרה, תרגול, ___, תמיכה והתאוששות.",
+      "explanation": "משוב עוזר להבין את הביצוע ולבחור תיקון במסגרת של תהליך מתמשך.",
+      "sourceDoc": "docs/excellence-lab-chapter-17.md",
+      "choices": [
+        "משוב",
+        "השפלה",
+        "התעלמות מכאב",
+        "הבטחת ניצחון"
+      ],
+      "answer": 0
+    }
+  ]
+}
