@@ -8,7 +8,7 @@
 2. [מפת החיבורים וסדר ההסברים והמשחקים](excellence-lab-learning-sequence.md)
 3. [אפיון מנגנון המשחקים על בסיס האנגלית](sports-excellence-classroom-games-spec.md)
 4. [מאגר 85 השאלות עם תשובות והסברים — טיוטת מורה](excellence-lab-85-questions.md)
-5. [דוח בקרת איכות](excellence-lab-quality-review.md) — בהכנה; לאחר פרסום יהיה הקישור זמין
+5. [דוח בקרת איכות מפורט](excellence-lab-quality-review.md) — נכתב, כולל תיקונים, בדיקת עובדות מדגמית וסיכונים שנותרו לפני הפעלה
 6. [מנוע האנגלית הקיים](../english-kahoot-live.html) — **נשאר ללא שינוי**.
 
 ## כל הפרקים להוראה
