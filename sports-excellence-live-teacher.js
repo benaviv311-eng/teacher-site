@@ -60,8 +60,8 @@ function navTo(i){
 function makeRoom(){
  clearClock();if(ch){U.client.removeChannel(ch);ch=null}
  code=U.roomCode();phase="connecting";index=-1;players={};scores={};answers={};points={};ledger={};matchRightCache={};connected=false;
- el("roomCode",code);el("studentLink",link("sports-excellence-live-student.html"));el("slideLink",link("sports-excellence-live-slides.html"));
- $("slidesOpen").href=link("sports-excellence-live-slides.html");
+ el("roomCode",code);el("studentLink",link("sports-excellence-live-student.html"));el("slideLink",link("sports-excellence-live-projector.html"));
+ $("slidesOpen").href=link("sports-excellence-live-projector.html");
  $("copyStudent").disabled=false;$("copySlides").disabled=false;
  $("qr").innerHTML="";
  if(window.QRCode)new QRCode($("qr"),{text:link("sports-excellence-live-student.html"),width:155,height:155,correctLevel:QRCode.CorrectLevel.M});
@@ -169,7 +169,7 @@ $("prev").onclick=()=>navTo(index-1);$("next").onclick=()=>navTo(index+1);
 $("nextGame").onclick=()=>{const i=slides.findIndex((s,j)=>j>index&&s.question);if(i>=0)navTo(i)};
 $("startQuestion").onclick=startQuestion;$("reveal").onclick=reveal;$("finish").onclick=finish;
 $("copyStudent").onclick=()=>navigator.clipboard.writeText(link("sports-excellence-live-student.html")).then(()=>status("קישור התלמידים הועתק")).catch(()=>prompt("העתיקו את הקישור",link("sports-excellence-live-student.html")));
-$("copySlides").onclick=()=>navigator.clipboard.writeText(link("sports-excellence-live-slides.html")).then(()=>status("קישור המצגת הועתק")).catch(()=>prompt("העתיקו את הקישור",link("sports-excellence-live-slides.html")));
+$("copySlides").onclick=()=>navigator.clipboard.writeText(link("sports-excellence-live-projector.html")).then(()=>status("קישור המצגת הועתק")).catch(()=>prompt("העתיקו את הקישור",link("sports-excellence-live-projector.html")));
 window.addEventListener("keydown",e=>{if(["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName))return;if(e.key==="ArrowLeft")navTo(index+1);if(e.key==="ArrowRight")navTo(index-1)});
 window.ExcellenceTeacherTest={getState:()=>currentState(),goTo:navTo,startQuestion,reveal,getScores:()=>scores,getRoom:()=>code};
 makeRoom();
