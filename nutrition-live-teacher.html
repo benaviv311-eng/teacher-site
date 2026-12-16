@@ -64,9 +64,10 @@ let game={active:false,completed:false,itemIndex:0,startedAt:0,endsAt:0,runId:0}
 function gameBucket(q){
   if(q.section==='פתיחה')return {key:'opening',label:'פתיחת הראש',durationMs:10000,title:'🎤 פתיחת הראש'};
   if(q.section==='Final Boss')return {key:'final-boss',label:'Final Boss',durationMs:22000,title:'👑 Final Boss'};
+  if(q.questionType==='true_false')return {key:'true-false',label:'נכון / לא נכון',durationMs:8000,title:q.section==='מיתוסים'?'💥 מיתוס או דיוק?':'⚡ נכון / לא נכון'};
   const tag=String(q.tag||'');
-  if(tag.includes('חימום'))return {key:'warmup',label:'חימום',durationMs:10000,title:q.section==='צפיפות אנרגטית'?'🍬 חימום — מה יותר קלורי?':'⚡ חימום — דו־קרב האנרגיה'};
-  if(tag.includes('חשיבה'))return {key:'thinking',label:'חשיבה',durationMs:14000,title:q.section==='צפיפות אנרגטית'?'🍬 חשיבה — מה יותר קלורי?':'🧠 חשיבה — מה באמת קובע?'};
+  if(tag.includes('חימום'))return {key:'warmup',label:'חימום',durationMs:10000,title:q.section==='צפיפות אנרגטית'?'🍬 חימום — מה יותר קלורי?':'⚡ חימום'};
+  if(tag.includes('חשיבה'))return {key:'thinking',label:'חשיבה',durationMs:14000,title:q.section==='צפיפות אנרגטית'?'🍬 חשיבה — מה יותר קלורי?':'🧠 חשיבה'};
   if(tag.includes('אתגר'))return {key:'challenge',label:'אתגר',durationMs:20000,title:'🔥 אתגר'};
   if(tag.includes('בוס')||tag.includes('גמר'))return {key:'boss',label:'Boss',durationMs:22000,title:'👑 Boss'};
   return {key:'quick',label:'בחירה מהירה',durationMs:10000,title:q.title||'שאלות'};
