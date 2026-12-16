@@ -1,6 +1,6 @@
-/* Original, independently sourced classroom lesson. No realtime room is required. */
+/* Original research-grounded 50-minute interactive lesson; no classroom room. */
 window.EXCELLENCE_TODAY_LESSON = {
-  "version": "2026-12-16-goggins-learning-deep-v1",
+  "version": "2026-12-16-goggins-learning-deep-v1-reveals",
   "title": "דייוויד גוגינס: מהסיפור לשיטת למידה",
   "date": "2026-12-16",
   "durationMinutes": 50,
@@ -70,7 +70,8 @@ window.EXCELLENCE_TODAY_LESSON = {
       "sourceUrl": "https://dbase.adventurecorps.com/results-compact.php?bw_eid=1&bwr=Go",
       "visual": "https://upload.wikimedia.org/wikipedia/commons/f/f3/US_Navy_070723-N-6138R-001_U.S._Navy_SEAL%2C_Petty_Officer_1st_Class_David_Goggins_runs_135_miles_through_Death_Valley%2C_California_in_the_Kiehl%27s_Badwater_Ultra_Marathon.jpg",
       "visualCaption": "צילום צי ארה״ב, 2007 · Wikimedia Commons",
-      "targetMinute": 1
+      "targetMinute": 1,
+      "revealText": "25:49:40 · מקום שלישי במרוץ Badwater 135 בשנת 2007. אבל האם התוצאה מסבירה כיצד למד להתמודד עם קשיים?"
     },
     {
       "kind": "content",
@@ -98,7 +99,8 @@ window.EXCELLENCE_TODAY_LESSON = {
       "sourceUrl": "https://www.dvidshub.net/news/301115/toughest-man-alive-interview-with-retired-navy-seal-david-goggins",
       "visual": null,
       "visualCaption": null,
-      "targetMinute": 4
+      "targetMinute": 4,
+      "revealText": "בספרו ובראיונות גוגינס סיפר על קשיי לימודים ונסיבות ילדות מורכבות. אלה אינם דברים שהצילום מגלה."
     },
     {
       "kind": "content",
@@ -163,7 +165,8 @@ window.EXCELLENCE_TODAY_LESSON = {
       "sourceUrl": "https://www.cbsnews.com/news/retired-navy-seal-david-goggins-on-motivation-and-achieving-your-true-potential/",
       "visual": null,
       "visualCaption": null,
-      "targetMinute": 11
+      "targetMinute": 11,
+      "revealText": "לפתק היה תפקיד אחד: להזכיר את הפעולה שצריך לעשות. הוא לא החליף לימוד, עזרה או תרגול."
     },
     {
       "kind": "content",
@@ -243,7 +246,8 @@ window.EXCELLENCE_TODAY_LESSON = {
       "sourceUrl": "https://link.springer.com/article/10.1007/s10648-026-10225-5",
       "visual": null,
       "visualCaption": null,
-      "targetMinute": 20
+      "targetMinute": 20,
+      "revealText": "כשתלמידה מנסה להסביר בלי להציץ, היא יכולה לגלות מה אינה זוכרת. זה לא תמיד נעים — אבל נותן מידע."
     },
     {
       "kind": "content",
@@ -326,7 +330,8 @@ window.EXCELLENCE_TODAY_LESSON = {
       "sourceUrl": "https://www.dvidshub.net/news/301115/toughest-man-alive-interview-with-retired-navy-seal-david-goggins",
       "visual": null,
       "visualCaption": null,
-      "targetMinute": 28
+      "targetMinute": 28,
+      "revealText": "לפי ריאיון ב־DVIDS, הוא צפה בתוכנית על הכשרת SEAL ואז בדק את האפשרות להצטרף. צפייה לא הספיקה — היה צורך בצעד מעשי."
     },
     {
       "kind": "content",
@@ -421,7 +426,8 @@ window.EXCELLENCE_TODAY_LESSON = {
       "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/12057890/",
       "visual": null,
       "visualCaption": null,
-      "targetMinute": 36
+      "targetMinute": 36,
+      "revealText": "במחקר של Wulf ועמיתיה, הוראות שמיקדו בתוצאת התנועה שיפרו דיוק הגשות לעומת רמזים ממוקדי גוף בניסוי."
     },
     {
       "kind": "content",
@@ -520,7 +526,8 @@ window.EXCELLENCE_TODAY_LESSON = {
       "sourceUrl": "https://davidgoggins.com/book/",
       "visual": null,
       "visualCaption": null,
-      "targetMinute": 44
+      "targetMinute": 44,
+      "revealText": "אין בדיקת מעבדה המאפשרת לומר 'נשארו לך בדיוק 60%'. קושי אינו הוכחה שאפשר להמשיך בבטחה."
     },
     {
       "kind": "content",
