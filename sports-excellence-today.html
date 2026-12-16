@@ -51,7 +51,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd678;outline-offset:3p
 <body><div class="shell">
  <header class="top">
   <div class="brand"><div class="sun">★</div><div><strong>מעבדת המצוינות · השיעור של היום</strong><small>יום רביעי · 16.12.2026 · בית אור · 50 דקות</small></div></div>
-  <div class="top-actions"><span class="pill">3 פרקים · 9 משחקים</span><a href="sports-excellence-course.html?view=teacher">כל 17 הפרקים</a><a href="sports-excellence.html">ספריית המקצוע</a></div>
+  <div class="top-actions"><span class="pill">9 נושאים · 9 משחקים · 35 מסכים</span><a href="sports-excellence-course.html?view=teacher">כל 17 הפרקים</a><a href="sports-excellence.html">ספריית המקצוע</a></div>
  </header>
  <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
  <div class="meta"><span id="counter"></span><span id="stageText"></span><div class="flex"><span id="clockLabel">שעון שיעור: 00:00</span><button class="action" id="classClockBtn" type="button">הפעל שעון שיעור</button><button class="action" id="teacherToggle" type="button" aria-pressed="false">הצג הנחיות מורה</button></div></div>
@@ -197,7 +197,7 @@ document.addEventListener("keydown",function(e){
  if(e.key.toLowerCase()==="m"){showTeacher=!showTeacher;render()}
 });
 var start=new URLSearchParams(window.location.search);var a=Number(start.get("slide")||1);if(Number.isInteger(a)&&a>=1&&a<=slides.length)ix=a-1;
-if(slides.length!==29){document.body.insertAdjacentHTML("afterbegin","<p role='alert'>שגיאה בטעינת נתוני השיעור</p>");return}
+if(slides.length!==35){document.body.insertAdjacentHTML("afterbegin","<p role='alert'>שגיאה בטעינת נתוני השיעור</p>");return}
 render();
 window.EXCELLENCE_TODAY_VIEWER={getSlide:()=>ix+1,getCount:()=>slides.length,move:move,goTo:function(n){ix=n-1;render()},getRevealed:()=>Object.keys(revealed).filter(x=>revealed[x]).length};
 })();
