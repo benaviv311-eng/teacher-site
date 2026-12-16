@@ -1191,9 +1191,9 @@
       "ordinalInGroup": 9,
       "commonMistake": "לחשוב שכל משקאות הקפה דומים מבחינת אנרגיה.",
       "durationMs": 10000,
-      "gameLabel": "אתגר",
-      "gameBlock": "density-challenge",
-      "gameTitle": "🔥 צפיפות אנרגטית — אתגר"
+      "gameLabel": "חשיבה",
+      "gameBlock": "density-thinking",
+      "gameTitle": "🧠 צפיפות אנרגטית — חשיבה"
     },
     {
       "type": "question",
@@ -1251,9 +1251,9 @@
         "durationSec": 20
       },
       "durationMs": 10000,
-      "gameLabel": "חשיבה",
-      "gameBlock": "density-thinking",
-      "gameTitle": "🧠 צפיפות אנרגטית — חשיבה"
+      "gameLabel": "אתגר",
+      "gameBlock": "density-challenge",
+      "gameTitle": "🔥 צפיפות אנרגטית — אתגר"
     },
     {
       "type": "question",
@@ -1811,7 +1811,7 @@
       49,
       51,
       52,
-      56,
+      53,
       62,
       63,
       64,
