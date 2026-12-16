@@ -83,12 +83,22 @@ test('nutrition routes use expanded scored question bank',()=>{
   const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
   const L=context.window.NutritionLesson1,p=L.paths[90]||L.paths['90'];
   assert.equal(L.stages.filter(s=>s.type==='question').length,60);
-  assert.equal(p.filter(i=>L.stages[i].type==='question').length,50);
+  assert.equal(p.filter(i=>L.stages[i].type==='question').length,60);
   assert.equal((L.paths[45]||L.paths['45']).filter(i=>L.stages[i].type==='question').length,32);
   assert.equal((L.paths[30]||L.paths['30']).filter(i=>L.stages[i].type==='question').length,20);
   assert.equal((L.paths[20]||L.paths['20']).filter(i=>L.stages[i].type==='question').length,12);
 });
 
+
+test('food-focused scored bank stays diverse and light on math',()=>{
+  const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
+  const L=context.window.NutritionLesson1;
+  const qs=L.stages.filter(s=>s.type==='question');
+  const foodSections=new Set(['פתיחה','אנרגיה במזון','גודל מנה וכמות','תוויות ואריזות','קלוריות ≠ איכות','צפיפות אנרגטית','מיתוסים','מאזן אנרגיה','Final Boss']);
+  assert.ok(qs.filter(q=>foodSections.has(q.section)).length>=40,'expected at least 40 food-related questions');
+  assert.ok(qs.filter(q=>q.questionType==='calculation').length<=6,'too many calculation questions');
+  assert.ok(new Set(qs.map(q=>q.section)).size>=10,'question bank should span many topics');
+});
 
 test('answer positions stay varied across lesson routes',()=>{
   const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
@@ -102,7 +112,7 @@ test('answer positions stay varied across lesson routes',()=>{
   }
   const q90=L.paths[90].map(i=>L.stages[i]).filter(s=>s.type==='question');
   const dist=[0,0,0];q90.forEach(q=>dist[q.correctIndex]++);
-  assert.deepEqual(dist,[17,17,16]);
+  assert.deepEqual(dist,[20,20,20]);
 });
 
 
