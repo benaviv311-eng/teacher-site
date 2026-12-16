@@ -42,7 +42,9 @@
       "ordinalInGroup": 1,
       "commonMistake": "להיתפס לתשובה “קערה גדולה של אבטיח” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "פתיחת הראש",
+      "gameBlock": "opening",
+      "gameTitle": "🎤 פתיחת הראש"
     },
     {
       "type": "question",
@@ -66,7 +68,9 @@
       "ordinalInGroup": 2,
       "commonMistake": "להיתפס לתשובה “מי שסיים מהר יותר” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 10000,
-      "gameLabel": "דו־קרב"
+      "gameLabel": "פתיחת הראש",
+      "gameBlock": "opening",
+      "gameTitle": "🎤 פתיחת הראש"
     },
     {
       "type": "question",
@@ -90,7 +94,9 @@
       "ordinalInGroup": 3,
       "commonMistake": "להיתפס לתשובה “שומן 4, פחמימה 9, חלבון 4” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "פתיחת הראש",
+      "gameBlock": "opening",
+      "gameTitle": "🎤 פתיחת הראש"
     },
     {
       "type": "question",
@@ -124,7 +130,9 @@
         "durationSec": 20
       },
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "פתיחת הראש",
+      "gameBlock": "opening",
+      "gameTitle": "🎤 פתיחת הראש"
     },
     {
       "type": "question",
@@ -147,7 +155,9 @@
       "ordinalInGroup": 5,
       "commonMistake": "להיתפס לתשובה “כן, מיד” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "פתיחת הראש",
+      "gameBlock": "opening",
+      "gameTitle": "🎤 פתיחת הראש"
     },
     {
       "type": "section",
@@ -178,7 +188,9 @@
       "ordinalInGroup": 1,
       "commonMistake": "להיתפס לתשובה “30 דקות ישיבה וצפייה בריקוד” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 10000,
-      "gameLabel": "דו־קרב"
+      "gameLabel": "חימום",
+      "gameBlock": "energy-warmup",
+      "gameTitle": "⚡ חימום — הוצאה אנרגטית"
     },
     {
       "type": "question",
@@ -201,7 +213,9 @@
       "ordinalInGroup": 2,
       "commonMistake": "להיתפס לתשובה “איזה שיר התנגן” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "חימום",
+      "gameBlock": "energy-warmup",
+      "gameTitle": "⚡ חימום — הוצאה אנרגטית"
     },
     {
       "type": "question",
@@ -223,7 +237,9 @@
       "ordinalInGroup": 3,
       "commonMistake": "להיתפס לתשובה “מעלית” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "חימום",
+      "gameBlock": "energy-warmup",
+      "gameTitle": "⚡ חימום — הוצאה אנרגטית"
     },
     {
       "type": "question",
@@ -245,7 +261,9 @@
       "ordinalInGroup": 4,
       "commonMistake": "להיתפס לתשובה “20 דקות ריקוד + 20 דקות ישיבה” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "חימום",
+      "gameBlock": "energy-warmup",
+      "gameTitle": "⚡ חימום — הוצאה אנרגטית"
     },
     {
       "type": "question",
@@ -267,7 +285,9 @@
       "ordinalInGroup": 5,
       "commonMistake": "להיתפס לתשובה “נועם בוודאות הוציא יותר אנרגיה” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 8000,
-      "gameLabel": "נכון / לא נכון"
+      "gameLabel": "חימום",
+      "gameBlock": "energy-warmup",
+      "gameTitle": "⚡ חימום — הוצאה אנרגטית"
     },
     {
       "type": "question",
@@ -301,7 +321,9 @@
         "durationSec": 20
       },
       "durationMs": 14000,
-      "gameLabel": "מידע חסר"
+      "gameLabel": "חשיבה",
+      "gameBlock": "energy-thinking",
+      "gameTitle": "🧠 מה באמת קובע?"
     },
     {
       "type": "question",
@@ -324,7 +346,9 @@
       "ordinalInGroup": 7,
       "commonMistake": "להיתפס לתשובה “אורי: “שעה תמיד מוציאה יותר מחצי שעה”” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 14000,
-      "gameLabel": "מי צודק?"
+      "gameLabel": "חשיבה",
+      "gameBlock": "energy-thinking",
+      "gameTitle": "🧠 מה באמת קובע?"
     },
     {
       "type": "question",
@@ -347,7 +371,9 @@
       "ordinalInGroup": 8,
       "commonMistake": "להיתפס לתשובה “א׳ בוודאות” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 10000,
-      "gameLabel": "דו־קרב"
+      "gameLabel": "חשיבה",
+      "gameBlock": "energy-thinking",
+      "gameTitle": "🧠 מה באמת קובע?"
     },
     {
       "type": "question",
@@ -370,7 +396,9 @@
       "ordinalInGroup": 9,
       "commonMistake": "להיתפס לתשובה “צבע בגד הים” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 14000,
-      "gameLabel": "מידע חסר"
+      "gameLabel": "חשיבה",
+      "gameBlock": "energy-thinking",
+      "gameTitle": "🧠 מה באמת קובע?"
     },
     {
       "type": "question",
@@ -392,7 +420,9 @@
       "ordinalInGroup": 10,
       "commonMistake": "להיתפס לתשובה “במישור” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "אתגר",
+      "gameBlock": "energy-challenge",
+      "gameTitle": "🔥 אתגר ההוצאה האנרגטית"
     },
     {
       "type": "question",
@@ -426,7 +456,9 @@
         "durationSec": 25
       },
       "durationMs": 20000,
-      "gameLabel": "אתגר חישוב"
+      "gameLabel": "אתגר",
+      "gameBlock": "energy-challenge",
+      "gameTitle": "🔥 אתגר ההוצאה האנרגטית"
     },
     {
       "type": "question",
@@ -449,7 +481,9 @@
       "ordinalInGroup": 12,
       "commonMistake": "להיתפס לתשובה “פעילות א׳” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 20000,
-      "gameLabel": "אתגר חישוב"
+      "gameLabel": "אתגר נוסף",
+      "gameBlock": "energy-extra",
+      "gameTitle": "⚡ אתגר נוסף"
     },
     {
       "type": "question",
@@ -472,7 +506,9 @@
       "ordinalInGroup": 13,
       "commonMistake": "להיתפס לתשובה “הפעילות הקשה” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 20000,
-      "gameLabel": "אתגר חישוב"
+      "gameLabel": "אתגר נוסף",
+      "gameBlock": "energy-extra",
+      "gameTitle": "⚡ אתגר נוסף"
     },
     {
       "type": "question",
@@ -495,7 +531,9 @@
       "ordinalInGroup": 14,
       "commonMistake": "להיתפס לתשובה “ישיבה ← הליכה ← ריקוד” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 18000,
-      "gameLabel": "סדר נכון"
+      "gameLabel": "אתגר נוסף",
+      "gameBlock": "energy-extra",
+      "gameTitle": "⚡ אתגר נוסף"
     },
     {
       "type": "question",
@@ -518,7 +556,9 @@
       "ordinalInGroup": 15,
       "commonMistake": "להיתפס לתשובה “קשה > בינוני > קל” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 18000,
-      "gameLabel": "סדר נכון"
+      "gameLabel": "אתגר נוסף",
+      "gameBlock": "energy-extra",
+      "gameTitle": "⚡ אתגר נוסף"
     },
     {
       "type": "question",
@@ -541,7 +581,9 @@
       "ordinalInGroup": 16,
       "commonMistake": "להיתפס לתשובה “25 דקות אינטנסיבי” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 22000,
-      "gameLabel": "Final Boss"
+      "gameLabel": "אתגר",
+      "gameBlock": "energy-challenge",
+      "gameTitle": "🔥 אתגר ההוצאה האנרגטית"
     },
     {
       "type": "question",
@@ -563,7 +605,9 @@
       "ordinalInGroup": 17,
       "commonMistake": "להיתפס לתשובה “כן” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 22000,
-      "gameLabel": "Final Boss"
+      "gameLabel": "אתגר נוסף",
+      "gameBlock": "energy-extra",
+      "gameTitle": "⚡ אתגר נוסף"
     },
     {
       "type": "question",
@@ -586,7 +630,9 @@
       "ordinalInGroup": 18,
       "commonMistake": "להיתפס לתשובה “א׳” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 22000,
-      "gameLabel": "Final Boss"
+      "gameLabel": "אתגר נוסף",
+      "gameBlock": "energy-extra",
+      "gameTitle": "⚡ אתגר נוסף"
     },
     {
       "type": "question",
@@ -609,7 +655,9 @@
       "ordinalInGroup": 19,
       "commonMistake": "להיתפס לתשובה “60 דקות עם המנוחות” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 22000,
-      "gameLabel": "Final Boss"
+      "gameLabel": "אתגר",
+      "gameBlock": "energy-challenge",
+      "gameTitle": "🔥 אתגר ההוצאה האנרגטית"
     },
     {
       "type": "question",
@@ -632,7 +680,9 @@
       "ordinalInGroup": 20,
       "commonMistake": "להיתפס לתשובה “שם הספורט מספיק כדי לדעת כמה אנרגיה הוצאנו” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 22000,
-      "gameLabel": "Final Boss"
+      "gameLabel": "אתגר",
+      "gameBlock": "energy-challenge",
+      "gameTitle": "🔥 אתגר ההוצאה האנרגטית"
     },
     {
       "type": "checkpoint",
@@ -693,7 +743,10 @@
       ],
       "correctIndex": 1,
       "explanation": "שם שיווקי לא אומר כמה אנרגיה יש במוצר. צריך לבדוק את הערכים ואת גודל המנה.",
-      "commonMistake": "להסיק ממילים כמו “Fitness” או “בריאות” שהמוצר בהכרח דל יותר באנרגיה."
+      "commonMistake": "להסיק ממילים כמו “Fitness” או “בריאות” שהמוצר בהכרח דל יותר באנרגיה.",
+      "gameBlock": "portion",
+      "gameTitle": "🍽️ גודל מנה וכמות",
+      "gameLabel": "גודל מנה"
     },
     {
       "id": "qf02",
@@ -713,7 +766,10 @@
       ],
       "correctIndex": 0,
       "explanation": "שמן זית מוסיף אנרגיה למנה. זה לא אומר שהמנה “לא בריאה” — רק שהיא מכילה יותר אנרגיה.",
-      "commonMistake": "להניח שכל סלט מכיל אותה כמות אנרגיה."
+      "commonMistake": "להניח שכל סלט מכיל אותה כמות אנרגיה.",
+      "gameBlock": "portion",
+      "gameTitle": "🍽️ גודל מנה וכמות",
+      "gameLabel": "גודל מנה"
     },
     {
       "id": "qf03",
@@ -733,7 +789,10 @@
       ],
       "correctIndex": 2,
       "explanation": "לחם מלא יכול להציע יותר סיבים ורכיבים תזונתיים, אבל לא בהכרח פחות קלוריות. צריך לבדוק מוצר וכמות.",
-      "commonMistake": "לבלבל בין איכות תזונתית לבין מספר קלוריות."
+      "commonMistake": "לבלבל בין איכות תזונתית לבין מספר קלוריות.",
+      "gameBlock": "portion",
+      "gameTitle": "🍽️ גודל מנה וכמות",
+      "gameLabel": "גודל מנה"
     },
     {
       "id": "qf04",
@@ -753,7 +812,10 @@
       ],
       "correctIndex": 1,
       "explanation": "שם המנה לא מספיק. גודל, רטבים, שמן, גבינות ותוספות יכולים לשנות מאוד את כמות האנרגיה.",
-      "commonMistake": "לשפוט לפי שם המנה בלבד."
+      "commonMistake": "לשפוט לפי שם המנה בלבד.",
+      "gameBlock": "portion",
+      "gameTitle": "🍽️ גודל מנה וכמות",
+      "gameLabel": "גודל מנה"
     },
     {
       "id": "food-section-label",
@@ -780,7 +842,10 @@
       ],
       "correctIndex": 2,
       "explanation": "הנתון ל־100 גרם לא אומר כמה יש בכל האריזה. צריך לדעת את משקל האריזה או המנה.",
-      "commonMistake": "לבלבל בין ערך ל־100 גרם לבין ערך לכל האריזה."
+      "commonMistake": "לבלבל בין ערך ל־100 גרם לבין ערך לכל האריזה.",
+      "gameBlock": "labels",
+      "gameTitle": "🏷️ קוראים את האריזה",
+      "gameLabel": "תוויות"
     },
     {
       "id": "qf06",
@@ -800,7 +865,10 @@
       ],
       "correctIndex": 0,
       "explanation": "מספר המנות באריזה קובע אם הערך למנה מתאר את כל האריזה או רק חלק ממנה.",
-      "commonMistake": "להניח שמנה אחת = כל האריזה."
+      "commonMistake": "להניח שמנה אחת = כל האריזה.",
+      "gameBlock": "labels",
+      "gameTitle": "🏷️ קוראים את האריזה",
+      "gameLabel": "תוויות"
     },
     {
       "id": "qf07",
@@ -820,7 +888,10 @@
       ],
       "correctIndex": 1,
       "explanation": "מוצר יכול להכיל אנרגיה משומן, חלבון, עמילנים או רכיבים אחרים גם אם אינו מכיל סוכר.",
-      "commonMistake": "לבלבל בין “ללא סוכר” לבין “ללא אנרגיה”."
+      "commonMistake": "לבלבל בין “ללא סוכר” לבין “ללא אנרגיה”.",
+      "gameBlock": "labels",
+      "gameTitle": "🏷️ קוראים את האריזה",
+      "gameLabel": "תוויות"
     },
     {
       "id": "food-section-quality",
@@ -847,7 +918,10 @@
       ],
       "correctIndex": 2,
       "explanation": "פחות שומן לא מבטיח בהכרח פחות קלוריות; גם סוכר, עמילנים, חלבון וגודל המנה משפיעים.",
-      "commonMistake": "להשתמש ברכיב אחד כדי להסיק על כל כמות האנרגיה."
+      "commonMistake": "להשתמש ברכיב אחד כדי להסיק על כל כמות האנרגיה.",
+      "gameBlock": "quality",
+      "gameTitle": "🧠 קלוריות ≠ איכות",
+      "gameLabel": "איכות המזון"
     },
     {
       "id": "qf09",
@@ -867,7 +941,10 @@
       ],
       "correctIndex": 0,
       "explanation": "קלוריות מתארות אנרגיה. הן לא מתארות לבדן את הרכב המזון או איכותו.",
-      "commonMistake": "להפוך את מספר הקלוריות לציון בריאות."
+      "commonMistake": "להפוך את מספר הקלוריות לציון בריאות.",
+      "gameBlock": "quality",
+      "gameTitle": "🧠 קלוריות ≠ איכות",
+      "gameLabel": "איכות המזון"
     },
     {
       "id": "qf10",
@@ -887,7 +964,10 @@
       ],
       "correctIndex": 2,
       "explanation": "מזון יכול להכיל יותר אנרגיה ובו־זמנית לספק חלבון, סיבים, ויטמינים, מינרלים ושובע.",
-      "commonMistake": "להניח שפחות קלוריות תמיד אומר יותר בריא."
+      "commonMistake": "להניח שפחות קלוריות תמיד אומר יותר בריא.",
+      "gameBlock": "quality",
+      "gameTitle": "🧠 קלוריות ≠ איכות",
+      "gameLabel": "איכות המזון"
     },
     {
       "type": "section",
@@ -917,7 +997,9 @@
       "ordinalInGroup": 1,
       "commonMistake": "לשכוח שמים משפיעים מאוד על צפיפות האנרגיה.",
       "durationMs": 10000,
-      "gameLabel": "דו־קרב"
+      "gameLabel": "חימום",
+      "gameBlock": "density-warmup",
+      "gameTitle": "🍬 מה יותר קלורי?"
     },
     {
       "type": "question",
@@ -939,7 +1021,9 @@
       "ordinalInGroup": 2,
       "commonMistake": "להיתפס לתשובה “100 גרם אבטיח” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 10000,
-      "gameLabel": "דו־קרב"
+      "gameLabel": "חימום",
+      "gameBlock": "density-warmup",
+      "gameTitle": "🍬 מה יותר קלורי?"
     },
     {
       "type": "question",
@@ -961,7 +1045,9 @@
       "ordinalInGroup": 3,
       "commonMistake": "לחשוב שכל ירק או פרי דומה מבחינת צפיפות אנרגטית.",
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "חימום",
+      "gameBlock": "density-warmup",
+      "gameTitle": "🍬 מה יותר קלורי?"
     },
     {
       "type": "question",
@@ -983,7 +1069,9 @@
       "ordinalInGroup": 4,
       "commonMistake": "להעריך לפי נפח בלבד.",
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "חימום",
+      "gameBlock": "density-warmup",
+      "gameTitle": "🍬 מה יותר קלורי?"
     },
     {
       "type": "question",
@@ -1006,7 +1094,9 @@
       "ordinalInGroup": 5,
       "commonMistake": "להתייחס רק למזון הבסיסי ולהתעלם מתוספות.",
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "חימום",
+      "gameBlock": "density-warmup",
+      "gameTitle": "🍬 מה יותר קלורי?"
     },
     {
       "type": "question",
@@ -1029,7 +1119,9 @@
       "ordinalInGroup": 6,
       "commonMistake": "להיתפס לתשובה “אגוזים” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 14000,
-      "gameLabel": "מידע חסר"
+      "gameLabel": "חשיבה",
+      "gameBlock": "density-thinking",
+      "gameTitle": "🧠 צפיפות אנרגטית — חשיבה"
     },
     {
       "type": "question",
@@ -1051,7 +1143,9 @@
       "ordinalInGroup": 7,
       "commonMistake": "להניח שמכיוון ששניהם מתפוח אדמה, צפיפות האנרגיה דומה.",
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "חשיבה",
+      "gameBlock": "density-thinking",
+      "gameTitle": "🧠 צפיפות אנרגטית — חשיבה"
     },
     {
       "type": "question",
@@ -1073,7 +1167,9 @@
       "ordinalInGroup": 8,
       "commonMistake": "לחשוב שמשקה תמיד “קל” יותר ממזון מוצק.",
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "חשיבה",
+      "gameBlock": "density-thinking",
+      "gameTitle": "🧠 צפיפות אנרגטית — חשיבה"
     },
     {
       "type": "question",
@@ -1095,7 +1191,9 @@
       "ordinalInGroup": 9,
       "commonMistake": "לחשוב שכל משקאות הקפה דומים מבחינת אנרגיה.",
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "אתגר",
+      "gameBlock": "density-challenge",
+      "gameTitle": "🔥 צפיפות אנרגטית — אתגר"
     },
     {
       "type": "question",
@@ -1117,7 +1215,9 @@
       "ordinalInGroup": 10,
       "commonMistake": "להתעלם מהשפעת כמות השומן על צפיפות האנרגיה.",
       "durationMs": 10000,
-      "gameLabel": "דו־קרב"
+      "gameLabel": "חשיבה",
+      "gameBlock": "density-thinking",
+      "gameTitle": "🧠 צפיפות אנרגטית — חשיבה"
     },
     {
       "type": "question",
@@ -1151,7 +1251,9 @@
         "durationSec": 20
       },
       "durationMs": 10000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "חשיבה",
+      "gameBlock": "density-thinking",
+      "gameTitle": "🧠 צפיפות אנרגטית — חשיבה"
     },
     {
       "type": "question",
@@ -1173,7 +1275,9 @@
       "ordinalInGroup": 12,
       "commonMistake": "להיתפס לתשובה “אורז מבושל” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 10000,
-      "gameLabel": "דו־קרב"
+      "gameLabel": "אתגר",
+      "gameBlock": "density-challenge",
+      "gameTitle": "🔥 צפיפות אנרגטית — אתגר"
     },
     {
       "type": "question",
@@ -1195,7 +1299,9 @@
       "ordinalInGroup": 13,
       "commonMistake": "להיתפס לתשובה “בננה” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 10000,
-      "gameLabel": "דו־קרב"
+      "gameLabel": "אתגר",
+      "gameBlock": "density-challenge",
+      "gameTitle": "🔥 צפיפות אנרגטית — אתגר"
     },
     {
       "type": "question",
@@ -1218,7 +1324,9 @@
       "ordinalInGroup": 14,
       "commonMistake": "לקרוא את הערך למנה בלי להתאים אותו לכמות שאכלנו.",
       "durationMs": 20000,
-      "gameLabel": "בחירה מהירה"
+      "gameLabel": "אתגר",
+      "gameBlock": "density-challenge",
+      "gameTitle": "🔥 צפיפות אנרגטית — אתגר"
     },
     {
       "type": "question",
@@ -1241,7 +1349,9 @@
       "ordinalInGroup": 15,
       "commonMistake": "להיתפס לתשובה “ממתקים תמיד מכילים יותר קלוריות מכל אוכל רגיל” בלי לבדוק את כל המידע בשאלה.",
       "durationMs": 22000,
-      "gameLabel": "Final Boss"
+      "gameLabel": "אתגר",
+      "gameBlock": "density-challenge",
+      "gameTitle": "🔥 צפיפות אנרגטית — אתגר"
     },
     {
       "type": "checkpoint",
@@ -1277,7 +1387,10 @@
       "durationMs": 8000,
       "durationSec": 8,
       "weight": 1,
-      "commonMistake": "לחשוב ש“טבעי” ו“דל קלוריות” הם אותו דבר."
+      "commonMistake": "לחשוב ש“טבעי” ו“דל קלוריות” הם אותו דבר.",
+      "gameBlock": "myths-a",
+      "gameTitle": "💥 מיתוס או דיוק? — סבב 1",
+      "gameLabel": "מיתוסים"
     },
     {
       "type": "question",
@@ -1297,7 +1410,10 @@
       "durationMs": 8000,
       "durationSec": 8,
       "weight": 1,
-      "commonMistake": "להסתמך על כלל מוחלט במקום לבדוק כמות, הרכב והקשר."
+      "commonMistake": "להסתמך על כלל מוחלט במקום לבדוק כמות, הרכב והקשר.",
+      "gameBlock": "myths-a",
+      "gameTitle": "💥 מיתוס או דיוק? — סבב 1",
+      "gameLabel": "מיתוסים"
     },
     {
       "type": "question",
@@ -1317,7 +1433,10 @@
       "durationMs": 8000,
       "durationSec": 8,
       "weight": 1,
-      "commonMistake": "להסתמך על כלל מוחלט במקום לבדוק כמות, הרכב והקשר."
+      "commonMistake": "להסתמך על כלל מוחלט במקום לבדוק כמות, הרכב והקשר.",
+      "gameBlock": "myths-a",
+      "gameTitle": "💥 מיתוס או דיוק? — סבב 1",
+      "gameLabel": "מיתוסים"
     },
     {
       "type": "question",
@@ -1337,7 +1456,10 @@
       "durationMs": 8000,
       "durationSec": 8,
       "weight": 1,
-      "commonMistake": "להסתמך על כלל מוחלט במקום לבדוק כמות, הרכב והקשר."
+      "commonMistake": "להסתמך על כלל מוחלט במקום לבדוק כמות, הרכב והקשר.",
+      "gameBlock": "myths-b",
+      "gameTitle": "💥 מיתוס או דיוק? — סבב 2",
+      "gameLabel": "מיתוסים"
     },
     {
       "type": "question",
@@ -1357,7 +1479,10 @@
       "durationMs": 8000,
       "durationSec": 8,
       "weight": 1,
-      "commonMistake": "להסתמך על כלל מוחלט במקום לבדוק כמות, הרכב והקשר."
+      "commonMistake": "להסתמך על כלל מוחלט במקום לבדוק כמות, הרכב והקשר.",
+      "gameBlock": "myths-b",
+      "gameTitle": "💥 מיתוס או דיוק? — סבב 2",
+      "gameLabel": "מיתוסים"
     },
     {
       "type": "question",
@@ -1377,7 +1502,10 @@
       "durationMs": 8000,
       "durationSec": 8,
       "weight": 1,
-      "commonMistake": "להסתמך על כלל מוחלט במקום לבדוק כמות, הרכב והקשר."
+      "commonMistake": "להסתמך על כלל מוחלט במקום לבדוק כמות, הרכב והקשר.",
+      "gameBlock": "myths-b",
+      "gameTitle": "💥 מיתוס או דיוק? — סבב 2",
+      "gameLabel": "מיתוסים"
     },
     {
       "type": "teacher_prompt",
@@ -1490,7 +1618,9 @@
       },
       "durationMs": 22000,
       "gameLabel": "Final Boss",
-      "multiplier": 1
+      "multiplier": 1,
+      "gameBlock": "final-boss",
+      "gameTitle": "👑 Final Boss"
     },
     {
       "id": "fb2",
@@ -1513,7 +1643,9 @@
       "commonMistake": "להפוך את מספר הקלוריות לציון בריאות.",
       "durationMs": 22000,
       "gameLabel": "Final Boss",
-      "multiplier": 1
+      "multiplier": 1,
+      "gameBlock": "final-boss",
+      "gameTitle": "👑 Final Boss"
     },
     {
       "id": "fb3",
@@ -1536,7 +1668,9 @@
       "commonMistake": "לקרוא את המספר הגדול בתווית בלי לבדוק למה הוא מתייחס.",
       "durationMs": 22000,
       "gameLabel": "Final Boss",
-      "multiplier": 1
+      "multiplier": 1,
+      "gameBlock": "final-boss",
+      "gameTitle": "👑 Final Boss"
     },
     {
       "id": "fb4",
@@ -1559,7 +1693,9 @@
       "commonMistake": "לצמצם את מאזן האנרגיה רק לאימון.",
       "durationMs": 22000,
       "gameLabel": "Final Boss",
-      "multiplier": 2
+      "multiplier": 2,
+      "gameBlock": "final-boss",
+      "gameTitle": "👑 Final Boss"
     },
     {
       "type": "summary",
@@ -1586,22 +1722,23 @@
       1,
       2,
       4,
+      7,
       8,
-      13,
+      12,
       29,
+      30,
+      31,
       32,
-      33,
+      34,
       36,
-      37,
-      38,
       45,
+      46,
       47,
-      51,
-      56,
-      62,
-      63,
+      48,
+      49,
       77,
       79,
+      80,
       82
     ],
     "30": [
@@ -1612,31 +1749,29 @@
       6,
       7,
       8,
+      10,
       12,
-      13,
       29,
       30,
+      31,
       32,
-      34,
       33,
+      34,
+      35,
       36,
       37,
       38,
       39,
       40,
-      41,
-      42,
       45,
+      46,
       47,
-      50,
-      51,
-      56,
-      62,
-      63,
-      68,
-      76,
+      48,
+      49,
       77,
+      78,
       79,
+      80,
       82
     ],
     "45": [
@@ -1650,14 +1785,15 @@
       10,
       12,
       13,
+      14,
       15,
-      18,
+      16,
       29,
       30,
       31,
       32,
-      34,
       33,
+      34,
       35,
       36,
       37,
@@ -1672,21 +1808,17 @@
       46,
       47,
       48,
-      50,
+      49,
       51,
       52,
-      53,
       56,
-      57,
       62,
       63,
       64,
-      68,
-      69,
-      70,
-      76,
       77,
+      78,
       79,
+      80,
       82
     ],
     "90": [
@@ -1712,8 +1844,8 @@
       30,
       31,
       32,
-      34,
       33,
+      34,
       35,
       36,
       37,
@@ -1731,11 +1863,11 @@
       49,
       50,
       51,
-      56,
       52,
       53,
-      55,
       54,
+      55,
+      56,
       57,
       58,
       59,
