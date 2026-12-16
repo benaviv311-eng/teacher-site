@@ -13,7 +13,7 @@ const qById=Object.fromEntries(sourceBank.questions.map(q=>[q.id,q]));
 test('game contains 27 distinct teacher-scored questions in four source-aligned rounds',()=>{
  assert.equal(game.screens.length,27);
  assert.equal(new Set(game.screens.map(s=>s.question.id)).size,27);
- assert.deepEqual(game.topics.map(t=>t.questionCount),[7,8,6,6]);
+ assert.equal(Array.from(game.topics, t=>t.questionCount).join(','),'7,8,6,6');
  for(const s of game.screens){
   assert.equal(s.kind,'quiz');
   assert.ok([1,2,3,4].includes(s.topic));
