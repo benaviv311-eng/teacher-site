@@ -79,8 +79,12 @@ test('replay, reconnect score restore and deadline grace are protected',()=>{
   assert.match(student,/me\?\.stageScore \?\? myStageScore/);
 });
 
-test('90-minute route retains 28 scored questions',()=>{
+test('nutrition routes use expanded scored question bank',()=>{
   const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
   const L=context.window.NutritionLesson1,p=L.paths[90]||L.paths['90'];
-  assert.equal(p.filter(i=>L.stages[i].type==='question').length,28);
+  assert.equal(L.stages.filter(s=>s.type==='question').length,60);
+  assert.equal(p.filter(i=>L.stages[i].type==='question').length,50);
+  assert.equal((L.paths[45]||L.paths['45']).filter(i=>L.stages[i].type==='question').length,32);
+  assert.equal((L.paths[30]||L.paths['30']).filter(i=>L.stages[i].type==='question').length,20);
+  assert.equal((L.paths[20]||L.paths['20']).filter(i=>L.stages[i].type==='question').length,12);
 });
