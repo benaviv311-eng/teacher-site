@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102939">
+<meta name="description" content="שיעור מצוינות וספורט להיום: 50 דקות, מסכי תלמיד ומורה, טיימרים למשחקים וחשיפת תשובות בשליטת המורה.">
+<title>השיעור של היום | מצוינות, אימון וכישלון | בית אור</title>
+<style>
+:root{--ink:#eaf6fb;--muted:#a8c3cd;--teal:#54e7c1;--gold:#f6d48d;--blue:#142d45;--panel:#0c2030;--border:#315366;--pink:#fecbc2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(circle at top left,#1a5370,transparent 50%),linear-gradient(135deg,#091b2a,#102e43);font-family:Arial,"Segoe UI",sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}
+button:focus-visible,a:focus-visible{outline:3px solid #ffd678;outline-offset:3px}.hidden{display:none!important}
+.shell{max-width:1500px;margin:auto;padding:18px 23px 30px}
+.top{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:13px}
+.brand{display:flex;gap:12px;align-items:center}.brand .sun{width:46px;height:46px;border-radius:15px;background:#d4fff0;color:#095e57;display:grid;place-items:center;font-size:23px}
+.brand strong{font-size:19px}.brand small{display:block;color:var(--muted);font-size:12px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.top-actions a{text-decoration:none;color:var(--ink);font-size:13px;border:1px solid var(--border);padding:7px 10px;border-radius:10px}
+.pill{display:inline-block;border:1px solid #6daab9;border-radius:99px;padding:5px 12px;font-weight:800;color:#c0f7e8;font-size:12px}
+.progress{height:7px;background:#2d4b5a;border-radius:50px;margin:17px 0 10px;overflow:hidden}.progress div{background:linear-gradient(90deg,#3fbaa9,#9bf7ce);height:100%;width:0;transition:width .2s}
+.meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--muted);margin-bottom:12px}.meta strong{color:var(--teal)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}.stage.with-notes{grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr)}
+.slide{min-height:550px;border-radius:22px;border:1px solid #558295;background:linear-gradient(155deg,#17384f,#0d2434);box-shadow:0 12px 45px #0004;padding:clamp(20px,3.5vw,50px);display:flex;flex-direction:column}
+.overline{font-size:14px;color:var(--teal);font-weight:950;letter-spacing:.5px}
+.slide h1{font-size:clamp(28px,4.1vw,55px);font-weight:950;line-height:1.22;letter-spacing:-.5px;margin:10px 0 25px}
+.copy{font-size:clamp(19px,2.2vw,30px);line-height:1.67;max-width:1000px}.copy h1,.copy h2{font-size:clamp(25px,3.1vw,41px);margin:0 0 17px;line-height:1.3}.copy h3{font-size:27px;margin:0 0 15px}.copy p{margin:0 0 14px}.copy strong{color:#97fae1}.copy em{color:#fbe3b2}
+.quiz{margin-top:8px}.qhead{font-size:clamp(22px,2.5vw,34px);font-weight:900;line-height:1.35;margin:0 0 19px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice{position:relative;display:flex;align-items:center;gap:12px;min-height:72px;width:100%;border:2px solid #598499;background:#20435a;color:#fff;border-radius:15px;padding:14px 17px;text-align:right;font-size:clamp(16px,1.6vw,22px);font-weight:750;line-height:1.45}
+.choice:hover:not(:disabled){background:#28566c}.choice .letter{display:grid;place-items:center;min-width:38px;height:38px;border-radius:10px;background:#ffffff21;font-weight:900}
+.choice.selected{border-color:#e9c67d;background:#584c3a}.choice.correct{background:#13584d;border-color:#58e5a3}.choice.incorrect{opacity:.6}.choice.correct:after{content:"✓";position:absolute;top:8px;left:10px;font-weight:950;color:#c0ffe5}
+.quiz-headline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.type-chip{border:1px solid #8abfbd;color:#c9fff0;padding:5px 12px;border-radius:9px;font-size:13px;font-weight:850}
+.timer{font-weight:950;font-size:clamp(30px,4vw,49px);color:var(--gold);font-variant-numeric:tabular-nums}.timer.expired{color:#ff8a85}
+.quiz-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.action{border-radius:12px;border:1px solid #72b0b6;padding:11px 19px;background:#1d5565;color:#fff;font-weight:900;font-size:15px;min-height:46px}
+.action:hover:not(:disabled){background:#2b6b76}.action.primary{background:#7bf2ca;border-color:#7bf2ca;color:#063b34}.action.primary:hover:not(:disabled){background:#baffdf}.action.warn{border-color:#e7b46e;background:#715738;color:#fff}
+.reveal{margin-top:17px;padding:17px 21px;border-radius:15px;background:#163e39;border:1px solid #53bd9b;font-size:17px;line-height:1.65}
+.reveal strong{color:#a6ffdb}.reveal p{margin:8px 0}.reveal .sub{font-size:14px;color:#d1ebdd}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:13px}.pairside{display:grid;gap:9px}.pairside div{background:#22495a;border:1px solid #668ca0;border-radius:11px;padding:12px;font-size:17px;min-height:53px}.pairside h3{font-size:14px;color:#b9e3e8;margin:0 0 5px}
+.mini{font-size:14px;color:#b8d5db;margin-top:11px;line-height:1.6}
+.notes{border:1px solid #48818b;border-radius:22px;background:linear-gradient(145deg,#143f47,#102b37);padding:22px;align-self:start;max-height:76vh;overflow:auto}
+.notes h2{font-size:23px;color:#bbffde;margin:5px 0 14px}.notes p{white-space:pre-line;line-height:1.9;font-size:15px;color:#ecf9fa;margin:0}
+.notes .hint{font-size:12px;color:#bbd2d5;margin-top:15px;border-top:1px solid var(--border);padding-top:12px}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.nav{border:1px solid #638e9a;border-radius:12px;padding:12px 18px;background:#23556b;color:#fff;font-weight:900;min-height:47px}.nav.next{background:#7eecca;border-color:#7eecca;color:#093b3a}.nav:hover:not(:disabled){filter:brightness(1.1)}
+.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.status{font-size:13px;color:#c2d9dc}
+.plan{font-size:12px;color:#e1c994;padding:10px 14px;border:1px solid #7d6c4c;background:#302f2b;border-radius:13px;margin-top:15px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:1100px){.stage.with-notes{grid-template-columns:1fr}.notes{max-height:none}}
+@media(max-width:760px){.shell{padding:12px 11px 20px}.slide{min-height:430px;padding:21px}.choices{grid-template-columns:1fr}.choice{min-height:58px}.top-actions a{display:none}.footer{gap:9px}}
+@media print{body{color:#000;background:#fff}.top,.footer,.plan,.quiz-controls,.progress{display:none}.stage,.stage.with-notes{display:block}.slide,.notes{background:white;color:#111;border:0;box-shadow:none;min-height:0}.copy,.notes p{color:#111}.copy strong,.notes h2{color:#111}}
+</style></head>
+<body><div class="shell">
+ <header class="top">
+  <div class="brand"><div class="sun">★</div><div><strong>מעבדת המצוינות · השיעור של היום</strong><small>יום רביעי · 16.12.2026 · בית אור · 50 דקות</small></div></div>
+  <div class="top-actions"><span class="pill">3 פרקים · 9 משחקים</span><a href="sports-excellence-course.html?view=teacher">כל 17 הפרקים</a><a href="sports-excellence.html">ספריית המקצוע</a></div>
+ </header>
+ <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
+ <div class="meta"><span id="counter"></span><span id="stageText"></span><div class="flex"><span id="clockLabel">שעון שיעור: 00:00</span><button class="action" id="classClockBtn" type="button">הפעל שעון שיעור</button><button class="action" id="teacherToggle" type="button" aria-pressed="false">הצג הנחיות מורה</button></div></div>
+ <main class="stage" id="stage">
+  <section class="slide" aria-live="polite">
+    <div class="overline" id="overline"></div>
+    <h1 id="title"></h1>
+    <div id="copy" class="copy"></div>
+    <div id="quizContainer" class="quiz hidden">
+      <div class="quiz-headline"><span class="type-chip" id="questionType"></span><span class="timer" id="quizTimer">00</span></div>
+      <div class="qhead" id="question"></div><div id="answerUI"></div>
+      <div class="quiz-controls"><button class="action" id="timerBtn" type="button">התחל טיימר</button><button class="action primary" id="revealBtn" type="button">חשוף תשובה והסבר</button><span class="status" id="timerStatus" role="status"></span></div>
+      <div id="revealBox" class="reveal hidden"></div>
+    </div>
+  </section>
+  <aside class="notes hidden" id="teacherNotes"><h2>הנחיות למורה</h2><p id="teacherScript"></p><div class="hint">הנחיות אלו מוצגות באותו דפדפן; אם המחשב מחובר למקרן, הסתירו אותן לפני ההקרנה.</div></aside>
+ </main>
+ <div class="footer"><button class="nav" id="prevBtn" type="button">→ הקודם</button><div class="flex"><span class="status" id="position"></span><button class="action warn" id="jumpReview" type="button">מעבר לחידון הסיום</button></div><button class="nav next" id="nextBtn" type="button">הבא ←</button></div>
+ <div class="plan">השיעור פועל במחשב המורה בלבד. הטיימר, השאלות וחשיפת התשובות ניתנים להפעלה בהקרנה; אין קוד חדר או סנכרון תשובות מהטלפונים של התלמידים. אפשר לענות בקבוצות, בהרמת אצבעות או בעל פה.</div>
+</div>
+<script src="sports-excellence-today-data.js"></script>
+<script>
+(function(){
+"use strict";
+var data=window.EXCELLENCE_TODAY_LESSON;
+var slides=data&&data.screens||[];
+var $=id=>document.getElementById(id);
+var ix=0,showTeacher=false,timerHandle=null,questionRemaining=0,classHandle=null,classElapsed=0,started=false,chosen={},revealed={},timerExpired={};
+var labels={true_false:"נכון או לא נכון",single_choice:"שאלה אמריקאית",best_two:"שתי תשובות",matching:"התאמת זוגות",spot_error:"מצא את הטעות",decision:"דילמה לדיון",fill_blank:"השלמת משפט",timeline:"סדר אירועים"};
+var alphabet=["א","ב","ג","ד","ה","ו"];
+function escapeHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function rich(s){return escapeHtml(s).replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>")}
+function md(s){
+ var out=[],buf=[];
+ function flush(){if(buf.length){out.push("<p>"+rich(buf.join(" "))+"</p>");buf=[]}}
+ String(s||"").split(/\r?\n/).forEach(function(row){var t=row.trim();if(!t){flush();return}
+ var heading=t.match(/^(#{1,3})\s+(.+)$/);if(heading){flush();out.push("<h"+Math.min(3,heading[1].length)+">"+rich(heading[2])+"</h"+Math.min(3,heading[1].length)+">");return}
+ var list=t.match(/^(\d+)[.)]\s+(.+)$/);if(list){flush();out.push("<p>"+list[1]+". "+rich(list[2])+"</p>");return}
+ buf.push(t.replace(/\s{2}$/, ""))});flush();return out.join("");
+}
+function stopQuestion(){if(timerHandle){clearInterval(timerHandle);timerHandle=null}}
+function formatTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function typeText(q){return labels[q.type]||q.type}
+function getIndexById(id){return slides.findIndex(s=>s.question&&s.question.id===id)}
+function rightAnswer(q){
+ if(q.type==="decision")return "זו דילמה לדיון. אין תשובה אחת נכונה ואין ניקוד.";
+ if(q.type==="matching")return q.pairs.map(p=>p.left+" ← "+p.right).join(" · ");
+ if(q.type==="timeline")return q.answer.map(id=>q.items.find(x=>x.id===id)?.text||id).join(" ← ");
+ if(q.type==="spot_error")return "הטעות: "+q.parts[q.answer]+". התיקון: "+q.correction;
+ if(Array.isArray(q.answer))return q.answer.map(n=>q.choices[n]).join(" וגם ");
+ return q.choices[q.answer]||"";
+}
+function correctChoice(q,j){if(q.type==="decision"||q.type==="matching")return false;if(Array.isArray(q.answer))return q.answer.includes(j);return q.answer===j}
+function renderQuestion(q){
+ $("quizContainer").classList.remove("hidden");
+ $("questionType").textContent=typeText(q)+" · "+q.timeSeconds+" שניות";
+ $("question").textContent=q.prompt;
+ $("quizTimer").textContent=String(questionRemaining||q.timeSeconds).padStart(2,"0");
+ $("quizTimer").classList.toggle("expired",!!timerExpired[ix]);
+ $("timerBtn").disabled=!!revealed[ix]||!!timerHandle;
+ $("timerBtn").textContent=timerHandle?"הטיימר פועל...":timerExpired[ix]?"הזמן הסתיים":"התחל טיימר";
+ $("revealBtn").disabled=!!revealed[ix];
+ $("timerStatus").textContent=timerExpired[ix]?"הזמן נגמר — חשפו את ההסבר":revealed[ix]?"התשובה נחשפה":timerHandle?"הזמן רץ":"התלמידים עונים בעל פה או בקבוצות";
+ var isReveal=!!revealed[ix];
+ var ui=$("answerUI");
+ if(q.type==="matching"){
+  var left=q.pairs.map((p,i)=>'<div>'+alphabet[i]+". "+escapeHtml(p.left)+"</div>").join("");
+  var order=q.pairs.slice().reverse();
+  var right=order.map((p,i)=>'<div>'+String(i+1)+". "+escapeHtml(p.right)+"</div>").join("");
+  ui.innerHTML='<div class="pairs"><div class="pairside"><h3>מושגים</h3>'+left+'</div><div class="pairside"><h3>פירושים — התאימו בעל פה</h3>'+right+"</div></div>";
+ }else if(q.type==="timeline"){
+  ui.innerHTML='<div class="choices">'+q.items.map((p,i)=>'<div class="choice"><span class="letter">'+alphabet[i]+"</span>"+escapeHtml(p.text)+"</div>").join("")+"</div>";
+ }else{
+  var choices=q.parts||q.choices||[];
+  ui.innerHTML='<div class="choices">'+choices.map((v,j)=>{
+   var selected=Array.isArray(chosen[ix])?chosen[ix].includes(j):chosen[ix]===j;
+   var cls="choice"+(selected?" selected":"")+(isReveal&&correctChoice(q,j)?" correct":"")+(isReveal&&q.type!=="decision"&&!correctChoice(q,j)?" incorrect":"");
+   return '<button type="button" class="'+cls+'" data-choice="'+j+'" aria-pressed="'+selected+'" '+(isReveal?"disabled":"")+'><span class="letter">'+alphabet[j]+"</span><span>"+escapeHtml(v)+"</span></button>";
+  }).join("")+"</div>";
+ }
+ $("revealBox").classList.toggle("hidden",!isReveal);
+ if(isReveal){
+  $("revealBox").innerHTML="<strong>"+(q.type==="decision"?"לדיון":"התשובה וההסבר")+"</strong><p>"+escapeHtml(rightAnswer(q))+"</p><p>"+escapeHtml(q.explanation)+"</p>"+(q.type==="decision"?'<div class="sub">בהצבעה ערכית לא מכריעים לפי רוב ולא מעניקים ניקוד על דעה.</div>':"");
+ }
+}
+function render(){
+ stopQuestion();if(ix<0)ix=0;if(ix>=slides.length)ix=slides.length-1;
+ var s=slides[ix];
+ $("overline").textContent=s.stage+" · "+(s.kind==="quiz"?"משחק "+s.question.id:"הסבר ושיח");
+ $("title").textContent=s.title;
+ $("copy").innerHTML=md(s.student||"");
+ $("copy").classList.toggle("hidden",s.kind==="quiz"&&!(s.student||"").trim());
+ $("teacherScript").textContent=s.teacher||"";
+ $("quizContainer").classList.toggle("hidden",s.kind!=="quiz");
+ if(s.kind==="quiz")renderQuestion(s.question);
+ $("progressFill").style.width=((ix+1)/slides.length*100)+"%";
+ $("counter").textContent="מסך "+(ix+1)+" מתוך "+slides.length;
+ $("stageText").innerHTML="שלב מומלץ: <strong>דקה "+s.targetMinute+" מתוך 50</strong>";
+ $("position").textContent=(ix+1)+"/"+slides.length;
+ $("prevBtn").disabled=ix===0;$("nextBtn").disabled=ix===slides.length-1;
+ $("teacherNotes").classList.toggle("hidden",!showTeacher);
+ $("stage").classList.toggle("with-notes",showTeacher);
+ $("teacherToggle").textContent=showTeacher?"הסתר הנחיות מורה":"הצג הנחיות מורה";
+ $("teacherToggle").setAttribute("aria-pressed",String(showTeacher));
+ var u=new URL(window.location.href);u.searchParams.set("slide",String(ix+1));window.history.replaceState(null,"",u.toString());
+}
+function move(d){stopQuestion();ix=Math.max(0,Math.min(slides.length-1,ix+d));questionRemaining=0;render();window.scrollTo({top:0,behavior:"smooth"})}
+function initClock(){if(started)return;started=true;classHandle=setInterval(function(){classElapsed++;$("clockLabel").textContent="שעון שיעור: "+formatTime(classElapsed)},1000);$("classClockBtn").textContent="עצור שעון"}
+$("classClockBtn").onclick=function(){if(!started){initClock();return}if(classHandle){clearInterval(classHandle);classHandle=null;$("classClockBtn").textContent="המשך שעון"}else{classHandle=setInterval(function(){classElapsed++;$("clockLabel").textContent="שעון שיעור: "+formatTime(classElapsed)},1000);$("classClockBtn").textContent="עצור שעון"}};
+$("teacherToggle").onclick=function(){showTeacher=!showTeacher;render()};
+$("prevBtn").onclick=function(){move(-1)};$("nextBtn").onclick=function(){move(1)};
+$("jumpReview").onclick=function(){var k=slides.findIndex(s=>s.stage==="חידון סיכום");if(k>=0){ix=k;questionRemaining=0;render()}};
+$("answerUI").addEventListener("click",function(e){
+ var btn=e.target.closest("[data-choice]");if(!btn||revealed[ix])return;
+ var q=slides[ix]?.question;if(!q)return;
+ var j=Number(btn.dataset.choice);
+ if(q.type==="best_two"){
+  var arr=Array.isArray(chosen[ix])?chosen[ix]:[];
+  if(arr.includes(j))arr=arr.filter(i=>i!==j);else if(arr.length<2)arr=[...arr,j];
+  chosen[ix]=arr;
+ }else chosen[ix]=j;
+ renderQuestion(q);
+});
+$("timerBtn").onclick=function(){
+ const q=slides[ix]?.question;if(!q||timerHandle||revealed[ix])return;
+ questionRemaining=q.timeSeconds;timerExpired[ix]=false;
+ if(!started)initClock();
+ timerHandle=setInterval(function(){
+  if(questionRemaining>0)questionRemaining--;
+  $("quizTimer").textContent=String(questionRemaining).padStart(2,"0");
+  if(questionRemaining<=0){stopQuestion();timerExpired[ix]=true;renderQuestion(q)}
+ },1000);
+ renderQuestion(q);
+};
+$("revealBtn").onclick=function(){
+ const q=slides[ix]?.question;if(!q||revealed[ix])return;
+ stopQuestion();revealed[ix]=true;renderQuestion(q);
+};
+document.addEventListener("keydown",function(e){
+ if(["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName))return;
+ if(e.key==="ArrowLeft")move(1);
+ if(e.key==="ArrowRight")move(-1);
+ if(e.key.toLowerCase()==="m"){showTeacher=!showTeacher;render()}
+});
+var start=new URLSearchParams(window.location.search);var a=Number(start.get("slide")||1);if(Number.isInteger(a)&&a>=1&&a<=slides.length)ix=a-1;
+if(slides.length!==29){document.body.insertAdjacentHTML("afterbegin","<p role='alert'>שגיאה בטעינת נתוני השיעור</p>");return}
+render();
+window.EXCELLENCE_TODAY_VIEWER={getSlide:()=>ix+1,getCount:()=>slides.length,move:move,goTo:function(n){ix=n-1;render()},getRevealed:()=>Object.keys(revealed).filter(x=>revealed[x]).length};
+})();
+</script>
+</body></html>
