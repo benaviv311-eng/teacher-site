@@ -127,3 +127,13 @@ test('authored game blocks stay compact and use per-question timers',()=>{
   assert.match(teacher,/remain\/durationMs/);
   assert.match(student,/הזמנים מוגדרים מראש/);
 });
+
+
+test('teacher game start button shows block overview',()=>{
+  assert.match(teacher,/game-start-btn/);
+  assert.match(teacher,/function gameOverview\(\)/);
+  assert.match(teacher,/שאלות במשחק הזה/);
+  assert.match(teacher,/מספר המשחק במסלול/);
+  assert.match(teacher,/אחרי המשחק יישארו/);
+  assert.match(teacher,/▶ התחל משחק/);
+});
