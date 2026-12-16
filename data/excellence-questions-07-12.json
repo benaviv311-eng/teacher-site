@@ -1,0 +1,767 @@
+{
+  "version": "draft-2026-12-16",
+  "kind": "question-bank-part",
+  "chapters": "07-12",
+  "status": "pending-teacher-review",
+  "questions": [
+    {
+      "id": "EX07-01",
+      "chapter": 7,
+      "sequence": 1,
+      "placement": "lesson_first",
+      "type": "single_choice",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "על סמך צילום של גוגינס רץ במרוץ, מה אפשר להסיק בוודאות על ילדותו?",
+      "explanation": "צילום של הישג בבגרות אינו מלמד באופן ודאי על ילדות, בית או תחושת שייכות.",
+      "sourceDoc": "docs/excellence-lab-chapter-07.md",
+      "choices": [
+        "הוא גדל במשפחה עשירה",
+        "הוא תמיד הרגיש בטוח",
+        "הוא התאמן כל יום מגיל ארבע",
+        "אי אפשר להסיק על הילדות מתוך הצילום בלבד"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "EX07-02",
+      "chapter": 7,
+      "sequence": 2,
+      "placement": "lesson_second",
+      "type": "timeline",
+      "timeSeconds": 45,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "סדרו את אירועי חייו של גוגינס לפי העדות שקראנו.",
+      "explanation": "גוגינס תיאר עבודה ב־Skateland בילדותו, מעבר לאינדיאנה, שירות בחיל האוויר ובהמשך צפייה בסרט.",
+      "sourceDoc": "docs/excellence-lab-chapter-07.md",
+      "items": [
+        {
+          "id": "c",
+          "text": "שירות בחיל האוויר"
+        },
+        {
+          "id": "a",
+          "text": "עבודה בילדות במתחם Skateland"
+        },
+        {
+          "id": "d",
+          "text": "צפייה בסרט על הכשרת Navy SEAL"
+        },
+        {
+          "id": "b",
+          "text": "מעבר עם אמו לאינדיאנה"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "EX07-03",
+      "chapter": 7,
+      "sequence": 3,
+      "placement": "review",
+      "type": "true_false",
+      "timeSeconds": 15,
+      "scored": true,
+      "difficulty": 1,
+      "prompt": "לפי עדותו של גוגינס, עבודתו בילדות במתחם ההחלקה התנהלה לעיתים עד שעות מאוחרות ופגעה בשינה.",
+      "explanation": "זהו חלק מסיפור חייו כפי שהוא מספר אותו. הדיון החינוכי מתייחס לצורך של ילדים בשינה ובביטחון.",
+      "sourceDoc": "docs/excellence-lab-chapter-07.md",
+      "choices": [
+        "נכון",
+        "לא נכון"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "EX07-04",
+      "chapter": 7,
+      "sequence": 4,
+      "placement": "review",
+      "type": "matching",
+      "timeSeconds": 50,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "התאימו בין מושג לבין הדרך הנכונה להתייחס למקור.",
+      "explanation": "הפרדה בין סוגי המקורות מונעת הצגת השערות כעובדות.",
+      "sourceDoc": "docs/excellence-lab-chapter-07.md",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "עדות אישית",
+          "right": "מה האדם מספר על חוויותיו"
+        },
+        {
+          "id": "b",
+          "left": "תיעוד חיצוני",
+          "right": "ראיה שמגיעה ממקור נוסף"
+        },
+        {
+          "id": "c",
+          "left": "השערה",
+          "right": "מסקנה שעדיין דורשת בדיקה"
+        },
+        {
+          "id": "d",
+          "left": "פרשנות חינוכית",
+          "right": "משמעות שמציעים ללמידה בכיתה"
+        }
+      ],
+      "answer": {
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d"
+      }
+    },
+    {
+      "id": "EX07-05",
+      "chapter": 7,
+      "sequence": 5,
+      "placement": "review",
+      "type": "decision",
+      "timeSeconds": 45,
+      "scored": false,
+      "difficulty": 3,
+      "prompt": "מאמן פוגש שחקן חדש ששותק ומתקשה להשתתף. כיצד אפשר לסייע?",
+      "explanation": "אין לנו מידע לאבחן את השחקן. ניתן ליצור סביבה בטוחה ותומכת בלי לדרוש ממנו לספר על משפחתו.",
+      "sourceDoc": "docs/excellence-lab-chapter-07.md",
+      "choices": [
+        "להסביר את המשימה בצורה ברורה ולהציע בחירה מותאמת",
+        "לברר בשיחה פרטית אם משהו באימון מקשה עליו",
+        "לשמור על כללי כבוד שתקפים לכל הקבוצה",
+        "להיעזר באיש צוות כשנדרשת תמיכה נוספת"
+      ],
+      "answer": null
+    },
+    {
+      "id": "EX08-01",
+      "chapter": 8,
+      "sequence": 1,
+      "placement": "lesson_first",
+      "type": "true_false",
+      "timeSeconds": 15,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "אם תלמיד חווה איום גזעני, האחריות לפגיעה מוטלת עליו כי הוא צריך להיות קשוח יותר.",
+      "explanation": "האחריות היא של הפוגע ושל המבוגרים הנדרשים להגן. גזענות אינה מבחן אופי של מי שנפגע.",
+      "sourceDoc": "docs/excellence-lab-chapter-08.md",
+      "choices": [
+        "נכון",
+        "לא נכון"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "EX08-02",
+      "chapter": 8,
+      "sequence": 2,
+      "placement": "lesson_second",
+      "type": "decision",
+      "timeSeconds": 45,
+      "scored": false,
+      "difficulty": 2,
+      "prompt": "תלמיד מדווח למורה על מסר מאיים שקיבל. איזו תגובה של המבוגר חשובה?",
+      "explanation": "התמיכה צריכה להיות ממשית ולא להסתפק בעידוד כללי. אין ניקוד על בחירת פעולה אחת מתוך כמה פעולות חיוניות.",
+      "sourceDoc": "docs/excellence-lab-chapter-08.md",
+      "choices": [
+        "להקשיב ולתעד את הדיווח ברצינות",
+        "לפעול להגנה ולבדיקה לפי נהלי המסגרת",
+        "לערב גורמים מתאימים כשנדרש",
+        "להמשיך ללוות את התלמיד ולא להטיל עליו לפתור זאת לבדו"
+      ],
+      "answer": null
+    },
+    {
+      "id": "EX08-03",
+      "chapter": 8,
+      "sequence": 3,
+      "placement": "review",
+      "type": "single_choice",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 1,
+      "prompt": "מה מתאר גוגינס כבעיה בשנים שבהן העתיק עבודות כדי להסתיר קושי?",
+      "explanation": "לפי עדותו, ההעתקה הסתירה פערי ידע שהקשו עליו בהמשך במבחן הקבלה.",
+      "sourceDoc": "docs/excellence-lab-chapter-08.md",
+      "choices": [
+        "הוא למד יותר לעומק מכל האחרים",
+        "הפער הלימודי הוסתר ולא נפתר",
+        "לא היה צורך במבחנים בכלל",
+        "קיבל תרגול מכוון מצוין"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "EX08-04",
+      "chapter": 8,
+      "sequence": 4,
+      "placement": "review",
+      "type": "matching",
+      "timeSeconds": 50,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "התאימו בין צורך של תלמיד לבין תמיכה אפשרית.",
+      "explanation": "תמיכה אינה מחליפה אחריות אישית; היא מאפשרת לתלמיד לפעול וללמוד בסביבה בטוחה.",
+      "sourceDoc": "docs/excellence-lab-chapter-08.md",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "ביטחון",
+          "right": "טיפול באיומים ובהתנהגות פוגענית"
+        },
+        {
+          "id": "b",
+          "left": "שייכות",
+          "right": "אפשרות להשתתף בלי לעג"
+        },
+        {
+          "id": "c",
+          "left": "פער לימודי",
+          "right": "הסבר נוסף ותרגול מותאם"
+        },
+        {
+          "id": "d",
+          "left": "חשש לבקש עזרה",
+          "right": "שיחה פרטית עם מבוגר תומך"
+        }
+      ],
+      "answer": {
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d"
+      }
+    },
+    {
+      "id": "EX08-05",
+      "chapter": 8,
+      "sequence": 5,
+      "placement": "review",
+      "type": "spot_error",
+      "timeSeconds": 40,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "איזו אמירה על החוויות של גוגינס אינה מתאימה למה שלמדנו?",
+      "explanation": "שייכות והגנה הן תנאים מרכזיים להתפתחות, ולא פרס על נחישות.",
+      "sourceDoc": "docs/excellence-lab-chapter-08.md",
+      "parts": [
+        "גוגינס סיפר על קשיים בלמידה.",
+        "הוא תיאר פגיעה גזענית בבית הספר.",
+        "מי שסובל מהדרה חייב לפתור הכול לבדו כדי להתחשל.",
+        "עזרה למידה יכולה לאפשר להתמודד עם פערים."
+      ],
+      "correction": "פגיעה והדרה מחייבות תגובה של מבוגרים ושל המערכת; אין להטיל את האחריות על הנפגע.",
+      "answer": 2
+    },
+    {
+      "id": "EX09-01",
+      "chapter": 9,
+      "sequence": 1,
+      "placement": "lesson_first",
+      "type": "timeline",
+      "timeSeconds": 45,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "סדרו את ארבעת האירועים בסיפור נקודת המפנה של גוגינס.",
+      "explanation": "זהו רצף הסיפור שמתאר גוגינס בריאיון: שירות, הדברה, סרט והתעניינות במסלול החדש.",
+      "sourceDoc": "docs/excellence-lab-chapter-09.md",
+      "items": [
+        {
+          "id": "c",
+          "text": "צפייה בתוכנית Discovery על הכשרת SEAL"
+        },
+        {
+          "id": "a",
+          "text": "שירות בחיל האוויר והתמודדות באימוני מים"
+        },
+        {
+          "id": "d",
+          "text": "פנייה למגייסים ובירור דרישות הקבלה"
+        },
+        {
+          "id": "b",
+          "text": "עבודה בהדברת מזיקים ותחושת תקיעות"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "externalSource": "https://www.dvidshub.net/news/301115/toughest-man-alive-interview-with-retired-navy-seal-david-goggins"
+    },
+    {
+      "id": "EX09-02",
+      "chapter": 9,
+      "sequence": 2,
+      "placement": "lesson_second",
+      "type": "single_choice",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "מה הבחין בין ההשראה שגוגינס קיבל מהסרט לבין צעד מעשי להמשך?",
+      "explanation": "בדיקת דרישות היא פעולה ממשית שמתרגמת השראה לבירור תנאים.",
+      "sourceDoc": "docs/excellence-lab-chapter-09.md",
+      "choices": [
+        "הוא הסתפק בלספר לחברים על הסרט",
+        "הוא פנה למגייסים ובדק דרישות",
+        "הוא החליט שאינו צריך הכנה כלל",
+        "הוא הפסיק לשאול שאלות על המסלול"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "EX09-03",
+      "chapter": 9,
+      "sequence": 3,
+      "placement": "review",
+      "type": "true_false",
+      "timeSeconds": 15,
+      "scored": true,
+      "difficulty": 1,
+      "prompt": "סרט מעורר השראה מוכיח שאימון קיצוני שבו מופיעים בסרט מתאים גם לילדי חטיבת ביניים.",
+      "explanation": "השראה אינה אישור לחקות עומס או סיכון. בונים תוכנית לפי גיל, בריאות, יכולת והדרכה.",
+      "sourceDoc": "docs/excellence-lab-chapter-09.md",
+      "choices": [
+        "נכון",
+        "לא נכון"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "EX09-04",
+      "chapter": 9,
+      "sequence": 4,
+      "placement": "review",
+      "type": "fill_blank",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "רגע השראה יכול לעורר רצון, אבל כדי להתקדם אחראית צריך לברר דרישות ולבנות ___.",
+      "explanation": "לימוד הדרישות ותכנון מדורג מייצרים מסלול שאפשר לבדוק ולשפר.",
+      "sourceDoc": "docs/excellence-lab-chapter-09.md",
+      "choices": [
+        "תוכנית מותאמת",
+        "עונש למי שלא הצליח",
+        "תחרות על מי סובל יותר",
+        "הבטחה להצלחה מיידית"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "EX09-05",
+      "chapter": 9,
+      "sequence": 5,
+      "placement": "review",
+      "type": "best_two",
+      "timeSeconds": 35,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "אילו שני צעדים מתאימים למי שהתרגש מסרטון של שחקנית מקצוענית?",
+      "explanation": "תהליך טוב מתחיל בבירור הרמה, קביעת מטרה והכנה בטוחה.",
+      "sourceDoc": "docs/excellence-lab-chapter-09.md",
+      "choices": [
+        "לבקש מהמאמן יעד התקדמות שמתאים ליכולת",
+        "להעתיק מחר אימון מסוכן של מקצוענים",
+        "להעריך את הרמה הנוכחית ולבחור תרגול מדורג",
+        "להתעלם מכאב כדי להוכיח רצינות",
+        "להחליט שאימון ללא מאמץ קיצוני אינו חשוב"
+      ],
+      "answer": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "EX10-01",
+      "chapter": 10,
+      "sequence": 1,
+      "placement": "lesson_first",
+      "type": "fill_blank",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "במראת האחריות מתמקדים במה ש___ לעשות ולשנות, ולא בהשפלת האדם.",
+      "explanation": "המטאפורה בכיתה מתייחסת לבחירות, תזכורות ופעולות מדידות.",
+      "sourceDoc": "docs/excellence-lab-chapter-10.md",
+      "choices": [
+        "אפשר",
+        "בלתי אפשרי לחלוטין",
+        "אחרים צריכים לנחש",
+        "כתוב על מראה הגוף"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "EX10-02",
+      "chapter": 10,
+      "sequence": 2,
+      "placement": "lesson_second",
+      "type": "spot_error",
+      "timeSeconds": 40,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "איזו שורה אינה מתאימה למראת אחריות מיטיבה?",
+      "explanation": "ביקורת על הפעולה אינה מחייבת השפלת האדם. השפה של גוגינס כלפי עצמו הייתה נוקשה, אך אינה חובה חינוכית.",
+      "sourceDoc": "docs/excellence-lab-chapter-10.md",
+      "parts": [
+        "החטאתי שלוש הגשות ארוכות.",
+        "אבקש מהמאמן לבדוק את נקודת המגע.",
+        "אני כישלון ולכן מגיע לי להיענש.",
+        "בניסיון הבא אספור כמה הגשות הגיעו למטרה."
+      ],
+      "correction": "החליפו תווית פוגענית בתיאור פעולה מסוימת ובצעד לשיפור.",
+      "answer": 2
+    },
+    {
+      "id": "EX10-03",
+      "chapter": 10,
+      "sequence": 3,
+      "placement": "review",
+      "type": "single_choice",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 1,
+      "prompt": "מה עשה גוגינס עם פתקים על המראה, לפי עדותו?",
+      "explanation": "הפתקים שימשו תזכורות ותכנון עצמי, לא כלי קסום.",
+      "sourceDoc": "docs/excellence-lab-chapter-10.md",
+      "choices": [
+        "השתמש בהם כתזכורת למטרות ולפעולות",
+        "צייר עליהם מפות של משחקי NBA",
+        "הוכיח שמראה משנה יכולת גופנית",
+        "הפך אותם למבחן מדעי של ביטחון עצמי"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "EX10-04",
+      "chapter": 10,
+      "sequence": 4,
+      "placement": "review",
+      "type": "matching",
+      "timeSeconds": 50,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "התאימו כל רכיב בתוכנית אישית לתפקידו.",
+      "explanation": "הפרדה בין תצפית, יעד, פעולה ובדיקה הופכת אחריות לתהליך מעשי.",
+      "sourceDoc": "docs/excellence-lab-chapter-10.md",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "תצפית",
+          "right": "שלוש הגשות יצאו ארוכות"
+        },
+        {
+          "id": "b",
+          "left": "יעד",
+          "right": "להגיע לאזור המסומן במגרש"
+        },
+        {
+          "id": "c",
+          "left": "פעולה",
+          "right": "לנסות שינוי בטכניקה עם המאמן"
+        },
+        {
+          "id": "d",
+          "left": "בדיקה",
+          "right": "לספור הצלחות מול היעד"
+        }
+      ],
+      "answer": {
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d"
+      }
+    },
+    {
+      "id": "EX10-05",
+      "chapter": 10,
+      "sequence": 5,
+      "placement": "review",
+      "type": "decision",
+      "timeSeconds": 45,
+      "scored": false,
+      "difficulty": 3,
+      "prompt": "תלמיד לא עמד ביעד הלמידה שקבע השבוע. איך נכון לבחון את ההמשך?",
+      "explanation": "אפשר לשנות תוכנית בלי להגדיר את עצמנו ככישלון. כמה אסטרטגיות עשויות לעזור בהתאם לסיבה.",
+      "sourceDoc": "docs/excellence-lab-chapter-10.md",
+      "choices": [
+        "לבדוק אם המועד שנבחר היה מעשי",
+        "לברר איזה חלק במשימה היה קשה מדי",
+        "לבקש תמיכה או משוב בנושא מסוים",
+        "להקטין את גודל הפעולה לזמן קצר ולהתחיל מחדש"
+      ],
+      "answer": null
+    },
+    {
+      "id": "EX11-01",
+      "chapter": 11,
+      "sequence": 1,
+      "placement": "lesson_first",
+      "type": "fill_blank",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "במשפט ״אם סיימתי ארוחת ערב, אז אפתור שלוש שאלות״, ארוחת הערב היא ה___ שמפעיל את הפעולה.",
+      "explanation": "תוכנית אם–אז קושרת פעולה למועד או למצב שקל לזהות.",
+      "sourceDoc": "docs/excellence-lab-chapter-11.md",
+      "choices": [
+        "מצב ההתחלה",
+        "הציון הסופי",
+        "המשוב מהמורה",
+        "הניקוד במשחק"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "EX11-02",
+      "chapter": 11,
+      "sequence": 2,
+      "placement": "lesson_second",
+      "type": "decision",
+      "timeSeconds": 45,
+      "scored": false,
+      "difficulty": 2,
+      "prompt": "תלמיד תכנן לתרגל היום אך השתנו הנסיבות. מה כדאי לעשות?",
+      "explanation": "הבחירה תלויה בסיבה לכך שהתוכנית נעצרה. משמעת חכמה כוללת עקביות וגם התאמה.",
+      "sourceDoc": "docs/excellence-lab-chapter-11.md",
+      "choices": [
+        "אם פשוט אין חשק והוא בריא — לנסות את הפעולה הקצרה שתוכננה",
+        "אם הוא חולה — לנוח ולהתאים את התוכנית",
+        "אם המשימה קשה מדי — לחלק אותה לצעדים קטנים",
+        "אם הוא לא מבין — לבקש הסבר ולא להמשיך ללא כיוון"
+      ],
+      "answer": null
+    },
+    {
+      "id": "EX11-03",
+      "chapter": 11,
+      "sequence": 3,
+      "placement": "review",
+      "type": "true_false",
+      "timeSeconds": 15,
+      "scored": true,
+      "difficulty": 1,
+      "prompt": "משמעת מחייבת לבצע את האימון בדיוק כמתוכנן גם בזמן מחלה.",
+      "explanation": "מנוחה ושינוי תוכנית בזמן מחלה הם חלק מאחריות, לא הוכחה לחוסר משמעת.",
+      "sourceDoc": "docs/excellence-lab-chapter-11.md",
+      "choices": [
+        "נכון",
+        "לא נכון"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "EX11-04",
+      "chapter": 11,
+      "sequence": 4,
+      "placement": "review",
+      "type": "single_choice",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "איזה משפט מגדיר תוכנית פעולה מדויקת יותר?",
+      "explanation": "המשפט כולל מועד ותוכן פעולה שאפשר לבדוק.",
+      "sourceDoc": "docs/excellence-lab-chapter-11.md",
+      "choices": [
+        "אהיה הכי טוב בלימודים",
+        "אלמד מתישהו יותר",
+        "שלוש פעמים בשבוע אחרי ארוחת ערב אתרגל עשר דקות",
+        "לעולם לא אטעה שוב"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "EX11-05",
+      "chapter": 11,
+      "sequence": 5,
+      "placement": "review",
+      "type": "matching",
+      "timeSeconds": 50,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "התאימו מצב לתגובה שמתאימה לתוכנית אם–אז.",
+      "explanation": "תוכנית טובה מתייחסת גם למצבים שבהם צריך לשנות אותה.",
+      "sourceDoc": "docs/excellence-lab-chapter-11.md",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "אין חשק ביום רגיל",
+          "right": "להתחיל בצעד הקטן שתוכנן"
+        },
+        {
+          "id": "b",
+          "left": "קושי בהבנת השאלה",
+          "right": "לסמן ולבקש עזרה"
+        },
+        {
+          "id": "c",
+          "left": "מחלה ביום אימון",
+          "right": "לנוח ולתאם שינוי"
+        },
+        {
+          "id": "d",
+          "left": "סיום תרגול",
+          "right": "לבדוק מה נלמד ומה לתקן"
+        }
+      ],
+      "answer": {
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d"
+      }
+    },
+    {
+      "id": "EX12-01",
+      "chapter": 12,
+      "sequence": 1,
+      "placement": "lesson_first",
+      "type": "timeline",
+      "timeSeconds": 45,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "סדרו את תחנות דרכו של גוגינס מן הילדות ועד מרוץ Badwater.",
+      "explanation": "זהו סדר ההתפתחות המתואר באוטוביוגרפיה ובתיעוד ההישגים של גוגינס.",
+      "sourceDoc": "docs/excellence-lab-chapter-12.md",
+      "items": [
+        {
+          "id": "c",
+          "text": "הכשרת Navy SEAL"
+        },
+        {
+          "id": "a",
+          "text": "עבודה בילדות ב־Skateland"
+        },
+        {
+          "id": "d",
+          "text": "השתתפות במרוץ Badwater 135"
+        },
+        {
+          "id": "b",
+          "text": "שירות בחיל האוויר"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "externalSource": "https://davidgoggins.com/athletic-achievements/"
+    },
+    {
+      "id": "EX12-02",
+      "chapter": 12,
+      "sequence": 2,
+      "placement": "lesson_second",
+      "type": "matching",
+      "timeSeconds": 50,
+      "scored": true,
+      "difficulty": 2,
+      "prompt": "התאימו היבט של הישג גדול לשאלה שהוא מעורר.",
+      "explanation": "תוצאה אחת אינה מתארת את ההכנה, העזרה והמחיר.",
+      "sourceDoc": "docs/excellence-lab-chapter-12.md",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "תוצאה",
+          "right": "מה הושג בתחרות?"
+        },
+        {
+          "id": "b",
+          "left": "תכנון",
+          "right": "כיצד נערכו לקראת האתגר?"
+        },
+        {
+          "id": "c",
+          "left": "תמיכה",
+          "right": "מי תרם לתהליך?"
+        },
+        {
+          "id": "d",
+          "left": "מחיר",
+          "right": "אילו עומסים או פגיעות היו בדרך?"
+        }
+      ],
+      "answer": {
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d"
+      }
+    },
+    {
+      "id": "EX12-03",
+      "chapter": 12,
+      "sequence": 3,
+      "placement": "review",
+      "type": "single_choice",
+      "timeSeconds": 25,
+      "scored": true,
+      "difficulty": 1,
+      "prompt": "באיזה מקום סיים גוגינס את Badwater 135 בשנת 2007?",
+      "explanation": "לפי התוצאות הרשמיות של Badwater, גוגינס סיים שלישי בשנת 2007.",
+      "sourceDoc": "docs/excellence-lab-chapter-12.md",
+      "choices": [
+        "ראשון",
+        "שני",
+        "שלישי",
+        "עשירי"
+      ],
+      "answer": 2,
+      "externalSource": "https://dbase.adventurecorps.com/results-compact.php?bw_eid=1&bwr=Go"
+    },
+    {
+      "id": "EX12-04",
+      "chapter": 12,
+      "sequence": 4,
+      "placement": "review",
+      "type": "true_false",
+      "timeSeconds": 15,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "אם ספורטאי סיים מרוץ סיבולת בהישג מרשים, הדבר מוכיח שכל שלבי ההכנה שלו היו בריאים.",
+      "explanation": "הישג אינו הוכחה לכך שכל החלטות האימון היו בטוחות. גוגינס עצמו תיאר פציעות ומחירים גופניים.",
+      "sourceDoc": "docs/excellence-lab-chapter-12.md",
+      "choices": [
+        "נכון",
+        "לא נכון"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "EX12-05",
+      "chapter": 12,
+      "sequence": 5,
+      "placement": "review",
+      "type": "best_two",
+      "timeSeconds": 35,
+      "scored": true,
+      "difficulty": 3,
+      "prompt": "אילו שני גורמים שאינם מופיעים בהכרח בצילום של רץ כדאי לברר?",
+      "explanation": "תמיכה וניהול עומס הם חלק מן הסיפור שאי אפשר להסיק מתצלום סיום בלבד.",
+      "sourceDoc": "docs/excellence-lab-chapter-12.md",
+      "choices": [
+        "סוגי התמיכה והסיוע לאורך הדרך",
+        "כמה לייקים קיבל הצילום",
+        "האם הרץ שייך למשפחה חשובה",
+        "כיצד נבנה עומס האימון וההתאוששות",
+        "צבע הנעליים של יריביו"
+      ],
+      "answer": [
+        0,
+        3
+      ]
+    }
+  ]
+}
