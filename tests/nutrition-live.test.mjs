@@ -137,3 +137,12 @@ test('teacher game start button shows block overview',()=>{
   assert.match(teacher,/אחרי המשחק יישארו/);
   assert.match(teacher,/▶ התחל משחק/);
 });
+
+
+test('warmup questions always use 10 seconds',()=>{
+  const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
+  const L=context.window.NutritionLesson1;
+  const warmups=L.stages.filter(s=>s.type==='question'&&String(s.tag||'').includes('חימום'));
+  assert.ok(warmups.length>0);
+  for(const q of warmups)assert.equal(q.durationMs,10000,'warmup timer must be 10s: '+q.id);
+});
