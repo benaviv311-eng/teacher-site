@@ -56,7 +56,7 @@ test("course preview offers separate teacher and student views with explicit non
 test("course follows age-appropriate limits for Goggins 40% concept",()=>{
   const thirteen=chapters[12].screens.map(x=>x.student+" "+x.teacher).join(" ");
   assert.match(thirteen,/40%|40 האחוזים/);
-  assert.match(thirteen,/לא.*?(מדעי|מוכח|פיזיולוגי)/);
+  assert.match(thirteen,/אין לבלבל בין[^\n]*טענה פיזיולוגית מוכחת/);
   const sixteen=chapters[15].screens.map(x=>x.student).join(" ");
   assert.match(sixteen,/כאב חד/);
   assert.match(sixteen,/עוצר|עוצרים|לעצור/);
