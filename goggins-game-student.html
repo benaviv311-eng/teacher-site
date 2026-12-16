@@ -1,0 +1,37 @@
+<!doctype html><html lang="he" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10283b"><title>משחק גוגינס · מסך תלמיד חי | בית אור</title>
+<link rel="stylesheet" href="sports-excellence-live.css"></head>
+<body><main class="wrap" style="max-width:850px">
+<header class="header"><div class="brand">🏆 גוגינס · משחק ידע ופסיכולוגיה<small>מסך תלמיד · עונים מהמחשב או מהטלפון</small></div><span id="roomLabel" class="badge">מצטרפים לחדר</span></header>
+<section id="join" class="card">
+<h1 class="title">מצטרפים למשחק גוגינס</h1><p>הקלידו את קוד החדר שמופיע על המקרן, וכתבו את השם שבו תרצו להופיע אצל המורה.</p>
+<div class="stack"><label for="roomInput"><strong>קוד חדר</strong></label><input id="roomInput" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="123456">
+<label for="nameInput"><strong>שם תלמיד/ה</strong></label><input id="nameInput" maxlength="26" autocomplete="nickname" placeholder="השם שלי">
+<button id="joinBtn" type="button" class="btn primary">הצטרף למשחק</button><div id="joinError" class="status" role="alert"></div></div>
+</section>
+<section id="waiting" class="card hidden"><div class="label">מחוברים לחדר</div><h1 class="title">שלום! המשחק מתחיל בקרוב</h1><p id="waitMessage" class="muted">מחכים למורה...</p></section>
+<section id="content" class="card hidden">
+ <div id="contentStage" class="label"></div><h1 id="contentTitle" class="title"></h1><div id="contentText" class="copy"></div><div id="studentTakeawayBox" class="feedback hidden" style="margin-top:13px"><strong>מה חשוב לזכור:</strong> <span id="studentTakeaway"></span></div><div id="studentDiscussionBox" class="teacher-note hidden" style="margin-top:12px"><strong>שאלה לדיון:</strong> <span id="studentDiscussion"></span></div>
+ <p class="muted small" style="margin-top:22px">המסך מתקדם יחד עם המורה. אין צורך לרענן.</p>
+</section>
+<section id="question" class="card hidden">
+  <div class="row space"><div id="qStage" class="label"></div><div class="timer" id="remaining">00</div></div>
+  <span class="badge" id="qType"></span><h1 class="title" id="qPrompt"></h1>
+  <div id="answers"></div><div class="row" style="margin-top:16px"><button id="submit" class="btn primary" type="button">שלח תשובה</button><span id="qStatus" class="status" role="status"></span></div>
+</section>
+<section id="reveal" class="card hidden">
+  <div class="label">תשובה והסבר</div><h1 class="title" id="revealPrompt"></h1><div class="feedback"><strong>התשובה:</strong><p id="correctAnswer"></p><p id="revealExplain"></p></div>
+  <h2 class="big" id="personalPoints" style="margin:20px 0 8px"></h2>
+  <h3>טבלת הניקוד</h3><div id="revealLeaders"></div><p class="muted small">מחכים שהמורה ימשיך...</p>
+</section>
+<section id="finished" class="card hidden">
+  <div class="label">סיימנו!</div><h1 class="title">כל הכבוד על ההשתתפות</h1><p>תודה שלקחתם חלק. גם כשלא מצליחים בשאלה, אפשר ללמוד מההסבר ולנסות שוב.</p><h2>תוצאות</h2><div id="finalLeaders"></div>
+</section>
+<p class="muted small">27 שאלות המבוססות על המצגת בלבד. זהו משחק לתרגול, לא בחינה רשמית. התשובה שלכם תופיע בניקוד ובמונה התשובות לאחר שהמורה יחשוף אותן.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
+<script src="english-kahoot-live-common.js"></script>
+<script src="goggins-game-common.js"></script>
+<script src="goggins-game-student.js"></script>
+</body></html>
