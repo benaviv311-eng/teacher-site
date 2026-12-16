@@ -1,12 +1,12 @@
-/* DRAFT TEACHER QUESTION BANK: DO NOT INCLUDE ANSWER KEYS IN STUDENT-LIVE PAGE. */
+/* DRAFT PUBLIC TEACHER REVIEW BANK; NEVER LOAD ANSWER KEYS INTO LIVE STUDENT CLIENT. */
 window.EXCELLENCE_QUESTION_BANK = {
-  "version": "2026-12-16-draft-85",
+  "version": "2026-12-16-draft-85-qa2",
   "status": "teacher-review-required",
   "live": false,
-  "studentVisibleAnswers": false,
-  "notes": "This is a public teaching draft; do not load answer keys into student clients when implementing live multiplayer.",
-  "sourceScope": "17 Excellence Lab chapter scripts and existing sports/Goggins data",
-  "scoring": "For scored questions, max 1000 with accuracy and time. decision questions are unscored.",
+  "notForStudentClient": true,
+  "notes": "This is a PUBLIC teacher review draft. In the actual live classroom, answer keys must not be loaded into the student client; scoring and room control require trusted authority.",
+  "sourceScope": "17 Excellence Lab chapters, original sports lessons and canonical Goggins data",
+  "scoring": "Each scored question worth max 1000; accuracy and time apply; decision is unscored.",
   "timeSeconds": {
     "true_false": 15,
     "single_choice": 25,
@@ -33,14 +33,15 @@ window.EXCELLENCE_QUESTION_BANK = {
       "timeSeconds": 15,
       "scored": true,
       "difficulty": 2,
-      "prompt": "כישרון טבעי לבדו מבטיח שספורטאי יהפוך למצטיין.",
-      "explanation": "כישרון יכול לסייע, אך הישגים מושפעים גם מאימון, משוב, בריאות, תנאים והזדמנויות.",
+      "prompt": "מצוינות עשויה להיות מושפעת גם מאיכות האימון וגם מההזדמנויות שזמינות לספורטאי.",
+      "explanation": "כישרון הוא רק אחד הגורמים; תרגול ומשוב, תנאים והזדמנויות יכולים להשפיע על התפתחות.",
       "sourceDoc": "docs/excellence-lab-chapter-01.md",
       "choices": [
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 0,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX01-02",
@@ -55,16 +56,17 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "מדד מוגדר ומשוב ממוקד מאפשרים להבין מה עובד ומה כדאי לשנות.",
       "sourceDoc": "docs/excellence-lab-chapter-01.md",
       "choices": [
-        "לספור פגיעות באזור מטרה שהוגדר",
-        "לחזור על אותה פעולה בלי לבדוק תוצאה",
         "לבקש משוב על פרט מסוים בביצוע",
         "להבטיח שלא אטעה אף פעם",
-        "להשוות את הערך העצמי למספר הנקודות"
+        "להשוות את הערך העצמי למספר הנקודות",
+        "לספור פגיעות באזור מטרה שהוגדר",
+        "לחזור על אותה פעולה בלי לבדוק תוצאה"
       ],
       "answer": [
         0,
-        2
-      ]
+        3
+      ],
+      "shuffleOnPlay": true
     },
     {
       "id": "EX01-03",
@@ -84,7 +86,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "אי אפשר לנבא בוודאות מי יהיה הטוב יותר",
         "לשניהם יהיו בדיוק אותן הזדמנויות"
       ],
-      "answer": 2
+      "answer": 2,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX01-04",
@@ -125,7 +128,9 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX01-05",
@@ -140,13 +145,14 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "לא לכולם אותם תנאים, משאבים או אפשרויות. אין להסיק על ערך האדם מתוך נקודת הפתיחה שלו.",
       "sourceDoc": "docs/excellence-lab-chapter-01.md",
       "parts": [
+        "לכל תלמיד יש בדיוק אותן הזדמנויות להצליח.",
         "שיפור עשוי לדרוש תרגול לאורך זמן.",
         "משוב יכול להראות במה כדאי להתמקד.",
-        "לכל תלמיד יש בדיוק אותן הזדמנויות להצליח.",
         "כישרון עשוי להשפיע על רמת הביצוע."
       ],
-      "answer": 2,
-      "correction": "תנאים והזדמנויות משתנים בין תלמידים; חשוב להכיר בפערים ולסייע לצמצם אותם."
+      "answer": 0,
+      "correction": "תנאים והזדמנויות משתנים בין תלמידים; חשוב להכיר בפערים ולסייע לצמצם אותם.",
+      "shuffleOnPlay": true
     },
     {
       "id": "EX02-01",
@@ -187,7 +193,9 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX02-02",
@@ -203,12 +211,13 @@ window.EXCELLENCE_QUESTION_BANK = {
       "sourceDoc": "docs/excellence-lab-chapter-02.md",
       "parts": [
         "מגדירים מטרה מדויקת להגשה.",
+        "כשמחטיאים, חוזרים לנסות בדיוק באותה צורה בלי לבדוק למה.",
         "בוחרים רמת קושי מתאימה.",
-        "כשמחטיאים, חוזרים לנצח בדיוק באותה צורה בלי לבדוק למה.",
         "מבקשים משוב על הביצוע."
       ],
-      "answer": 2,
-      "correction": "לאחר החטאה בודקים מה קרה ומחליטים אם לשנות רכיב בביצוע, במשימה או במשוב."
+      "answer": 1,
+      "correction": "לאחר החטאה בודקים מה קרה ומחליטים אם לשנות רכיב בביצוע, במשימה או במשוב.",
+      "shuffleOnPlay": true
     },
     {
       "id": "EX02-03",
@@ -219,14 +228,15 @@ window.EXCELLENCE_QUESTION_BANK = {
       "timeSeconds": 15,
       "scored": true,
       "difficulty": 1,
-      "prompt": "קושי שמתאים לתלמיד אחד חייב להתאים לכל חבריו לכיתה.",
-      "explanation": "רמת האתגר המועילה תלויה ביכולת הנוכחית, במטרה ובסיוע הזמין.",
+      "prompt": "רמת הקושי שמתאימה ללומד אחד לא חייבת להתאים ללומד אחר.",
+      "explanation": "קושי מותאם תלוי ברמה האישית, במטרה ובסיוע הזמין.",
       "sourceDoc": "docs/excellence-lab-chapter-02.md",
       "choices": [
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 0,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX02-04",
@@ -241,12 +251,13 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "זיהוי מקום הנחיתה הוא מידע על הביצוע. שינוי בפעולה בעקבותיו יהיה תיקון.",
       "sourceDoc": "docs/excellence-lab-chapter-02.md",
       "choices": [
-        "תיקון בפעולה",
         "משוב על התוצאה",
+        "תיקון בפעולה",
         "הוכחה שאין כישרון",
         "החלטה על המטרה הבאה"
       ],
-      "answer": 1
+      "answer": 0,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX02-05",
@@ -266,7 +277,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "להמשיך ללא שינוי מתוך בחירה מודעת",
         "לעבור לפעילות אחרת היום"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX03-01",
@@ -283,10 +295,11 @@ window.EXCELLENCE_QUESTION_BANK = {
       "choices": [
         "אני שחקן גרוע",
         "לעולם לא אצליח",
-        "שלוש הגשות שלי יצאו מעבר לקו האחורי",
-        "כל הקבוצה יודעת שאין לי כישרון"
+        "כל הקבוצה יודעת שאין לי כישרון",
+        "שלוש הגשות שלי יצאו מעבר לקו האחורי"
       ],
-      "answer": 2
+      "answer": 3,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX03-02",
@@ -306,7 +319,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "להציע משימת תרגול אחת לאימון הבא",
         "להמשיך בניהול המשחק ולחזור לכך מאוחר יותר"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX03-03",
@@ -317,14 +331,15 @@ window.EXCELLENCE_QUESTION_BANK = {
       "timeSeconds": 15,
       "scored": true,
       "difficulty": 1,
-      "prompt": "ביטחון עצמי פירושו שלעולם לא מרגישים פחד או מבוכה.",
-      "explanation": "גם ספורטאים מיומנים יכולים להרגיש פחד. השאלה היא כיצד מגיבים ומתאימים את הפעולות.",
+      "prompt": "אפשר להרגיש פחד או מבוכה ובכל זאת לפעול באופן שקול.",
+      "explanation": "גם ספורטאים מיומנים חווים פחד. ביטחון אינו מחייב היעדר רגשות קשים.",
       "sourceDoc": "docs/excellence-lab-chapter-03.md",
       "choices": [
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 0,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX03-04",
@@ -339,16 +354,17 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "ניתוח מצב מסוים ובניית תרגול מתאים הופכים כישלון למידע שאפשר לפעול לפיו.",
       "sourceDoc": "docs/excellence-lab-chapter-03.md",
       "choices": [
+        "איך מוחקים את התוצאה מהלוח?",
         "באיזה מצב הגנתי חזרנו על אותה טעות?",
         "מי האדם הכי חלש בקבוצה?",
         "איזה תרגיל ננסה באימון הבא?",
-        "למה אנחנו תמיד כישלון?",
-        "איך מוחקים את התוצאה מהלוח?"
+        "למה אנחנו תמיד כישלון?"
       ],
       "answer": [
-        0,
-        2
-      ]
+        1,
+        3
+      ],
+      "shuffleOnPlay": true
     },
     {
       "id": "EX03-05",
@@ -368,7 +384,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "הבטחה להצלחה בעתיד",
         "תוצאה של משחק שלם"
       ],
-      "answer": 0
+      "answer": 0,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX04-01",
@@ -409,7 +426,9 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX04-02",
@@ -429,7 +448,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "להקשיב לשחקניות ולברר מה בלבל אותן",
         "לקבוע קריאה מוסכמת שתפחית החלטות כפולות"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX04-03",
@@ -450,7 +470,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "נקשיב למוסר לגבי מה שראה במגרש."
       ],
       "answer": 2,
-      "correction": "יש לבחור מסר קצר ורלוונטי שניתן ליישם בזמן שנותר."
+      "correction": "יש לבחור מסר קצר ורלוונטי שניתן ליישם בזמן שנותר.",
+      "shuffleOnPlay": true
     },
     {
       "id": "EX04-04",
@@ -470,7 +491,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "שתיהן בהכרח אשמות באותה מידה",
         "הקבוצה תפסיד את כל המשחק"
       ],
-      "answer": 1
+      "answer": 1,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX04-05",
@@ -481,14 +503,15 @@ window.EXCELLENCE_QUESTION_BANK = {
       "timeSeconds": 15,
       "scored": true,
       "difficulty": 3,
-      "prompt": "שחקן שמצליח במשחק יחיד אינו צריך עוד להתייחס לחבריו לקבוצה.",
-      "explanation": "ספורט קבוצתי כולל תפקידים משותפים, אמון והסתגלות גם כשאחד השחקנים מוכשר מאוד.",
+      "prompt": "גם כששחקן בולט בהישג אישי, תיאום ועבודה משותפת חשובים לקבוצה.",
+      "explanation": "בספורט קבוצתי השחקנים נדרשים לתפקידים, תקשורת ואמון, גם כשלאחד מהם יכולת גבוהה במיוחד.",
       "sourceDoc": "docs/excellence-lab-chapter-04.md",
       "choices": [
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 0,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX05-01",
@@ -509,7 +532,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "ויתר על ההתקפה ולא ניסה לקלוע"
       ],
       "answer": 1,
-      "externalSource": "https://www.nba.com/news/history-finals-moments-steve-kerr-jumper-1997"
+      "externalSource": "https://www.nba.com/news/history-finals-moments-steve-kerr-jumper-1997",
+      "shuffleOnPlay": true
     },
     {
       "id": "EX05-02",
@@ -526,11 +550,12 @@ window.EXCELLENCE_QUESTION_BANK = {
       "parts": [
         "תרגול מצבים דומים עשוי לעזור לקבל החלטה.",
         "הוראה קצרה יכולה לפעמים למקד שחקן.",
-        "אם הכדור הוחטא, ההחלטה שהתקבלה בהכרח הייתה שגויה.",
-        "אפשר ללמוד גם מבחירה שלא הצליחה בפועל."
+        "אפשר ללמוד גם מבחירה שלא הצליחה בפועל.",
+        "אם הכדור הוחטא, ההחלטה שהתקבלה בהכרח הייתה שגויה."
       ],
-      "answer": 2,
-      "correction": "מנתחים החלטה לפי המידע שהיה זמין בזמן הבחירה, ולא רק לפי תוצאת הזריקה."
+      "answer": 3,
+      "correction": "מנתחים החלטה לפי המידע שהיה זמין בזמן הבחירה, ולא רק לפי תוצאת הזריקה.",
+      "shuffleOnPlay": true
     },
     {
       "id": "EX05-03",
@@ -571,7 +596,9 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX05-04",
@@ -589,7 +616,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 1,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX05-05",
@@ -609,7 +637,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "לבדוק מה היא מעדיפה לשמוע לפני ההגשה",
         "להסתפק בתמיכה ולעבד את הטכניקה אחר כך"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX06-01",
@@ -628,7 +657,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "לא נכון"
       ],
       "answer": 1,
-      "externalSource": "https://www.nba.com/news/legendary-moments-history-michael-jordan-63-points-celtics-1986-playoffs"
+      "externalSource": "https://www.nba.com/news/legendary-moments-history-michael-jordan-63-points-celtics-1986-playoffs",
+      "shuffleOnPlay": false
     },
     {
       "id": "EX06-02",
@@ -643,16 +673,17 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "שיפור בביצוע ובתיאום יכול להימדד לאורך זמן, בלי לשנות את עובדת ההפסד.",
       "sourceDoc": "docs/excellence-lab-chapter-06.md",
       "choices": [
-        "השינוי באחוזי ההגשות המוצלחות שלו לאורך חודש",
         "רק העובדה שהקבוצה לא ניצחה",
         "מספר מצבים שבהם קרא לכדור בזמן בהשוואה למשחק הקודם",
         "האם הוא מפורסם יותר מהיריב",
-        "כמה עצוב הוא חש בסיום"
+        "כמה עצוב הוא חש בסיום",
+        "השינוי באחוזי ההגשות המוצלחות שלו לאורך חודש"
       ],
       "answer": [
-        0,
-        2
-      ]
+        1,
+        4
+      ],
+      "shuffleOnPlay": true
     },
     {
       "id": "EX06-03",
@@ -668,11 +699,12 @@ window.EXCELLENCE_QUESTION_BANK = {
       "sourceDoc": "docs/excellence-lab-chapter-06.md",
       "choices": [
         "את כל תהליך הלמידה של כל שחקן",
-        "מי ניצח לפי חוקי המשחק",
         "את הערך של השחקנים כבני אדם",
+        "מי ניצח לפי חוקי המשחק",
         "מי בהכרח יתאמן טוב יותר בעתיד"
       ],
-      "answer": 1
+      "answer": 2,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX06-04",
@@ -687,13 +719,14 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "הפסד יכול להיות מאכזב, אך אינו הגדרה של אדם.",
       "sourceDoc": "docs/excellence-lab-chapter-06.md",
       "parts": [
+        "מי שמפסיד הוא בהכרח אדם פחות טוב.",
         "הקבוצה ניצחה 3:0 לפי חוקי המשחק.",
         "השחקן שיפר הגשות ביחס לחודש שעבר.",
-        "מי שמפסיד הוא בהכרח אדם פחות טוב.",
         "אפשר להיות מרוצים מהתקדמות גם אחרי הפסד."
       ],
-      "answer": 2,
-      "correction": "תוצאה תחרותית אינה קובעת את ערך האדם."
+      "answer": 0,
+      "correction": "תוצאה תחרותית אינה קובעת את ערך האדם.",
+      "shuffleOnPlay": true
     },
     {
       "id": "EX06-05",
@@ -713,7 +746,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "להפריד בין תוצאה רשמית לבין איכות ביצוע",
         "לקבוע מועד לסיכום כשהשחקנים פנויים יותר"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX07-01",
@@ -728,12 +762,13 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "צילום של הישג בבגרות אינו מלמד באופן ודאי על ילדות, בית או תחושת שייכות.",
       "sourceDoc": "docs/excellence-lab-chapter-07.md",
       "choices": [
+        "אי אפשר להסיק על הילדות מתוך הצילום בלבד",
         "הוא גדל במשפחה עשירה",
         "הוא תמיד הרגיש בטוח",
-        "הוא התאמן כל יום מגיל ארבע",
-        "אי אפשר להסיק על הילדות מתוך הצילום בלבד"
+        "הוא התאמן כל יום מגיל ארבע"
       ],
-      "answer": 3
+      "answer": 0,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX07-02",
@@ -770,7 +805,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b",
         "c",
         "d"
-      ]
+      ],
+      "shuffleOnPlay": true
     },
     {
       "id": "EX07-03",
@@ -788,7 +824,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "נכון",
         "לא נכון"
       ],
-      "answer": 0
+      "answer": 0,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX07-04",
@@ -829,7 +866,9 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX07-05",
@@ -849,7 +888,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "לשמור על כללי כבוד שתקפים לכל הקבוצה",
         "להיעזר באיש צוות כשנדרשת תמיכה נוספת"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX08-01",
@@ -860,14 +900,15 @@ window.EXCELLENCE_QUESTION_BANK = {
       "timeSeconds": 15,
       "scored": true,
       "difficulty": 2,
-      "prompt": "אם תלמיד חווה איום גזעני, האחריות לפגיעה מוטלת עליו כי הוא צריך להיות קשוח יותר.",
-      "explanation": "האחריות היא של הפוגע ושל המבוגרים הנדרשים להגן. גזענות אינה מבחן אופי של מי שנפגע.",
+      "prompt": "איום גזעני בבית הספר מחייב תגובה של המבוגרים והמערכת ולא האשמת הנפגע.",
+      "explanation": "האחריות על הפגיעה אינה מוטלת על התלמיד שנפגע. בית הספר נדרש לפעול להגנה ולמענה מתאים.",
       "sourceDoc": "docs/excellence-lab-chapter-08.md",
       "choices": [
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 0,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX08-02",
@@ -887,7 +928,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "לערב גורמים מתאימים כשנדרש",
         "להמשיך ללוות את התלמיד ולא להטיל עליו לפתור זאת לבדו"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX08-03",
@@ -903,11 +945,12 @@ window.EXCELLENCE_QUESTION_BANK = {
       "sourceDoc": "docs/excellence-lab-chapter-08.md",
       "choices": [
         "הוא למד יותר לעומק מכל האחרים",
-        "הפער הלימודי הוסתר ולא נפתר",
         "לא היה צורך במבחנים בכלל",
-        "קיבל תרגול מכוון מצוין"
+        "קיבל תרגול מכוון מצוין",
+        "הפער הלימודי הוסתר ולא נפתר"
       ],
-      "answer": 1
+      "answer": 3,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX08-04",
@@ -948,7 +991,9 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX08-05",
@@ -964,12 +1009,13 @@ window.EXCELLENCE_QUESTION_BANK = {
       "sourceDoc": "docs/excellence-lab-chapter-08.md",
       "parts": [
         "גוגינס סיפר על קשיים בלמידה.",
-        "הוא תיאר פגיעה גזענית בבית הספר.",
         "מי שסובל מהדרה חייב לפתור הכול לבדו כדי להתחשל.",
+        "הוא תיאר פגיעה גזענית בבית הספר.",
         "עזרה למידה יכולה לאפשר להתמודד עם פערים."
       ],
       "correction": "פגיעה והדרה מחייבות תגובה של מבוגרים ושל המערכת; אין להטיל את האחריות על הנפגע.",
-      "answer": 2
+      "answer": 1,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX09-01",
@@ -1007,7 +1053,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "c",
         "d"
       ],
-      "externalSource": "https://www.dvidshub.net/news/301115/toughest-man-alive-interview-with-retired-navy-seal-david-goggins"
+      "externalSource": "https://www.dvidshub.net/news/301115/toughest-man-alive-interview-with-retired-navy-seal-david-goggins",
+      "shuffleOnPlay": true
     },
     {
       "id": "EX09-02",
@@ -1023,11 +1070,12 @@ window.EXCELLENCE_QUESTION_BANK = {
       "sourceDoc": "docs/excellence-lab-chapter-09.md",
       "choices": [
         "הוא הסתפק בלספר לחברים על הסרט",
-        "הוא פנה למגייסים ובדק דרישות",
         "הוא החליט שאינו צריך הכנה כלל",
-        "הוא הפסיק לשאול שאלות על המסלול"
+        "הוא הפסיק לשאול שאלות על המסלול",
+        "הוא פנה למגייסים ובדק דרישות"
       ],
-      "answer": 1
+      "answer": 3,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX09-03",
@@ -1038,14 +1086,15 @@ window.EXCELLENCE_QUESTION_BANK = {
       "timeSeconds": 15,
       "scored": true,
       "difficulty": 1,
-      "prompt": "סרט מעורר השראה מוכיח שאימון קיצוני שבו מופיעים בסרט מתאים גם לילדי חטיבת ביניים.",
-      "explanation": "השראה אינה אישור לחקות עומס או סיכון. בונים תוכנית לפי גיל, בריאות, יכולת והדרכה.",
+      "prompt": "השראה מאימון מקצועני אינה תחליף לתוכנית שמותאמת לגיל וליכולת.",
+      "explanation": "סרטון עשוי להלהיב, אך הוא אינו נותן אישור לחקות עומס או סיכון. תוכנית אחראית דורשת התאמה והדרכה.",
       "sourceDoc": "docs/excellence-lab-chapter-09.md",
       "choices": [
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 0,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX09-04",
@@ -1056,16 +1105,17 @@ window.EXCELLENCE_QUESTION_BANK = {
       "timeSeconds": 25,
       "scored": true,
       "difficulty": 3,
-      "prompt": "רגע השראה יכול לעורר רצון, אבל כדי להתקדם אחראית צריך לברר דרישות ולבנות ___.",
+      "prompt": "רגע השראה יכול לעורר רצון, אבל כדי להתקדם באופן אחראי צריך לברר דרישות ולבנות ___.",
       "explanation": "לימוד הדרישות ותכנון מדורג מייצרים מסלול שאפשר לבדוק ולשפר.",
       "sourceDoc": "docs/excellence-lab-chapter-09.md",
       "choices": [
-        "תוכנית מותאמת",
         "עונש למי שלא הצליח",
+        "תוכנית מותאמת",
         "תחרות על מי סובל יותר",
         "הבטחה להצלחה מיידית"
       ],
-      "answer": 0
+      "answer": 1,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX09-05",
@@ -1080,16 +1130,17 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "תהליך טוב מתחיל בבירור הרמה, קביעת מטרה והכנה בטוחה.",
       "sourceDoc": "docs/excellence-lab-chapter-09.md",
       "choices": [
+        "להתעלם מכאב כדי להוכיח רצינות",
+        "להחליט שאימון ללא מאמץ קיצוני אינו חשוב",
         "לבקש מהמאמן יעד התקדמות שמתאים ליכולת",
         "להעתיק מחר אימון מסוכן של מקצוענים",
-        "להעריך את הרמה הנוכחית ולבחור תרגול מדורג",
-        "להתעלם מכאב כדי להוכיח רצינות",
-        "להחליט שאימון ללא מאמץ קיצוני אינו חשוב"
+        "להעריך את הרמה הנוכחית ולבחור תרגול מדורג"
       ],
       "answer": [
-        0,
-        2
-      ]
+        2,
+        4
+      ],
+      "shuffleOnPlay": true
     },
     {
       "id": "EX10-01",
@@ -1104,12 +1155,13 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "המטאפורה בכיתה מתייחסת לבחירות, תזכורות ופעולות מדידות.",
       "sourceDoc": "docs/excellence-lab-chapter-10.md",
       "choices": [
-        "אפשר",
         "בלתי אפשרי לחלוטין",
         "אחרים צריכים לנחש",
+        "אפשר",
         "כתוב על מראה הגוף"
       ],
-      "answer": 0
+      "answer": 2,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX10-02",
@@ -1130,7 +1182,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "בניסיון הבא אספור כמה הגשות הגיעו למטרה."
       ],
       "correction": "החליפו תווית פוגענית בתיאור פעולה מסוימת ובצעד לשיפור.",
-      "answer": 2
+      "answer": 2,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX10-03",
@@ -1145,12 +1198,13 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "הפתקים שימשו תזכורות ותכנון עצמי, לא כלי קסום.",
       "sourceDoc": "docs/excellence-lab-chapter-10.md",
       "choices": [
-        "השתמש בהם כתזכורת למטרות ולפעולות",
         "צייר עליהם מפות של משחקי NBA",
+        "השתמש בהם כתזכורת למטרות ולפעולות",
         "הוכיח שמראה משנה יכולת גופנית",
         "הפך אותם למבחן מדעי של ביטחון עצמי"
       ],
-      "answer": 0
+      "answer": 1,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX10-04",
@@ -1191,7 +1245,9 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX10-05",
@@ -1211,7 +1267,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "לבקש תמיכה או משוב בנושא מסוים",
         "להקטין את גודל הפעולה לזמן קצר ולהתחיל מחדש"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX11-01",
@@ -1226,12 +1283,13 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "ההבדל בין מוטיבציה למשמעת הוסבר לפני משחק ההבנה; תוכניות אם–אז נלמדות רק בחלק הבא של הפרק.",
       "sourceDoc": "docs/excellence-lab-chapter-11.md",
       "choices": [
-        "משמעת",
         "מזל",
         "תחרות על מי סובל יותר",
-        "הבטחה שלא נחלה לעולם"
+        "הבטחה שלא נחלה לעולם",
+        "משמעת"
       ],
-      "answer": 0
+      "answer": 3,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX11-02",
@@ -1251,7 +1309,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "אם המשימה קשה מדי — לחלק אותה לצעדים קטנים",
         "אם הוא לא מבין — לבקש הסבר ולא להמשיך ללא כיוון"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX11-03",
@@ -1269,7 +1328,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 1,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX11-04",
@@ -1289,7 +1349,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "שלוש פעמים בשבוע אחרי ארוחת ערב אתרגל עשר דקות",
         "לעולם לא אטעה שוב"
       ],
-      "answer": 2
+      "answer": 2,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX11-05",
@@ -1330,7 +1391,9 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX12-01",
@@ -1368,7 +1431,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "c",
         "d"
       ],
-      "externalSource": "https://davidgoggins.com/athletic-achievements/"
+      "externalSource": "https://davidgoggins.com/athletic-achievements/",
+      "shuffleOnPlay": true
     },
     {
       "id": "EX12-02",
@@ -1409,7 +1473,9 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX12-03",
@@ -1424,13 +1490,14 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "לפי התוצאות הרשמיות של Badwater, גוגינס סיים שלישי בשנת 2007.",
       "sourceDoc": "docs/excellence-lab-chapter-12.md",
       "choices": [
+        "שלישי",
         "ראשון",
         "שני",
-        "שלישי",
         "עשירי"
       ],
-      "answer": 2,
-      "externalSource": "https://dbase.adventurecorps.com/results-compact.php?bw_eid=1&bwr=Go"
+      "answer": 0,
+      "externalSource": "https://dbase.adventurecorps.com/results-compact.php?bw_eid=1&bwr=Go",
+      "shuffleOnPlay": true
     },
     {
       "id": "EX12-04",
@@ -1448,7 +1515,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 1,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX12-05",
@@ -1472,7 +1540,8 @@ window.EXCELLENCE_QUESTION_BANK = {
       "answer": [
         0,
         3
-      ]
+      ],
+      "shuffleOnPlay": true
     },
     {
       "id": "EX13-01",
@@ -1490,7 +1559,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 1,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX13-02",
@@ -1510,7 +1580,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "לבקש מהמאמן להתאים קושי במקרה של תסכול חוזר",
         "לברר מה בדיוק משמעות המשפט לפני שמחליטים להמשיך"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX13-03",
@@ -1525,12 +1596,13 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "המספר נועד לעודד מחשבה על קושי, אבל אין לו משמעות כמדידה פיזיולוגית מוכחת.",
       "sourceDoc": "docs/excellence-lab-chapter-13.md",
       "choices": [
+        "מטאפורה שנועדה לעורר חשיבה על תחושת הגבול",
         "אחוז מדויק של מאגר האנרגיה בגוף",
         "כלל מדעי שנבדק בכל הגילים",
-        "מטאפורה שנועדה לעורר חשיבה על תחושת הגבול",
         "אחוז הזמן שחייבים להתאמן ביום"
       ],
-      "answer": 2
+      "answer": 0,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX13-04",
@@ -1547,11 +1619,12 @@ window.EXCELLENCE_QUESTION_BANK = {
       "parts": [
         "אפשר להעלות קושי בהדרגה כאשר האימון מותאם.",
         "תסכול אינו תמיד אות לכך שאי אפשר ללמוד.",
-        "כאב חד הוא סימן שצריך להתעלם ממנו כדי להתחשל.",
-        "משוב יכול לעזור להחליט אם לשנות תרגיל."
+        "משוב יכול לעזור להחליט אם לשנות תרגיל.",
+        "כאב חד הוא סימן שצריך להתעלם ממנו כדי להתחשל."
       ],
       "correction": "כאב חד מצריך עצירה ודיווח למאמן או למבוגר אחראי; אין לדרוש המשך מאמץ.",
-      "answer": 2
+      "answer": 3,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX13-05",
@@ -1592,7 +1665,9 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX14-01",
@@ -1633,7 +1708,9 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX14-02",
@@ -1648,12 +1725,13 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "הצנצנת היא אסטרטגיית זכירה אישית, לא חפץ או מדד מדעי.",
       "sourceDoc": "docs/excellence-lab-chapter-14.md",
       "choices": [
-        "זיכרונות של התמודדות והתקדמות",
         "עוגיות אנרגיה לפני מרוץ",
+        "זיכרונות של התמודדות והתקדמות",
         "הבטחות שאף פעם לא ניכשל",
         "מדדים רפואיים על כוח השריר"
       ],
-      "answer": 0
+      "answer": 1,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX14-03",
@@ -1671,7 +1749,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 1,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX14-04",
@@ -1686,16 +1765,17 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "זיכרון של פעולה אמיתית יכול להציע דרך פעולה נוספת. הוא אינו מבטיח תוצאה.",
       "sourceDoc": "docs/excellence-lab-chapter-14.md",
       "choices": [
-        "הצלחתי לתרגל בשבוע שעבר, ולכן אנסה תוכנית דומה",
-        "כבר ניצחתי פעם, ולכן בטוח אנצח מחר",
         "פעם ביקשתי עזרה והתקדמתי, אז כדאי לבקש משוב שוב",
         "כל מי שלא זכה בגביע אינו מסוגל להתקדם",
-        "אם לא הצליח לי הפעם, כל הזיכרונות הטובים אינם שווים"
+        "אם לא הצליח לי הפעם, כל הזיכרונות הטובים אינם שווים",
+        "הצלחתי לתרגל בשבוע שעבר, ולכן אנסה תוכנית דומה",
+        "כבר ניצחתי פעם, ולכן בטוח אנצח מחר"
       ],
       "answer": [
         0,
-        2
-      ]
+        3
+      ],
+      "shuffleOnPlay": true
     },
     {
       "id": "EX14-05",
@@ -1715,7 +1795,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "לאפשר לה לעבוד על דוגמה בדויה בלי לחשוף חוויות פרטיות",
         "להדגיש שגם נתינת עזרה לחבר היא פעולה משמעותית"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX15-01",
@@ -1730,13 +1811,14 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "Taking Souls הוא ביטוי של גוגינס בהקשר תחרותי. בכיתה בוחנים את הרעיון ולא מאמצים פגיעה באחר.",
       "sourceDoc": "docs/excellence-lab-chapter-15.md",
       "parts": [
+        "כדי להראות שאני חזק, אשפיל את השחקן שמולי.",
         "אני רוצה לנצח לפי הכללים.",
         "אשמור על מיקוד גם אחרי נקודה קשה.",
-        "כדי להראות שאני חזק, אשפיל את השחקן שמולי.",
         "אחגוג עם חברי הקבוצה אחרי חסימה טובה."
       ],
       "correction": "אפשר להתחרות בעוצמה ולשאוף לניצחון בלי להעליב או להשפיל יריב.",
-      "answer": 2
+      "answer": 0,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX15-02",
@@ -1756,7 +1838,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "לחזור להתנהלות לפי כללי הטורניר",
         "להודות לחבר שקרא את ההתקפה והכין את החסימה"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX15-03",
@@ -1767,14 +1850,15 @@ window.EXCELLENCE_QUESTION_BANK = {
       "timeSeconds": 15,
       "scored": true,
       "difficulty": 1,
-      "prompt": "תחרותיות חזקה פירושה בהכרח התגרות פוגענית ביריבים.",
-      "explanation": "תחרותיות יכולה לבוא לידי ביטוי במאמץ, במוכנות ובשיפור ביצועים, בלי פגיעה מכוונת באדם אחר.",
+      "prompt": "אפשר להיות תחרותיים מאוד ולשמור על כבוד כלפי היריב.",
+      "explanation": "תחרותיות יכולה להתבטא במאמץ, בביצוע ובמיקוד בלי לפגוע באופן מכוון ביריב.",
       "sourceDoc": "docs/excellence-lab-chapter-15.md",
       "choices": [
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 0,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX15-04",
@@ -1790,11 +1874,12 @@ window.EXCELLENCE_QUESTION_BANK = {
       "sourceDoc": "docs/excellence-lab-chapter-15.md",
       "choices": [
         "כדרישה להשפיל יריבים חלשים",
-        "כמושג שמתאר יתרון פסיכולוגי אצל גוגינס ונבחן באופן ביקורתי",
         "ככלל רשמי של כדורעף",
-        "כמדד מדעי המנבא ניצחון"
+        "כמדד מדעי המנבא ניצחון",
+        "כמושג שמתאר יתרון פסיכולוגי אצל גוגינס ונבחן באופן ביקורתי"
       ],
-      "answer": 1
+      "answer": 3,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX15-05",
@@ -1835,7 +1920,9 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX16-01",
@@ -1850,16 +1937,17 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "התאמת עומס והתאוששות הן חלק מתהליך שיפור אחראי, ולא מכשול בדרך להישג.",
       "sourceDoc": "docs/excellence-lab-chapter-16.md",
       "choices": [
+        "להעתיק תוכנית אימון קיצונית של מבוגר",
         "לבנות עומס תרגול מדורג ומותאם",
         "להתעלם מעייפות חריגה בגלל טורניר",
         "להקפיד על התאוששות ומנוחה מתאימה",
-        "להסתיר פציעה מהמאמן",
-        "להעתיק תוכנית אימון קיצונית של מבוגר"
+        "להסתיר פציעה מהמאמן"
       ],
       "answer": [
-        0,
-        2
-      ]
+        1,
+        3
+      ],
+      "shuffleOnPlay": true
     },
     {
       "id": "EX16-02",
@@ -1875,11 +1963,12 @@ window.EXCELLENCE_QUESTION_BANK = {
       "sourceDoc": "docs/excellence-lab-chapter-16.md",
       "choices": [
         "לעלות לשחק כי הקבוצה צריכה אותה",
-        "להתעלם מהכאב עד סוף המשחק",
         "לעצור, לדווח ולקבל הערכה מתאימה",
+        "להתעלם מהכאב עד סוף המשחק",
         "לשאול את הקהל אם כדאי שתשחק"
       ],
-      "answer": 2
+      "answer": 1,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX16-03",
@@ -1900,7 +1989,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "הוא בודק אם העומס מתאים ליכולת."
       ],
       "correction": "התאוששות ושינה הן רכיבים חיוניים בניהול אימון, ולא זמן מבוזבז.",
-      "answer": 2
+      "answer": 2,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX16-04",
@@ -1918,7 +2008,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "נכון",
         "לא נכון"
       ],
-      "answer": 1
+      "answer": 1,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX16-05",
@@ -1938,7 +2029,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "לעזור לה למצוא דרכים בטוחות להשתתף חברתית",
         "לברר עם מבוגרים מה מתאים לצורכי ההחלמה שלה"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX17-01",
@@ -1979,7 +2071,9 @@ window.EXCELLENCE_QUESTION_BANK = {
         "b": "b",
         "c": "c",
         "d": "d"
-      }
+      },
+      "shuffleOnPlay": true,
+      "shuffleSidesIndependently": true
     },
     {
       "id": "EX17-02",
@@ -1999,7 +2093,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "להתייעץ עם המאמן על אתגר שמתאים לשלב הבא",
         "להודות לחברי הקבוצה שעזרו בדרך"
       ],
-      "answer": null
+      "answer": null,
+      "shuffleOnPlay": false
     },
     {
       "id": "EX17-03",
@@ -2019,7 +2114,8 @@ window.EXCELLENCE_QUESTION_BANK = {
         "אפשר להמשיך ללמוד ולהתפתח גם אחרי הישג",
         "צריך להיות טוב מכל האחרים בכל תחום"
       ],
-      "answer": 2
+      "answer": 2,
+      "shuffleOnPlay": true
     },
     {
       "id": "EX17-04",
@@ -2034,16 +2130,17 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "הערכה של התקדמות ובחירת תיקון מאפשרות להמשיך ללמוד בלי לפגוע בערך העצמי או באחרים.",
       "sourceDoc": "docs/excellence-lab-chapter-17.md",
       "choices": [
-        "איזה שינוי ראינו בביצוע ביחס לפעם הקודמת?",
         "מי שווה פחות בגלל ההפסד?",
         "מה ננסה לשנות באימון הבא?",
         "כמה אנשים יחשבו שאנחנו מושלמים?",
-        "איך נוכיח שהיריבים חסרי כישרון?"
+        "איך נוכיח שהיריבים חסרי כישרון?",
+        "איזה שינוי ראינו בביצוע ביחס לפעם הקודמת?"
       ],
       "answer": [
-        0,
-        2
-      ]
+        1,
+        4
+      ],
+      "shuffleOnPlay": true
     },
     {
       "id": "EX17-05",
@@ -2058,12 +2155,13 @@ window.EXCELLENCE_QUESTION_BANK = {
       "explanation": "משוב עוזר להבין את הביצוע ולבחור תיקון במסגרת של תהליך מתמשך.",
       "sourceDoc": "docs/excellence-lab-chapter-17.md",
       "choices": [
-        "משוב",
         "השפלה",
         "התעלמות מכאב",
+        "משוב",
         "הבטחת ניצחון"
       ],
-      "answer": 0
+      "answer": 2,
+      "shuffleOnPlay": true
     }
   ]
 };
