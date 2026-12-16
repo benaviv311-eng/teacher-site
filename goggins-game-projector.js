@@ -39,7 +39,7 @@ function render(st){
  const s=st.slide;
  if(st.phase==="lobby"||!s){stop();show("lobby");renderLobbyQR();return}
  if(st.phase==="finished"){stop();show("finished");leaders(st.leaderboard,"finalLeaders");return}
- $("stageTitle").textContent=s.stage+" · מסך "+(st.index+1)+" מתוך "+(s.total||27);
+ $("stageTitle").textContent=s.stage+" · מסך "+(st.index+1)+" מתוך "+(s.total||54);
  if(st.phase==="slide"){
    stop();show("slide");$("slideTitle").textContent=s.title;$("slideText").innerHTML=U.format(s.text);
    $("takeawayText").textContent=s.takeaway||"";
