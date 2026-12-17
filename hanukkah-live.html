@@ -176,13 +176,6 @@ function renderGameReview(s){
   return '<div class="kicker">סיכום המשחק</div><h2 style="margin-top:6px">תשובות והסברים</h2><div style="display:grid;gap:8px">'+answers+'</div>'+missedHtml+'<h3 style="margin:24px 0 8px">🏆 Top 5</h3>'+climberHtml+'<div class="leaderboard-showcase">'+ranks+'</div>';
 }
 function renderStageBar(){$('stageBar').innerHTML=H.stages.map((s,i)=>'<span class="pill '+(i===stageIndex?'current':'')+'">'+(i+1)+'</span>').join('');}
-function wordSearchDirection(pos,he=true){
-  if(!pos)return '';
-  const dx=Math.sign(pos.x2-pos.x1),dy=Math.sign(pos.y2-pos.y1);
-  const key=dx+','+dy;
-  const heMap={'1,0':'אופקי ימינה →','-1,0':'אופקי שמאלה ←','0,1':'אנכי למטה ↓','0,-1':'אנכי למעלה ↑','1,1':'אלכסוני למטה-ימינה ↘','-1,1':'אלכסוני למטה-שמאלה ↙','1,-1':'אלכסוני למעלה-ימינה ↗','-1,-1':'אלכסוני למעלה-שמאלה ↖'};
-  return heMap[key]||'קו ישר';
-}
 function wordFoundCount(word){
   const key=String(word||'').toLowerCase();let n=0;
   Object.values(foundWords).forEach(set=>{if(set&&set.has(key))n++;});
@@ -196,10 +189,6 @@ function nextWordSearchHint(){
     .sort((a,b)=>a.count-b.count||a.offset-b.offset||a.i-b.i);
   const pick=ranked[0]||{i:(wordSearchHint.wordIndex+1+s.words.length)%s.words.length};
   wordSearchHint={wordIndex:pick.i,level:1};renderTeacher();sendState();
-}
-function strengthenWordSearchHint(){
-  if(stage().type!=='word_search'||!game.active||wordSearchHint.wordIndex<0)return;
-  wordSearchHint={...wordSearchHint,level:2};renderTeacher();sendState();
 }
 function clearWordSearchHint(){
   wordSearchHint={wordIndex:-1,level:0};renderTeacher();sendState();
@@ -219,15 +208,12 @@ function renderTeacher(){
   }else if(game.completed){
     c.innerHTML=renderGameReview(s);
   }else if(s.type==='word_search'){
-    const puzzle=code?H.buildWordSearch(s.words,18,code):null;
     const hintWord=wordSearchHint.wordIndex>=0?s.words[wordSearchHint.wordIndex]:null;
-    const hintPos=hintWord&&puzzle?puzzle.placements[String(hintWord).toUpperCase()]:null;
-    const hintHtml=hintWord&&hintPos?'<div class="solution" style="direction:rtl;text-align:right">💡 רמז פעיל: <b>'+U.esc(hintWord.toUpperCase())+'</b> — '+U.esc(wordSearchDirection(hintPos))+(wordSearchHint.level>=2?' · מתחילה בשורה '+(hintPos.y1+1)+', עמודה '+(hintPos.x1+1):'')+'</div>':'';
+    const hintHtml=hintWord?'<div class="solution" style="direction:rtl;text-align:right">💡 רמז פעיל: האות הראשונה של מילה אחת הודגשה אצל התלמידים.</div>':'';
     c.innerHTML='<div class="timer">'+(game.active?formatMs(game.endsAt-Date.now()):game.completed?'נגמר':'2:30')+'</div><div>20 מילים על חנוכה ואוכל. לתלמידים יש בנק מילים, והם מסמנים כל מילה בקו ישר — אופקי, אנכי או אלכסוני, לשני הכיוונים.</div><div class="bank">'+s.words.map(x=>'<span>'+U.esc(x.toUpperCase())+'</span>').join('')+'</div>'+hintHtml;
     addStartButton(controls,'התחל 2.5 דקות');
     if(game.active){
-      const hint=document.createElement('button');hint.className='btn soft';hint.textContent='💡 תן רמז';hint.onclick=nextWordSearchHint;controls.appendChild(hint);
-      const strong=document.createElement('button');strong.className='btn soft';strong.textContent='🎯 חזק רמז';strong.disabled=wordSearchHint.wordIndex<0||wordSearchHint.level>=2;strong.onclick=strengthenWordSearchHint;controls.appendChild(strong);
+      const hint=document.createElement('button');hint.className='btn soft';hint.textContent=wordSearchHint.wordIndex>=0?'💡 רמז נוסף':'💡 תן רמז';hint.onclick=nextWordSearchHint;controls.appendChild(hint);
       const clear=document.createElement('button');clear.className='btn soft';clear.textContent='✕ הסר רמז';clear.disabled=wordSearchHint.wordIndex<0;clear.onclick=clearWordSearchHint;controls.appendChild(clear);
     }
   }else{
