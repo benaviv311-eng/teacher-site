@@ -279,30 +279,23 @@ function speakListenItem(item,key){
   a.onend=()=>setTimeout(()=>window.speechSynthesis.speak(b),550);
   setTimeout(()=>window.speechSynthesis.speak(a),250);
 }
-function wordSearchDirectionEn(pos){
-  if(!pos)return '';
-  const dx=Math.sign(pos.x2-pos.x1),dy=Math.sign(pos.y2-pos.y1);
-  const map={'1,0':'horizontal →','-1,0':'horizontal ←','0,1':'vertical ↓','0,-1':'vertical ↑','1,1':'diagonal ↘','-1,1':'diagonal ↙','1,-1':'diagonal ↗','-1,-1':'diagonal ↖'};
-  return map[dx+','+dy]||'in a straight line';
-}
 function renderWordSearch(c,p){
   const s=p.stage,g=p.game||{},key='stage-'+p.stageIndex,found=foundByStage[key]||(foundByStage[key]=new Set());
   const puzzle=H.buildWordSearch(s.words,18,p.room);
   const hint=p.wordSearchHint||{wordIndex:-1,level:0};
   const hintWord=hint.wordIndex>=0&&s.words[hint.wordIndex]?String(s.words[hint.wordIndex]).toUpperCase():'';
   const hintPos=hintWord?puzzle.placements[hintWord]:null;
-  const hintText=hintWord&&hintPos?'💡 Hint: '+hintWord+' goes '+wordSearchDirectionEn(hintPos)+(hint.level>=2?' · Start at row '+(hintPos.y1+1)+', column '+(hintPos.x1+1):''):'';
   const wrap=document.createElement('div');wrap.className='search-wrap';
-  wrap.innerHTML='<div class="timer" id="studentTimer">'+(g.active?formatMs(g.endsAt-Date.now()):g.completed?'Finished':'Waiting for teacher')+'</div><div class="sync">Drag in a straight line: horizontal, vertical or diagonal.</div><div class="word-search-bank" id="wordSearchBank"></div>'+(hintText?'<div class="search-hint">'+U.esc(hintText)+'</div>':'')+'<div class="feedback" id="searchFeedback"></div><div class="search-board" id="searchBoard"><div class="letter-grid" id="letterGrid"></div><svg class="word-lines" id="wordLines" viewBox="0 0 '+puzzle.size+' '+puzzle.size+'" preserveAspectRatio="none"></svg></div><div class="found-list" id="foundList"></div>';
+  wrap.innerHTML='<div class="timer" id="studentTimer">'+(g.active?formatMs(g.endsAt-Date.now()):g.completed?'Finished':'Waiting for teacher')+'</div><div class="sync">Drag in a straight line: horizontal, vertical or diagonal.</div><div class="word-search-bank" id="wordSearchBank"></div><div class="feedback" id="searchFeedback"></div><div class="search-board" id="searchBoard"><div class="letter-grid" id="letterGrid"></div><svg class="word-lines" id="wordLines" viewBox="0 0 '+puzzle.size+' '+puzzle.size+'" preserveAspectRatio="none"></svg></div><div class="found-list" id="foundList"></div>';
   c.appendChild(wrap);
   const grid=$('letterGrid');grid.style.gridTemplateColumns='repeat('+puzzle.size+',1fr)';grid.style.gridTemplateRows='repeat('+puzzle.size+',1fr)';
-  puzzle.grid.forEach((row,y)=>row.forEach((ch,x)=>{const d=document.createElement('div');d.className='cell'+(hint.level>=2&&hintPos&&x===hintPos.x1&&y===hintPos.y1?' hint-start':'');d.textContent=ch;d.dataset.x=x;d.dataset.y=y;grid.appendChild(d);}));
-  renderWordLines(puzzle,found);renderWordSearchBank(s.words,found,hintWord);renderFoundList(found);
-  if(g.active)bindWordSearchSelection(puzzle,found,p,hintWord);
+  puzzle.grid.forEach((row,y)=>row.forEach((ch,x)=>{const d=document.createElement('div');d.className='cell'+(hintPos&&x===hintPos.x1&&y===hintPos.y1?' hint-start':'');d.textContent=ch;d.dataset.x=x;d.dataset.y=y;grid.appendChild(d);}));
+  renderWordLines(puzzle,found);renderWordSearchBank(s.words,found);renderFoundList(found);
+  if(g.active)bindWordSearchSelection(puzzle,found,p);
 }
-function renderWordSearchBank(words,found,hintWord=''){
+function renderWordSearchBank(words,found){
   const el=$('wordSearchBank');if(!el)return;
-  el.innerHTML=words.map(w=>{const up=w.toUpperCase(),classes=[found.has(up)?'found':'',!found.has(up)&&up===hintWord?'hinted':''].filter(Boolean).join(' ');return '<span class="'+classes+'">'+U.esc(up)+'</span>';}).join('');
+  el.innerHTML=words.map(w=>{const up=w.toUpperCase();return '<span class="'+(found.has(up)?'found':'')+'">'+U.esc(up)+'</span>';}).join('');
 }
 function selectionCells(start,end,puzzle){
   const dx=end.x-start.x,dy=end.y-start.y;
@@ -324,7 +317,7 @@ function paintSelection(start,end,puzzle){
   document.querySelectorAll('.cell.selecting').forEach(el=>el.classList.remove('selecting'));
   selectionCells(start,end,puzzle).forEach(pt=>{const el=document.querySelector('.cell[data-x="'+pt.x+'"][data-y="'+pt.y+'"]');if(el)el.classList.add('selecting');});
 }
-function bindWordSearchSelection(puzzle,found,p,hintWord=''){
+function bindWordSearchSelection(puzzle,found,p){
   const board=$('searchBoard');if(!board)return;
   let selecting=false,start=null,last=null;
   const pointFromTarget=target=>{const cell=target.closest&&target.closest('.cell');return cell?{x:Number(cell.dataset.x),y:Number(cell.dataset.y)}:null;};
@@ -342,7 +335,7 @@ function bindWordSearchSelection(puzzle,found,p,hintWord=''){
     if(!word){$('searchFeedback').className='feedback bad';$('searchFeedback').textContent='✗ That line is not a word from the list';return;}
     if(found.has(word)){$('searchFeedback').className='feedback bad';$('searchFeedback').textContent='Already found';return;}
     found.add(word);$('searchFeedback').className='feedback good';$('searchFeedback').textContent='✓ '+word+' +100';
-    renderWordLines(puzzle,found);renderWordSearchBank(p.stage.words,found,hintWord);renderFoundList(found);sendResult({kind:'word_found',word:word.toLowerCase()});
+    renderWordLines(puzzle,found);renderWordSearchBank(p.stage.words,found);renderFoundList(found);sendResult({kind:'word_found',word:word.toLowerCase()});
   });
   board.addEventListener('pointercancel',()=>{selecting=false;document.querySelectorAll('.cell.selecting').forEach(el=>el.classList.remove('selecting'));});
 }
