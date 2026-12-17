@@ -82,11 +82,11 @@ test('replay, reconnect score restore and deadline grace are protected',()=>{
 test('nutrition routes use expanded scored question bank',()=>{
   const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
   const L=context.window.NutritionLesson1,p=L.paths[90]||L.paths['90'];
-  assert.equal(L.stages.filter(s=>s.type==='question').length,60);
-  assert.equal(p.filter(i=>L.stages[i].type==='question').length,60);
-  assert.equal((L.paths[45]||L.paths['45']).filter(i=>L.stages[i].type==='question').length,32);
-  assert.equal((L.paths[30]||L.paths['30']).filter(i=>L.stages[i].type==='question').length,20);
-  assert.equal((L.paths[20]||L.paths['20']).filter(i=>L.stages[i].type==='question').length,12);
+  assert.equal(L.stages.filter(s=>s.type==='question').length,72);
+  assert.equal(p.filter(i=>L.stages[i].type==='question').length,72);
+  assert.equal((L.paths[45]||L.paths['45']).filter(i=>L.stages[i].type==='question').length,38);
+  assert.equal((L.paths[30]||L.paths['30']).filter(i=>L.stages[i].type==='question').length,24);
+  assert.equal((L.paths[20]||L.paths['20']).filter(i=>L.stages[i].type==='question').length,14);
 });
 
 
@@ -100,13 +100,25 @@ test('food-focused scored bank stays diverse and light on math',()=>{
   assert.ok(new Set(qs.map(q=>q.section)).size>=10,'question bank should span many topics');
 });
 
+test('food contribution block teaches nutrients and body roles',()=>{
+  const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
+  const L=context.window.NutritionLesson1;
+  assert.equal(L.subtitle,'מדעי התזונה · שיעור 1');
+  assert.ok(!L.stages.find(s=>s.type==='intro').body.includes('כיתה ח׳'));
+  const qs=L.stages.filter(s=>s.type==='question'&&s.section==='מה האוכל תורם?');
+  assert.equal(qs.length,12);
+  for(const token of ['סידן','ברזל','ויטמין C','סיבים','שומנים בלתי רוויים']){
+    assert.ok(qs.some(q=>(q.prompt+' '+q.explanation+' '+q.options.join(' ')).includes(token)),'missing food contribution topic '+token);
+  }
+});
+
 test('difficulty mapping is balanced and boss questions stay hard',()=>{
   const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
   const L=context.window.NutritionLesson1;
   const qs=L.stages.filter(s=>s.type==='question');
   assert.ok(qs.every(q=>['easy','medium','hard'].includes(q.difficulty)),'every scored question needs difficulty metadata');
   const dist=qs.reduce((a,q)=>(a[q.difficulty]++,a),{easy:0,medium:0,hard:0});
-  assert.deepEqual(dist,{easy:21,medium:25,hard:14});
+  assert.deepEqual(dist,{easy:23,medium:33,hard:16});
   assert.ok(qs.filter(q=>q.section==='Final Boss').every(q=>q.difficulty==='hard'),'Final Boss must stay hard');
 });
 
@@ -122,7 +134,7 @@ test('answer positions stay varied across lesson routes',()=>{
   }
   const q90=L.paths[90].map(i=>L.stages[i]).filter(s=>s.type==='question');
   const dist=[0,0,0];q90.forEach(q=>dist[q.correctIndex]++);
-  assert.deepEqual(dist,[20,20,20]);
+  assert.deepEqual(dist,[24,24,24]);
 });
 
 
