@@ -162,7 +162,7 @@ function reviewItems(s){
   if(s.type==='speed_translation')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:'Translation',detailHe:'תרגום: '+x.answer}));
   if(s.type==='listen_translate')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:x.sentence||'',detailHe:x.sentenceHe||''}));
   if(s.type==='true_false')return s.items.map(x=>({main:x.prompt+' — '+x.answer,detail:x.explanation||'',detailHe:x.explanationHe||''}));
-  if(s.type==='find_mistake')return s.items.map(x=>({main:x.prompt,detail:'Correction: '+x.answer+' → '+x.correction,detailHe:x.translation||''}));
+  if(s.type==='find_mistake')return s.items.map(x=>({main:x.prompt,detail:'Correction: '+x.answer+' → '+x.correction+(x.explanation?' · Grammar: '+x.explanation:''),detailHe:(x.translation||'')+(x.explanationHe?' | כלל דקדוק: '+x.explanationHe:'')}));
   if(s.type==='mystery_word')return s.items.map(x=>({main:x.clue,detail:'Answer: '+x.answer,detailHe:x.clueHe||''}));
   if(s.type==='sentence_scramble')return s.rounds.map(x=>({main:x.sentence,detail:x.multiplier?'Final Boss ×2':'',detailHe:x.translation||''}));
   return [];
@@ -221,7 +221,7 @@ function renderTeacher(){
     let extra='';
     if(s.type==='speed_translation'&&item)extra='<div class="qword">'+U.esc(item.term)+'</div><div class="solution">תשובה: '+U.esc(item.answer)+'</div>';
     if(s.type==='true_false'&&item)extra='<div class="qword" style="font-size:30px">'+U.esc(item.prompt)+'</div><div class="solution">תשובה: '+U.esc(item.answer)+'</div>';
-    if(s.type==='find_mistake'&&item)extra='<div class="qword" style="font-size:28px">'+U.esc(item.prompt)+'</div><div class="solution">טעות: '+U.esc(item.answer)+' → '+U.esc(item.correction)+'</div>';
+    if(s.type==='find_mistake'&&item)extra='<div class="qword" style="font-size:28px">'+U.esc(item.prompt)+'</div><div class="solution">טעות: '+U.esc(item.answer)+' → '+U.esc(item.correction)+(item.explanationHe?'<div dir="rtl" style="margin-top:8px;text-align:right">📘 כלל דקדוק: '+U.esc(item.explanationHe)+'</div>':'')+'</div>';
     if(s.type==='mystery_word'&&item)extra='<div class="qword" style="font-size:28px">'+U.esc(item.clue)+'</div><div class="solution">תשובה: '+U.esc(item.answer)+'</div>';
     if(s.type==='listen_translate'&&item)extra='<div class="qword">'+U.esc(item.term)+'</div><div class="solution">'+U.esc(item.sentence)+'</div>';
     if(s.type==='sentence_scramble'&&item)extra='<div class="qword" style="font-size:26px">'+U.esc(item.scrambled.join(' · '))+'</div><div class="solution">פתרון: '+U.esc(item.sentence)+(item.multiplier?' · ×2':'')+'</div>';
