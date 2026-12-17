@@ -43,7 +43,8 @@
       "gameBlock": "opening",
       "gameTitle": "🎤 פתיחת הראש",
       "gameLabel": "פתיחת הראש",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q002",
@@ -68,7 +69,8 @@
       "gameBlock": "opening",
       "gameTitle": "🎤 פתיחת הראש",
       "gameLabel": "פתיחת הראש",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q003",
@@ -93,7 +95,8 @@
       "gameBlock": "opening",
       "gameTitle": "🎤 פתיחת הראש",
       "gameLabel": "פתיחת הראש",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q004",
@@ -118,7 +121,8 @@
       "gameBlock": "opening",
       "gameTitle": "🎤 פתיחת הראש",
       "gameLabel": "פתיחת הראש",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "s008",
@@ -152,7 +156,8 @@
       "gameBlock": "energy-warmup",
       "gameTitle": "⚡ חימום — הוצאה אנרגטית",
       "gameLabel": "חימום",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q006",
@@ -163,8 +168,8 @@
       "tag": "חימום · הוצאה אנרגטית",
       "prompt": "איזה מידע הכי שימושי כשמנסים להשוות הוצאה אנרגטית בין פעילויות?",
       "options": [
-        "צבע הנעליים והמוזיקה",
-        "כמה התלמיד נהנה",
+        "משך האימון בלבד",
+        "כמות הזיעה בלבד",
         "סוג הפעילות, העצימות, משך הזמן וזמן הפעילות בפועל"
       ],
       "correctIndex": 2,
@@ -177,7 +182,8 @@
       "gameBlock": "energy-warmup",
       "gameTitle": "⚡ חימום — הוצאה אנרגטית",
       "gameLabel": "חימום",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q007",
@@ -202,7 +208,8 @@
       "gameBlock": "energy-warmup",
       "gameTitle": "⚡ חימום — הוצאה אנרגטית",
       "gameLabel": "חימום",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q008",
@@ -227,7 +234,8 @@
       "gameBlock": "energy-warmup",
       "gameTitle": "⚡ חימום — הוצאה אנרגטית",
       "gameLabel": "חימום",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q009",
@@ -252,7 +260,8 @@
       "gameBlock": "energy-thinking",
       "gameTitle": "🧠 מה באמת קובע?",
       "gameLabel": "חשיבה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "hard"
     },
     {
       "id": "q010",
@@ -277,7 +286,8 @@
       "gameBlock": "energy-thinking",
       "gameTitle": "🧠 מה באמת קובע?",
       "gameLabel": "חשיבה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "hard"
     },
     {
       "id": "q011",
@@ -302,7 +312,8 @@
       "gameBlock": "energy-thinking",
       "gameTitle": "🧠 מה באמת קובע?",
       "gameLabel": "חשיבה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "hard"
     },
     {
       "id": "q012",
@@ -327,7 +338,8 @@
       "gameBlock": "energy-thinking",
       "gameTitle": "🧠 מה באמת קובע?",
       "gameLabel": "חשיבה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "hard"
     },
     {
       "type": "checkpoint",
@@ -378,7 +390,8 @@
       "gameBlock": "food-basics",
       "gameTitle": "🍫 מאיפה מגיעה האנרגיה?",
       "gameLabel": "אנרגיה במזון",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q014",
@@ -403,7 +416,8 @@
       "gameBlock": "food-basics",
       "gameTitle": "🍫 מאיפה מגיעה האנרגיה?",
       "gameLabel": "אנרגיה במזון",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q015",
@@ -428,7 +442,8 @@
       "gameBlock": "food-basics",
       "gameTitle": "🍫 מאיפה מגיעה האנרגיה?",
       "gameLabel": "אנרגיה במזון",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q016",
@@ -453,7 +468,8 @@
       "gameBlock": "food-basics",
       "gameTitle": "🍫 מאיפה מגיעה האנרגיה?",
       "gameLabel": "אנרגיה במזון",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "food-section-portion",
@@ -487,7 +503,8 @@
       "gameBlock": "portion-a",
       "gameTitle": "🍽️ כמה באמת אכלנו? — סבב 1",
       "gameLabel": "גודל מנה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q018",
@@ -498,8 +515,8 @@
       "tag": "חימום · כמות",
       "prompt": "אותו יוגורט: לאחד הוסיפו גרנולה ואגוזים. מה נכון?",
       "options": [
-        "שניהם חייבים להכיל אותו דבר",
-        "היוגורט בלי תוספות תמיד מכיל יותר",
+        "שניהם זהים כי בסיס היוגורט זהה",
+        "היוגורט בלי תוספות, כי יש בו פחות רכיבים",
         "היוגורט עם התוספות מכיל יותר אנרגיה"
       ],
       "correctIndex": 2,
@@ -512,7 +529,8 @@
       "gameBlock": "portion-a",
       "gameTitle": "🍽️ כמה באמת אכלנו? — סבב 1",
       "gameLabel": "גודל מנה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q019",
@@ -537,7 +555,8 @@
       "gameBlock": "portion-a",
       "gameTitle": "🍽️ כמה באמת אכלנו? — סבב 1",
       "gameLabel": "גודל מנה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q020",
@@ -562,7 +581,8 @@
       "gameBlock": "portion-a",
       "gameTitle": "🍽️ כמה באמת אכלנו? — סבב 1",
       "gameLabel": "גודל מנה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q021",
@@ -587,7 +607,8 @@
       "gameBlock": "portion-b",
       "gameTitle": "🍽️ כמה באמת אכלנו? — סבב 2",
       "gameLabel": "גודל מנה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "hard"
     },
     {
       "id": "q022",
@@ -612,7 +633,8 @@
       "gameBlock": "portion-b",
       "gameTitle": "🍽️ כמה באמת אכלנו? — סבב 2",
       "gameLabel": "גודל מנה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "hard"
     },
     {
       "id": "q023",
@@ -637,7 +659,8 @@
       "gameBlock": "portion-b",
       "gameTitle": "🍽️ כמה באמת אכלנו? — סבב 2",
       "gameLabel": "גודל מנה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q024",
@@ -662,7 +685,8 @@
       "gameBlock": "portion-b",
       "gameTitle": "🍽️ כמה באמת אכלנו? — סבב 2",
       "gameLabel": "גודל מנה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "food-section-label",
@@ -683,8 +707,8 @@
       "prompt": "על מוצר כתוב 450 קלוריות ל־100 גרם. אפשר לדעת כמה קלוריות יש בכל השקית בלי לדעת את משקלה?",
       "options": [
         "לא — צריך לדעת כמה גרם יש בשקית",
-        "כן, תמיד 450",
-        "כן, אם השקית קטנה"
+        "כן — 450 הוא תמיד הערך לכל האריזה",
+        "כן — כשכתוב ערך ל־100 גרם לא צריך לדעת את משקל האריזה"
       ],
       "correctIndex": 0,
       "explanation": "הערך מתייחס ל־100 גרם. כדי לחשב את כל האריזה צריך לדעת את משקלה.",
@@ -696,7 +720,8 @@
       "gameBlock": "labels",
       "gameTitle": "🏷️ תוויות ואריזות",
       "gameLabel": "תוויות",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "hard"
     },
     {
       "id": "q026",
@@ -707,9 +732,9 @@
       "tag": "חשיבה · תווית",
       "prompt": "על אריזה כתוב “200 קלוריות למנה”. מה צריך לבדוק לפני שאומרים כמה יש בכל האריזה?",
       "options": [
-        "צבע האריזה",
+        "רק את משקל המנה",
         "כמה מנות יש באריזה",
-        "שם המותג"
+        "רק את הערך ל־100 גרם"
       ],
       "correctIndex": 1,
       "explanation": "'למנה' אינו בהכרח 'לאריזה'. מספר המנות קובע את הסך הכולל.",
@@ -721,7 +746,8 @@
       "gameBlock": "labels",
       "gameTitle": "🏷️ תוויות ואריזות",
       "gameLabel": "תוויות",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q027",
@@ -746,7 +772,8 @@
       "gameBlock": "labels",
       "gameTitle": "🏷️ תוויות ואריזות",
       "gameLabel": "תוויות",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "hard"
     },
     {
       "id": "q028",
@@ -771,7 +798,8 @@
       "gameBlock": "labels",
       "gameTitle": "🏷️ תוויות ואריזות",
       "gameLabel": "תוויות",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "food-section-quality",
@@ -791,9 +819,9 @@
       "tag": "חשיבה · איכות",
       "prompt": "מה אי אפשר לדעת רק ממספר הקלוריות?",
       "options": [
-        "כמה אנרגיה הוא מספק",
+        "כמה אנרגיה המנה מספקת",
         "כמה סיבים, ויטמינים ומינרלים יש במזון",
-        "האם כתוב מספר על התווית"
+        "האם מנה של 200 קלוריות מספקת יותר אנרגיה ממנה של 100 קלוריות"
       ],
       "correctIndex": 1,
       "explanation": "קלוריות מספרות על אנרגיה, לא על כל רכיבי התזונה.",
@@ -805,7 +833,8 @@
       "gameBlock": "quality-a",
       "gameTitle": "🧠 קלוריות ≠ איכות — סבב 1",
       "gameLabel": "איכות המזון",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q030",
@@ -830,7 +859,8 @@
       "gameBlock": "quality-a",
       "gameTitle": "🧠 קלוריות ≠ איכות — סבב 1",
       "gameLabel": "איכות המזון",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q031",
@@ -855,7 +885,8 @@
       "gameBlock": "quality-a",
       "gameTitle": "🧠 קלוריות ≠ איכות — סבב 1",
       "gameLabel": "איכות המזון",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q032",
@@ -866,9 +897,9 @@
       "tag": "חשיבה · מלכודת",
       "prompt": "האם מזון עם פחות קלוריות הוא בהכרח הבחירה התזונתית הטובה יותר?",
       "options": [
-        "כן, תמיד",
+        "כן — פחות קלוריות תמיד אומר בחירה טובה יותר",
         "לא",
-        "רק בבוקר"
+        "כן — אם שתי המנות באותו נפח"
       ],
       "correctIndex": 1,
       "explanation": "מספר הקלוריות אינו מתאר לבדו חלבון, סיבים, ויטמינים, מינרלים או התאמה לצרכים.",
@@ -880,7 +911,8 @@
       "gameBlock": "quality-b",
       "gameTitle": "🧠 קלוריות ≠ איכות — סבב 2",
       "gameLabel": "איכות המזון",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q033",
@@ -905,7 +937,8 @@
       "gameBlock": "quality-b",
       "gameTitle": "🧠 קלוריות ≠ איכות — סבב 2",
       "gameLabel": "איכות המזון",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "hard"
     },
     {
       "id": "q034",
@@ -930,7 +963,8 @@
       "gameBlock": "quality-b",
       "gameTitle": "🧠 קלוריות ≠ איכות — סבב 2",
       "gameLabel": "איכות המזון",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "s033",
@@ -964,7 +998,8 @@
       "gameBlock": "density-a",
       "gameTitle": "🍬 צפיפות אנרגטית — סבב 1",
       "gameLabel": "צפיפות אנרגטית",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q036",
@@ -989,7 +1024,8 @@
       "gameBlock": "density-a",
       "gameTitle": "🍬 צפיפות אנרגטית — סבב 1",
       "gameLabel": "צפיפות אנרגטית",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q037",
@@ -1014,7 +1050,8 @@
       "gameBlock": "density-a",
       "gameTitle": "🍬 צפיפות אנרגטית — סבב 1",
       "gameLabel": "צפיפות אנרגטית",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q038",
@@ -1039,7 +1076,8 @@
       "gameBlock": "density-a",
       "gameTitle": "🍬 צפיפות אנרגטית — סבב 1",
       "gameLabel": "צפיפות אנרגטית",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q039",
@@ -1064,7 +1102,8 @@
       "gameBlock": "density-b",
       "gameTitle": "🍬 צפיפות אנרגטית — סבב 2",
       "gameLabel": "צפיפות אנרגטית",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q040",
@@ -1089,7 +1128,8 @@
       "gameBlock": "density-b",
       "gameTitle": "🍬 צפיפות אנרגטית — סבב 2",
       "gameLabel": "צפיפות אנרגטית",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q041",
@@ -1114,7 +1154,8 @@
       "gameBlock": "density-b",
       "gameTitle": "🍬 צפיפות אנרגטית — סבב 2",
       "gameLabel": "צפיפות אנרגטית",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q042",
@@ -1139,7 +1180,8 @@
       "gameBlock": "density-b",
       "gameTitle": "🍬 צפיפות אנרגטית — סבב 2",
       "gameLabel": "צפיפות אנרגטית",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "s050",
@@ -1161,7 +1203,7 @@
       "options": [
         "לא נכון",
         "נכון",
-        "תלוי רק בצבע המזון"
+        "תלוי — אם המזון טבעי ולא מעובד"
       ],
       "correctIndex": 0,
       "explanation": "מזונות טבעיים כמו אגוזים, אבוקדו ושמנים יכולים להיות צפופים מאוד באנרגיה.",
@@ -1173,7 +1215,8 @@
       "gameBlock": "myths-a",
       "gameTitle": "💥 מיתוסים — סבב 1",
       "gameLabel": "מיתוסים",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q044",
@@ -1186,7 +1229,7 @@
       "options": [
         "נכון",
         "לא נכון",
-        "נכון רק אם הוא גדול"
+        "תלוי — אם יש בסלט רק מזונות שנחשבים בריאים"
       ],
       "correctIndex": 1,
       "explanation": "האנרגיה בסלט תלויה גם בתוספות, רטבים, שמנים, גבינות, אגוזים ובכמות הכוללת.",
@@ -1198,7 +1241,8 @@
       "gameBlock": "myths-a",
       "gameTitle": "💥 מיתוסים — סבב 1",
       "gameLabel": "מיתוסים",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q045",
@@ -1223,7 +1267,8 @@
       "gameBlock": "myths-a",
       "gameTitle": "💥 מיתוסים — סבב 1",
       "gameLabel": "מיתוסים",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q046",
@@ -1236,7 +1281,7 @@
       "options": [
         "לא נכון",
         "נכון",
-        "נכון אם שותים מים"
+        "נכון — אם שני המתאמנים עשו אותו אימון"
       ],
       "correctIndex": 0,
       "explanation": "זיעה מושפעת גם מחום, לחות והבדלים אישיים והיא אינה מד ישיר להוצאה אנרגטית.",
@@ -1248,7 +1293,8 @@
       "gameBlock": "myths-b",
       "gameTitle": "💥 מיתוסים — סבב 2",
       "gameLabel": "מיתוסים",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q047",
@@ -1259,9 +1305,9 @@
       "tag": "חימום · מיתוס",
       "prompt": "“אם אכלתי יותר ביום אחד, אפשר לדעת שמיד עליתי בשומן.”",
       "options": [
-        "נכון",
+        "נכון — כל עודף יומי הופך מיד לשומן",
         "לא נכון",
-        "נכון רק בערב"
+        "תלוי רק אם הארוחה הייתה גדולה"
       ],
       "correctIndex": 1,
       "explanation": "מאזן אנרגיה ושינויים ברקמת שומן הם תהליכים לאורך זמן; משקל יומי מושפע גם מנוזלים ותכולת מערכת העיכול.",
@@ -1273,7 +1319,8 @@
       "gameBlock": "myths-b",
       "gameTitle": "💥 מיתוסים — סבב 2",
       "gameLabel": "מיתוסים",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q048",
@@ -1298,7 +1345,8 @@
       "gameBlock": "myths-b",
       "gameTitle": "💥 מיתוסים — סבב 2",
       "gameLabel": "מיתוסים",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "type": "teacher_prompt",
@@ -1328,8 +1376,8 @@
       "prompt": "כשאנחנו ישנים, הגוף עדיין משתמש באנרגיה?",
       "options": [
         "כן — מערכות הגוף ממשיכות לעבוד",
-        "לא, השימוש באנרגיה נעצר",
-        "רק אם חלמנו"
+        "לא — בזמן שינה כמעט אין שימוש באנרגיה",
+        "רק אם אכלנו לפני השינה"
       ],
       "correctIndex": 0,
       "explanation": "הלב, הנשימה, המוח, ויסות החום ומערכות נוספות ממשיכים לפעול גם בשינה.",
@@ -1341,7 +1389,8 @@
       "gameBlock": "energy-uses",
       "gameTitle": "🧭 לאן האנרגיה הולכת?",
       "gameLabel": "שימושי האנרגיה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q050",
@@ -1352,9 +1401,9 @@
       "tag": "חימום · שימושי אנרגיה",
       "prompt": "האם עיכול וספיגת מזון דורשים מהגוף אנרגיה?",
       "options": [
-        "לא",
+        "לא — עיכול הוא תהליך פסיבי",
         "כן",
-        "רק אחרי ממתקים"
+        "רק אחרי ארוחה גדולה"
       ],
       "correctIndex": 1,
       "explanation": "הגוף משתמש באנרגיה גם כדי לעכל, לספוג ולעבד מזון.",
@@ -1366,7 +1415,8 @@
       "gameBlock": "energy-uses",
       "gameTitle": "🧭 לאן האנרגיה הולכת?",
       "gameLabel": "שימושי האנרגיה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q051",
@@ -1391,7 +1441,8 @@
       "gameBlock": "energy-uses",
       "gameTitle": "🧭 לאן האנרגיה הולכת?",
       "gameLabel": "שימושי האנרגיה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "easy"
     },
     {
       "id": "q052",
@@ -1416,7 +1467,8 @@
       "gameBlock": "energy-uses",
       "gameTitle": "🧭 לאן האנרגיה הולכת?",
       "gameLabel": "שימושי האנרגיה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "type": "concept",
@@ -1450,7 +1502,8 @@
       "gameBlock": "energy-balance",
       "gameTitle": "⚖️ מאזן אנרגיה",
       "gameLabel": "מאזן אנרגיה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q054",
@@ -1461,8 +1514,8 @@
       "tag": "חשיבה · לאורך זמן",
       "prompt": "האם הגוף חייב להגיע לאותו מספר מדויק של אנרגיה נכנסת ויוצאת בכל יום?",
       "options": [
-        "כן, בדיוק בכל חצות",
-        "כן, אחרת הגוף מפסיק לעבוד",
+        "כן — הגוף מאזן בדיוק בכל 24 שעות",
+        "כן — אחרת כל עודף הופך מיד לשומן",
         "לא — מסתכלים על תהליך לאורך זמן"
       ],
       "correctIndex": 2,
@@ -1475,7 +1528,8 @@
       "gameBlock": "energy-balance",
       "gameTitle": "⚖️ מאזן אנרגיה",
       "gameLabel": "מאזן אנרגיה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q055",
@@ -1487,8 +1541,8 @@
       "prompt": "למה אצל בני נוער חשוב לזכור את נושא הגדילה כשמדברים על אנרגיה?",
       "options": [
         "כי חלק מהאנרגיה משמש גם לבנייה ולהתפתחות הגוף",
-        "כי בני נוער לא משתמשים באנרגיה בתנועה",
-        "כי רק ילדים מעכלים מזון"
+        "כי גדילה כמעט לא דורשת אנרגיה",
+        "כי רק פעילות גופנית קובעת את הצורך באנרגיה"
       ],
       "correctIndex": 0,
       "explanation": "בגיל ההתבגרות הגוף עדיין בונה רקמות וגדל, ולכן אנרגיה משמשת גם להתפתחות.",
@@ -1500,7 +1554,8 @@
       "gameBlock": "energy-balance",
       "gameTitle": "⚖️ מאזן אנרגיה",
       "gameLabel": "מאזן אנרגיה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "medium"
     },
     {
       "id": "q056",
@@ -1525,7 +1580,8 @@
       "gameBlock": "energy-balance",
       "gameTitle": "⚖️ מאזן אנרגיה",
       "gameLabel": "מאזן אנרגיה",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "hard"
     },
     {
       "id": "fb-section",
@@ -1559,7 +1615,8 @@
       "gameBlock": "final-boss",
       "gameTitle": "👑 Final Boss",
       "gameLabel": "Final Boss",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "hard"
     },
     {
       "id": "q058",
@@ -1584,7 +1641,8 @@
       "gameBlock": "final-boss",
       "gameTitle": "👑 Final Boss",
       "gameLabel": "Final Boss",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "hard"
     },
     {
       "id": "q059",
@@ -1609,7 +1667,8 @@
       "gameBlock": "final-boss",
       "gameTitle": "👑 Final Boss",
       "gameLabel": "Final Boss",
-      "multiplier": 1
+      "multiplier": 1,
+      "difficulty": "hard"
     },
     {
       "id": "q060",
@@ -1634,7 +1693,8 @@
       "gameBlock": "final-boss",
       "gameTitle": "👑 Final Boss",
       "gameLabel": "Final Boss",
-      "multiplier": 2
+      "multiplier": 2,
+      "difficulty": "hard"
     },
     {
       "type": "summary",
@@ -1945,5 +2005,10 @@
       "autoReviewAfterBlock": true,
       "manualAdvanceAfterReview": true
     }
+  },
+  "difficultyLegend": {
+    "easy": "שליפה או יישום ישיר של רעיון אחד",
+    "medium": "השוואה, יישום בהקשר או זיהוי מלכודת",
+    "hard": "מידע חסר, כמה שלבים או שילוב של כמה רעיונות"
   }
 };})();
