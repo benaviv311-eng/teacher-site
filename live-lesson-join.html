@@ -210,7 +210,7 @@ function reviewItems(s){
   if(s.type==='speed_translation')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:'Translation',detailHe:'תרגום: '+x.answer}));
   if(s.type==='listen_translate')return s.items.map(x=>({main:x.term+' = '+x.answer,detail:x.sentence||'',detailHe:x.sentenceHe||''}));
   if(s.type==='true_false')return s.items.map(x=>({main:x.prompt+' — '+x.answer,detail:x.explanation||'',detailHe:x.explanationHe||''}));
-  if(s.type==='find_mistake')return s.items.map(x=>({main:x.prompt,detail:'Correction: '+x.answer+' → '+x.correction,detailHe:x.translation||''}));
+  if(s.type==='find_mistake')return s.items.map(x=>({main:x.prompt,detail:'Correction: '+x.answer+' → '+x.correction+(x.explanation?' · Grammar: '+x.explanation:''),detailHe:(x.translation||'')+(x.explanationHe?' | כלל דקדוק: '+x.explanationHe:'')}));
   if(s.type==='mystery_word')return s.items.map(x=>({main:x.clue,detail:'Answer: '+x.answer,detailHe:x.clueHe||''}));
   if(s.type==='sentence_scramble')return s.rounds.map(x=>({main:x.sentence,detail:x.multiplier?'Final Boss ×2':'',detailHe:x.translation||''}));
   return [];
@@ -264,7 +264,13 @@ function renderEnglishChallenge(c,p){
     sendResult({kind:'answer',answer:opt,questionIndex:g.itemIndex,stageType:s.type});
     const feedback=$('gameContent').querySelector('.feedback');
     feedback.className='feedback '+(correct?'good':'bad');
-    feedback.textContent=correct?'✓ Correct!':'✗ Not correct';
+    if(s.type==='find_mistake'){
+      feedback.innerHTML=(correct?'✓ Correct!':'✗ Not correct')+
+        '<div class="solution" style="margin-top:10px;text-align:left">Correction: '+U.esc(item.answer)+' → '+U.esc(item.correction)+
+        (item.explanation?'<div style="margin-top:7px">📘 Grammar: '+U.esc(item.explanation)+'</div>':'')+
+        (item.explanationHe?'<div dir="rtl" style="margin-top:7px;text-align:right">הסבר: '+U.esc(item.explanationHe)+'</div>':'')+
+        '</div>';
+    }else feedback.textContent=correct?'✓ Correct!':'✗ Not correct';
   });
   c.appendChild(choices);
   const f=document.createElement('div');f.className='feedback';c.appendChild(f);
