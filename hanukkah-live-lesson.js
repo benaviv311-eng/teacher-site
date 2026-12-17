@@ -141,12 +141,60 @@
   ];
 
   const mistakeItems = [
-    {prompt:'My grandmother pack the leftovers after dinner.', answer:'pack', correction:'packs', translation:'סבתא שלי אורזת את השאריות אחרי ארוחת הערב.', options:['My grandmother','pack','the leftovers','after dinner']},
-    {prompt:'We gathers around the table for the meal.', answer:'gathers', correction:'gather', translation:'אנחנו מתאספים סביב השולחן לארוחה.', options:['We','gathers','around the table','for the meal']},
-    {prompt:'The latkes is crispy and filling.', answer:'is', correction:'are', translation:'הלביבות פריכות ומשביעות.', options:['The latkes','is','crispy','and filling']},
-    {prompt:'My uncle grate the potatoes carefully.', answer:'grate', correction:'grates', translation:'דוד שלי מגרר את תפוחי האדמה בזהירות.', options:['My uncle','grate','the potatoes','carefully']},
-    {prompt:'Dad refill everyone’s drinks during dinner.', answer:'refill', correction:'refills', translation:'אבא ממלא מחדש את השתייה של כולם במהלך ארוחת הערב.', options:['Dad','refill','everyone’s drinks','during dinner']},
-    {prompt:'I prefers savory food to sweet doughnuts.', answer:'prefers', correction:'prefer', translation:'אני מעדיף אוכל מלוח על פני סופגניות מתוקות.', options:['I','prefers','savory food','to sweet doughnuts']}
+    {
+      prompt:'My grandmother pack the leftovers after dinner.',
+      answer:'pack',
+      correction:'packs',
+      translation:'סבתא שלי אורזת את השאריות אחרי ארוחת הערב.',
+      explanation:'In the Present Simple, a third-person singular subject (he / she / it) takes a verb with -s: grandmother packs.',
+      explanationHe:'ב-Present Simple, כשנושא המשפט הוא גוף שלישי יחיד (he / she / it), מוסיפים s לפועל: grandmother packs.',
+      options:['My grandmother','pack','the leftovers','after dinner']
+    },
+    {
+      prompt:'We gathers around the table for the meal.',
+      answer:'gathers',
+      correction:'gather',
+      translation:'אנחנו מתאספים סביב השולחן לארוחה.',
+      explanation:'With I / you / we / they in the Present Simple, use the base form of the verb without -s: we gather.',
+      explanationHe:'ב-Present Simple, עם I / you / we / they משתמשים בצורת הבסיס של הפועל בלי s: we gather.',
+      options:['We','gathers','around the table','for the meal']
+    },
+    {
+      prompt:'The latkes is crispy and filling.',
+      answer:'is',
+      correction:'are',
+      translation:'הלביבות פריכות ומשביעות.',
+      explanation:'Latkes is plural, so the verb to be must also be plural: the latkes are, not the latkes is.',
+      explanationHe:'Latkes הוא שם עצם ברבים, ולכן גם הפועל to be צריך להיות ברבים: the latkes are ולא the latkes is.',
+      options:['The latkes','is','crispy','and filling']
+    },
+    {
+      prompt:'My uncle grate the potatoes carefully.',
+      answer:'grate',
+      correction:'grates',
+      translation:'דוד שלי מגרר את תפוחי האדמה בזהירות.',
+      explanation:'My uncle is third-person singular, so in the Present Simple the verb takes -s: my uncle grates.',
+      explanationHe:'My uncle הוא גוף שלישי יחיד, ולכן ב-Present Simple מוסיפים s לפועל: my uncle grates.',
+      options:['My uncle','grate','the potatoes','carefully']
+    },
+    {
+      prompt:'Dad refill everyone’s drinks during dinner.',
+      answer:'refill',
+      correction:'refills',
+      translation:'אבא ממלא מחדש את השתייה של כולם במהלך ארוחת הערב.',
+      explanation:'Dad is third-person singular, so the Present Simple verb takes -s: Dad refills.',
+      explanationHe:'Dad הוא גוף שלישי יחיד, ולכן ב-Present Simple מוסיפים s לפועל: Dad refills.',
+      options:['Dad','refill','everyone’s drinks','during dinner']
+    },
+    {
+      prompt:'I prefers savory food to sweet doughnuts.',
+      answer:'prefers',
+      correction:'prefer',
+      translation:'אני מעדיף אוכל מלוח על פני סופגניות מתוקות.',
+      explanation:'With I in the Present Simple, use the base form without -s: I prefer.',
+      explanationHe:'עם I ב-Present Simple משתמשים בצורת הבסיס של הפועל בלי s: I prefer.',
+      options:['I','prefers','savory food','to sweet doughnuts']
+    }
   ];
 
   const mysteryItems = [
