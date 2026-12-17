@@ -100,6 +100,16 @@ test('food-focused scored bank stays diverse and light on math',()=>{
   assert.ok(new Set(qs.map(q=>q.section)).size>=10,'question bank should span many topics');
 });
 
+test('difficulty mapping is balanced and boss questions stay hard',()=>{
+  const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
+  const L=context.window.NutritionLesson1;
+  const qs=L.stages.filter(s=>s.type==='question');
+  assert.ok(qs.every(q=>['easy','medium','hard'].includes(q.difficulty)),'every scored question needs difficulty metadata');
+  const dist=qs.reduce((a,q)=>(a[q.difficulty]++,a),{easy:0,medium:0,hard:0});
+  assert.deepEqual(dist,{easy:21,medium:25,hard:14});
+  assert.ok(qs.filter(q=>q.section==='Final Boss').every(q=>q.difficulty==='hard'),'Final Boss must stay hard');
+});
+
 test('answer positions stay varied across lesson routes',()=>{
   const context={window:{}};vm.createContext(context);vm.runInContext(lessonJs,context);
   const L=context.window.NutritionLesson1;
