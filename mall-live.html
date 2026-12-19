@@ -126,8 +126,9 @@ function renderWordBank(s){
   addButton(showTranslation?'התרגום נחשף ✓':'חשוף תרגום','soft',()=>{revealCount=total+1;renderTeacher();sendState()},revealCount<total||showTranslation)
 }
 function questionHtml(item,reveal=false){
-  const opts=(item.options||[]).map(o=>'<div class="option '+(reveal&&o===item.answer?'correct':'')+'">'+U.esc(o)+'</div>').join('');
-  return '<div class="question">'+U.esc(item.prompt||item.term||'')+'</div><div class="options">'+opts+'</div>'+(reveal?'<div class="solution">✓ '+U.esc(item.answer)+(item.explanation?'<div style="margin-top:7px;font-size:15px">'+U.esc(item.explanation)+'</div>':'')+(item.explanationHe?'<div dir="rtl" style="margin-top:7px;text-align:right">'+U.esc(item.explanationHe)+'</div>':'')+'</div>':'')
+  const shown=H.shuffle(item.options||[],sessionSeed+'|options|'+stageIndex+'|'+game.itemIndex);
+  const opts=shown.map(o=>'<div class="option '+(reveal&&o===item.answer?'correct':'')+'">'+U.esc(o)+'</div>').join('');
+  return '<div class="question">'+U.esc(item.prompt||item.term||'')+'</div><div class="options">'+opts+'</div>'+(reveal?'<div class="solution">✓ '+U.esc(item.correction&&item.correction!==item.answer?item.answer+' → '+item.correction:item.answer)+(item.explanation?'<div style="margin-top:7px;font-size:15px">'+U.esc(item.explanation)+'</div>':'')+(item.explanationHe?'<div dir="rtl" style="margin-top:7px;text-align:right">'+U.esc(item.explanationHe)+'</div>':'')+'</div>':'')
 }
 function isScoredStage(s){return ['mcq','speed_translation','find_mistake','listen_translate','word_search'].includes(s.type)}
 function renderTeamControls(s){
@@ -161,7 +162,7 @@ function renderTeamQuestion(s){
 }
 function renderExamReview(s){$('teacherContent').innerHTML='<div class="memory">'+s.items.map((x,i)=>'<div><b>'+(i+1)+'.</b> '+U.esc(x)+'</div>').join('')+'</div><div class="translation">חלק מהפריטים האלו יחזרו במבחן בניסוח זהה או דומה. המטרה: שליפה מהזיכרון, לא רק זיהוי.</div>'}
 function buildHostSearch(s){
-  const puzzle=H.buildWordSearch(s.words,18,sessionSeed+'|search'),hintWord=wordSearchHint.wordIndex>=0?s.words[wordSearchHint.wordIndex].toUpperCase():'',pos=hintWord?puzzle.placements[hintWord.replace(/[^A-Z]/g,'')]:null;
+  const puzzle=H.buildWordSearch(s.words,18,lessonMode==='online'?code:sessionSeed+'|search'),hintWord=wordSearchHint.wordIndex>=0?s.words[wordSearchHint.wordIndex].toUpperCase():'',pos=hintWord?puzzle.placements[hintWord.replace(/[^A-Z]/g,'')]:null;
   let cells='';puzzle.grid.forEach((row,y)=>row.forEach((ch,x)=>{cells+='<div class="cell '+(pos&&x===pos.x1&&y===pos.y1?'hint':'')+'">'+ch+'</div>'}));
   return '<div class="timer">'+(lessonMode==='online'&&game.active?formatMs(game.endsAt-Date.now()):'2:30')+'</div><div class="bank">'+s.words.map(w=>'<span>'+U.esc(w.toUpperCase())+'</span>').join('')+'</div><div class="search-board" style="grid-template-columns:repeat('+puzzle.size+',1fr);grid-template-rows:repeat('+puzzle.size+',1fr)">'+cells+'</div>'
 }
@@ -182,7 +183,7 @@ function renderOnlineGame(s){
   }
   const item=(s.items||[])[game.itemIndex];
   const prompt=s.type==='listen_translate'?'🔊 Listen & Translate':item?(item.prompt||item.term):'';
-  $('teacherContent').innerHTML='<div class="timer">'+(game.active?formatMs(game.endsAt-Date.now()):'מוכן')+'</div><div class="kicker">'+(game.active?'שאלה '+(game.itemIndex+1)+' מתוך '+s.items.length:'')+'</div>'+(item?'<div class="question">'+U.esc(prompt)+'</div><div class="solution">תשובה למורה: '+U.esc(item.answer)+(item.explanationHe?'<div dir="rtl" style="margin-top:7px;text-align:right">'+U.esc(item.explanationHe)+'</div>':'')+'</div>':'');
+  $('teacherContent').innerHTML='<div class="timer">'+(game.active?formatMs(game.endsAt-Date.now()):'מוכן')+'</div><div class="kicker">'+(game.active?'שאלה '+(game.itemIndex+1)+' מתוך '+s.items.length:'')+'</div>'+(item?'<div class="question">'+U.esc(prompt)+'</div><div class="solution">תשובה למורה: '+U.esc(item.correction&&item.correction!==item.answer?item.answer+' → '+item.correction:item.answer)+(item.explanationHe?'<div dir="rtl" style="margin-top:7px;text-align:right">'+U.esc(item.explanationHe)+'</div>':'')+'</div>':'');
   addButton(game.active?'המשחק רץ…':game.completed?'הפעל שוב':'התחל משחק','primary',startGame,game.active);
   if(s.type==='listen_translate'&&item&&game.active)addButton('🔊 השמע שוב למורה','soft',()=>speakItem(item))
 }
