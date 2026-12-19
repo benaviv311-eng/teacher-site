@@ -6,6 +6,19 @@
 <title>BenAviv Games — Teacher Studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}.app{max-width:980px;margin:auto;padding:18px 16px 100px}.hero{background:linear-gradient(135deg,#173b78,#2869d8);color:#fff;border-radius:28px;padding:28px;box-shadow:0 14px 35px #1d4ed833}.hero h1{margin:0 0 8px;font-size:clamp(34px,7vw,54px)}.hero p{margin:0;line-height:1.55;opacity:.95}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.card{background:#fff;border:1px solid #e4e9f1;border-radius:24px;padding:22px;box-shadow:0 8px 26px #1720330b;text-decoration:none;color:inherit}.icon{font-size:42px}.card h2{margin:12px 0 8px}.card p{color:#64748b;line-height:1.55}.cta{display:inline-block;margin-top:10px;background:#173b78;color:#fff;border-radius:12px;padding:10px 13px;font-weight:900}.student{border:2px solid #bcd2f7;background:#f6f9ff}@media(max-width:760px){.grid{grid-template-columns:1fr}.app{padding:12px 10px 90px}}
+
+.grid{align-items:start}.grid-help{grid-column:1/-1;margin:0;color:#43516a}
+.game-card{padding:0;overflow:hidden}
+.game-card summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:18px;min-height:82px}
+.game-card summary::-webkit-details-marker{display:none}
+.game-card summary:focus-visible,.cta:focus-visible{outline:3px solid #2a63bf;outline-offset:-4px}
+.game-card summary:hover{background:#f5f9ff}.game-card .icon{font-size:34px}
+.game-title{font-size:1.13rem;font-weight:800;text-align:start;overflow-wrap:anywhere}
+.card-toggle{inline-size:30px;block-size:30px;display:grid;place-items:center;border-radius:50%;color:#173b78;background:#eaf2ff;font-size:1.2rem}
+.card-toggle::after{content:'+'}.game-card[open] .card-toggle::after{content:'−'}
+.game-details{border-top:1px solid #e4e9f1;padding:0 18px 18px}
+.game-details h3{font-size:1rem;margin:.75rem 0 0}.game-details p{margin:.5rem 0 .65rem}
+.cta{min-height:44px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -14,27 +27,24 @@
   <h1>🎮 BenAviv Games</h1>
   <p>מרכז המשחקים והשיעורים החיים שלך. בחר מצב, פתח חדר ושלח לתלמידים קוד אחד.</p>
 </section>
-<section class="grid">
-  <a class="card" href="english-kahoot-live.html">
-    <div class="icon">🎯</div><h2>English Kahoot Generator</h2>
-    <p>בנה משחק חי לפי נושא, קטגוריות וסוגי שאלות. כולל Auto Topic, קוד חדר וניקוד.</p>
-    <span class="cta">צור משחק</span>
-  </a>
-  <a class="card" href="live-lesson.html">
-    <div class="icon">📚</div><h2>Live Lesson Builder</h2>
-    <p>בנה שיעור בשלבים. כל התלמידים רואים במחשב את המסך שאתה מציג ומתקדמים יחד איתך.</p>
-    <span class="cta">צור שיעור חי</span>
-  </a>
-  <a class="card" href="hanukkah-live.html">
-    <div class="icon">🕎</div><h2>Hanukkah Live Challenge</h2>
-    <p>השיעור שבנינו: Word Bank, תרגום מהיר, תפזורת בהקלדה, Listen & Translate וגמר משפטים עם ניקוד מצטבר.</p>
-    <span class="cta">פתח שיעור חנוכה</span>
-  </a>
-  <a class="card" href="mall-live.html">
-    <div class="icon">🛍️</div><h2>Going to the Mall — Exam Prep</h2>
-    <p>שיעור הכנה למבחן: 35 כרטיסיות, 3 טקסטים עם Word Bank אקראי, שאלות זיכרון וסיבה־תוצאה, דקדוק, האזנה, תפזורת ו-Mini Test. כולל מצב קבוצה מול קבוצה.</p>
-    <span class="cta">פתח שיעור קניון</span>
-  </a>
+<section class="grid" aria-label="בחירת משחק או שיעור">
+  <p class="grid-help">לחצו על כרטיס כדי לראות איך מתחילים, ואז פתחו את המשחק.</p>
+  <details class="card game-card" name="teacher-games">
+    <summary><span class="icon" aria-hidden="true">🎯</span><span class="game-title" dir="auto">English Kahoot Generator</span><span class="card-toggle" aria-hidden="true"></span></summary>
+    <div class="game-details"><p>בנה משחק חי לפי נושא, קטגוריות וסוגי שאלות. כולל Auto Topic, קוד חדר וניקוד.</p><h3>איך מתחילים</h3><p>בוחרים נושא וסוגי שאלות ולוחצים Create Live Game. משתפים את הקוד או ה־QR ומתחילים אחרי שהתלמידים מצטרפים.</p><a class="cta" href="english-kahoot-live.html">צור משחק</a></div>
+  </details>
+  <details class="card game-card" name="teacher-games">
+    <summary><span class="icon" aria-hidden="true">📚</span><span class="game-title" dir="auto">Live Lesson Builder</span><span class="card-toggle" aria-hidden="true"></span></summary>
+    <div class="game-details"><p>בנה שיעור בשלבים. כל התלמידים רואים במחשב את המסך שאתה מציג ומתקדמים יחד איתך.</p><h3>איך מתחילים</h3><p>בונים את שלבי השיעור ופותחים חדר. המורה קובע מתי עוברים לשלב הבא.</p><a class="cta" href="live-lesson.html">צור שיעור חי</a></div>
+  </details>
+  <details class="card game-card" name="teacher-games">
+    <summary><span class="icon" aria-hidden="true">🕎</span><span class="game-title" dir="auto">Hanukkah Live Challenge</span><span class="card-toggle" aria-hidden="true"></span></summary>
+    <div class="game-details"><p>השיעור שבנינו: Word Bank, תרגום מהיר, תפזורת בהקלדה, Listen & Translate וגמר משפטים עם ניקוד מצטבר.</p><h3>איך מתחילים</h3><p>פותחים את השיעור המוכן ובוחרים פעילות, למשל בנק מילים, תפזורת או האזנה ותרגום.</p><a class="cta" href="hanukkah-live.html">פתח שיעור חנוכה</a></div>
+  </details>
+  <details class="card game-card" name="teacher-games">
+    <summary><span class="icon" aria-hidden="true">🛍️</span><span class="game-title" dir="auto">Going to the Mall — Exam Prep</span><span class="card-toggle" aria-hidden="true"></span></summary>
+    <div class="game-details"><p>שיעור הכנה למבחן: 35 כרטיסיות, 3 טקסטים עם Word Bank אקראי, שאלות זיכרון וסיבה־תוצאה, דקדוק, האזנה, תפזורת ו-Mini Test. כולל מצב קבוצה מול קבוצה.</p><h3>איך מתחילים</h3><p>מתחילים בכרטיסיות ובטקסט, ואז עוברים לשאלות או למצב משחק קבוצתי.</p><a class="cta" href="mall-live.html">פתח שיעור קניון</a></div>
+  </details>
   <a class="card student" href="play.html">
     <div class="icon">💻</div><h2>כניסת תלמידים</h2>
     <p>מסך הכניסה הפשוט של התלמידים: קוד חדר, שם, ואז Game או Live Lesson.</p>
