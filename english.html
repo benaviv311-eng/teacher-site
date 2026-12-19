@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>אנגלית | בית ספר אור</title>
 <link rel="stylesheet" href="subject-library.css">
+<style>
+#english-games{scroll-margin-top:76px}
+.english-game-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.english-game-list>li{min-width:0}
+.english-game-row{display:flex;align-items:flex-start;gap:12px;padding:15px;background:#fff;color:inherit;text-decoration:none;border:1px solid #e2eaf5;border-radius:16px}
+a.english-game-row:hover{border-color:#88b7e5;background:#f4f8ff}
+a.english-game-row:focus-visible,.english-games-jump:focus-visible{outline:3px solid #195aa8;outline-offset:3px}
+.english-game-icon{font-size:23px;line-height:1.35;flex:none}
+.english-game-copy{flex:1;min-width:0}
+.english-game-copy h3{margin:0 0 4px;font-size:17px;text-align:start}
+.english-game-copy p{margin:0;color:#526079;line-height:1.5}
+.english-game-label{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#275691}
+.english-game-arrow{color:#275691;font-weight:700}
+.english-games-jump{display:inline-block;margin-top:14px;padding:9px 13px;border-radius:12px;background:#fff;color:#285b9c;font-weight:700;text-decoration:none}
+</style>
 </head>
 <body data-subject-library="english">
 <main class="library-app">
@@ -14,6 +29,7 @@
     <small>ספריית הלמידה · כיתה ז׳</small>
     <h1>🇬🇧 כל שיעורי האנגלית</h1>
     <p>כאן נכנסים לשיעור אחד בכל פעם. כל שיעור כולל מטרה, מה לכתוב על הלוח, אוצר מילים, הוראות למורה, פעילות לתלמידים, משחק ו־Exit Ticket.</p>
+    <a class="english-games-jump" href="#english-games">🎮 לכל משחקי האנגלית ↓</a>
   </section>
 
   <section class="library-group">
@@ -32,24 +48,34 @@
     </div>
   </section>
 
-  <section class="library-group"><span class="library-tag">הערכה ותרגול</span><h2>בחינות ועבודות כיתה</h2><div class="tools-grid">
-    <a class="tool-card" href="english-test1.html"><div class="lesson-icon">📝</div><h3>מבחן 1</h3><p>מבחן בסיסי מאוד: השלמת מילים, התאמה, הרכבת משפטים, שאלה–תשובה והפכים. כולל גרסת הדפסה.</p></a>
-    <a class="tool-card" href="english-review-1-4.html"><div class="lesson-icon">📄</div><h3>דף חזרה · שיעורים 1–4</h3><p>דף חזרה מלא לקראת המבחן, עם בנקי מילים מעורבבים, שאלות, משפטים והפכים.</p></a>
-    <a class="tool-card" href="english-classwork5.html"><div class="lesson-icon">👨‍👩‍👧‍👦</div><h3>עבודת כיתה 5 · My Family</h3><p>עבודת הכיתה המורחבת של שיעור 5: 68 פריטים, בנקי מילים מעורבבים ומפתח תשובות למורה.</p></a>
-    <a class="tool-card" href="english-classwork6.html"><div class="lesson-icon">🍽️</div><h3>עבודת כיתה 6 · Food & Drinks</h3><p>סקרמבל, קריאה והבנת הקשר, תפריט, משימות תקציב ותפזורת מאכלים. כולל גרסת הדפסה ומפתח קצר למורה.</p></a>
-  </div></section>
+
+  <section class="library-group" id="english-games" aria-labelledby="english-games-title">
+    <span class="library-tag">כיתה ז׳ · English</span>
+    <h2 id="english-games-title">🎮 משחקי אנגלית</h2>
+    <ul class="english-game-list">
+      <li><a class="english-game-row" href="english-kahoot-live.html"><span class="english-game-icon" aria-hidden="true">🎯</span><div class="english-game-copy"><h3>English Kahoot Generator</h3><p>משחק חי לפי נושא או בחירה ידנית של קטגוריות וסוגי שאלות.</p><span class="english-game-label">משחק חי · למורה</span></div><span class="english-game-arrow" aria-hidden="true">←</span></a></li>
+      <li><a class="english-game-row" href="mall-live.html"><span class="english-game-icon" aria-hidden="true">🛍️</span><div class="english-game-copy"><h3>קהוט Going to the Mall · שיעור 9</h3><p>משחק חי על אוצר המילים של השיעור. המצגת נשארה ברשימת השיעורים.</p><span class="english-game-label">משחק חי · למורה</span></div><span class="english-game-arrow" aria-hidden="true">←</span></a></li>
+      <li><a class="english-game-row" href="english-word-rush.html"><span class="english-game-icon" aria-hidden="true">⚡</span><div class="english-game-copy"><h3>Word Rush · A to Z</h3><p>מוצאים מילים לפי אות וקטגוריה מול השעון.</p><span class="english-game-label">משחק מילים חי</span></div><span class="english-game-arrow" aria-hidden="true">←</span></a></li>
+      <li><a class="english-game-row" href="english-scramble.html"><span class="english-game-icon" aria-hidden="true">🧩</span><div class="english-game-copy"><h3>Word Scramble · משחק אותיות</h3><p>מסדרים אותיות ובונים מילים בשלוש רמות. אפשר לשחק לבד או בקבוצות.</p><span class="english-game-label">תרגול אישי · תחרות קבוצות</span></div><span class="english-game-arrow" aria-hidden="true">←</span></a></li>
+      <li><a class="english-game-row" href="hanukkah-live.html"><span class="english-game-icon" aria-hidden="true">🕎</span><div class="english-game-copy"><h3>משחקי האנגלית של חנוכה</h3><p>בנק מילים, תרגום מהיר, תפזורת, האזנה ותרגום וגמר משפטים.</p><span class="english-game-label">פעילויות לשיעור חי</span></div><span class="english-game-arrow" aria-hidden="true">←</span></a></li>
+      <li><article class="english-game-row"><span class="english-game-icon" aria-hidden="true">🔥</span><div class="english-game-copy"><h3>Hot Seat</h3><p>תלמיד עם הגב ללוח מנחש מילה לפי רמזים באנגלית מהקבוצה. אסור לומר את המילה עצמה.</p><span class="english-game-label">משחק בכיתה · אוצר מילים · דיבור</span></div></article></li>
+      <li><article class="english-game-row"><span class="english-game-icon" aria-hidden="true">🎭</span><div class="english-game-copy"><h3>Mime &amp; Guess</h3><p>תלמיד ממחיז פעולה בלי לדבר והקבוצה צריכה לנחש באנגלית.</p><span class="english-game-label">משחק בכיתה · פעלים · שגרה</span></div></article></li>
+      <li><article class="english-game-row"><span class="english-game-icon" aria-hidden="true">🔎</span><div class="english-game-copy"><h3>Find Someone Who</h3><p>התלמידים מסתובבים ושואלים שאלות כדי למצוא מישהו שמתאים למשפט.</p><span class="english-game-label">משחק בכיתה · שאלות · דיבור</span></div></article></li>
+      <li><article class="english-game-row"><span class="english-game-icon" aria-hidden="true">🤥</span><div class="english-game-copy"><h3>Two Truths and a Lie</h3><p>שלושה משפטים על עצמי — שניים נכונים ואחד שקר — והכיתה מנחשת.</p><span class="english-game-label">משחק בכיתה · הצגה עצמית</span></div></article></li>
+      <li><article class="english-game-row"><span class="english-game-icon" aria-hidden="true">🏁</span><div class="english-game-copy"><h3>Board Race</h3><p>שתי קבוצות מתחרות בכתיבת מילים על הלוח לפי קטגוריה.</p><span class="english-game-label">משחק בכיתה · שליפה מהירה</span></div></article></li>
+      <li><article class="english-game-row"><span class="english-game-icon" aria-hidden="true">🏃</span><div class="english-game-copy"><h3>Running Dictation</h3><p>טקסט קצר תלוי רחוק. תלמיד רץ, קורא, חוזר ומכתיב לבן הזוג.</p><span class="english-game-label">משחק בכיתה · קריאה · זיכרון · כתיבה</span></div></article></li>
+      <li><article class="english-game-row"><span class="english-game-icon" aria-hidden="true">🏐</span><div class="english-game-copy"><h3>Question Ball</h3><p>זורקים כדור; מי שתופס עונה על שאלה באנגלית ואז זורק הלאה.</p><span class="english-game-label">משחק בכיתה · חזרה · דיבור</span></div></article></li>
+      <li><article class="english-game-row"><span class="english-game-icon" aria-hidden="true">❓</span><div class="english-game-copy"><h3>Guess Who / What</h3><p>הכיתה שואלת שאלות באנגלית עד שמנחשים אדם, חפץ או תחביב.</p><span class="english-game-label">משחק בכיתה · שאלות · אוצר מילים</span></div></article></li>
+      <li><article class="english-game-row"><span class="english-game-icon" aria-hidden="true">💰</span><div class="english-game-copy"><h3>Sentence Auction</h3><p>קבוצות “קונות” משפטים שהן חושבות שנכונים ומרוויחות על דיוק.</p><span class="english-game-label">משחק בכיתה · דקדוק</span></div></article></li>
+      <li><article class="english-game-row"><span class="english-game-icon" aria-hidden="true">4️⃣</span><div class="english-game-copy"><h3>Four Corners</h3><p>כל פינה מייצגת תשובה אחרת; התלמידים בוחרים פינה ומסבירים באנגלית.</p><span class="english-game-label">משחק בכיתה · בחירה · דיבור</span></div></article></li>
+    </ul>
+  </section>
 
   <section class="library-group"><span class="library-tag">כלי עזר</span><h2>תרגול באנגלית</h2><div class="tools-grid">
     <a class="tool-card" href="english-lesson8-presentation.html" style="border:2px solid #88b7e5;background:#f2f8ff"><div class="lesson-icon">🎞️</div><h3>מצגת שיעור 8 · Reading & Games</h3><p>17 שקופיות: Hangman קשה עם רמזים בשלבים, Word Bank, שלוש רמות קריאה, תמונות ותפזורת חיות. נפתח ישירות מהאתר.</p></a>
     <a class="tool-card" href="mall-presentation.html"><div class="lesson-icon">🎞️</div><h3>מצגת שיעור 9 · Going to the Mall</h3><p>מצגת לימודית עצמאית.</p></a>
-    <a class="tool-card" href="mall-live.html"><div class="lesson-icon">🎮</div><h3>קהוט שיעור 9 · Going to the Mall</h3><p>משחק חי עם תלמידים או קבוצות.</p></a>
     <a class="tool-card" href="english-lesson7-presentation.html" style="border:2px solid #88b7e5;background:#f2f8ff"><div class="lesson-icon">🎞️</div><h3>מצגת שיעור 7 · English Challenge</h3><p>10 שקופיות לכיתה: לכל חלק משימה ואז פתרון. נפתח ישירות מהאתר.</p></a>
-    <a class="tool-card" href="english-test-prep.html"><div class="lesson-icon">📚</div><h3>הכנה לבוחן</h3><p>חזרה על שיעורים 1–4, אוצר מילים, מבני משפטים, שאלות ומיני־בוחן.</p></a>
     <a class="tool-card" href="english-vocabulary.html"><div class="lesson-icon">🔤</div><h3>אוצר מילים</h3><p>כל המילים שנאספו משיעורי האנגלית, עם תרגום ומשפטי דוגמה.</p></a>
-    <a class="tool-card" href="english-kahoot-live.html" style="border:2px solid #89aee8;background:#f1f6ff"><div class="lesson-icon">🎯</div><h3>English Kahoot Generator</h3><p>מחולל משחק חי: אפשר פשוט לכתוב נושא כמו “פעלים” והמערכת בונה משחק לבד, או לבחור ידנית קטגוריות, סוגי שאלות, קושי וזמן. כולל קוד חדר, ניקוד ולוח מובילים.</p></a>
-    <a class="tool-card" href="english-word-rush.html" style="border:2px solid #8fd4b4;background:#effbf5"><div class="lesson-icon">⚡</div><h3>Word Rush · A to Z</h3><p>משחק חי באנגלית: Animal, Plant, Object, Profession ו־Personality. טיימר יורד, מילים ננעלות ותרגום לעברית לכל תשובה.</p></a>
-    <a class="tool-card" href="english-scramble.html" style="border:2px solid #9cc3ff;background:#edf5ff"><div class="lesson-icon">🧩</div><h3>Word Scramble · משחק אותיות</h3><p>משחק אינטראקטיבי בשלוש רמות: תרגול אישי או תחרות קבוצות עם טיימר וניקוד.</p></a>
-    <a class="tool-card" href="english-games.html"><div class="lesson-icon">🎮</div><h3>משחקי אנגלית</h3><p>Hot Seat, Mime & Guess ומשחקים נוספים שאפשר לשלב בשיעורים.</p></a>
   </div></section>
 </main>
 <script src="site-nav.js"></script>
