@@ -32,6 +32,21 @@ body[data-host-view="lobby"] #startGame{font-size:1rem;border:2px solid #fff}
 body[data-host-view="lobby"] .qr{display:grid}
 body[data-host-view="lobby"] #lobbyTitle{margin:0 0 14px}
 body[data-host-view="lobby"] #lobbyTotal{display:block;margin-top:8px;color:#526078}
+body[data-host-view="lobby"] .hero,body[data-host-view="lobby"] .top{display:none}
+.summary-head{border-bottom:1px solid #dfe7f2;padding-bottom:15px;margin-bottom:20px}
+.summary-head #lobbyTitle{font-size:clamp(1.7rem,4vw,2.35rem);margin:0 0 10px}
+.summary-settings,.summary-actions{display:flex;gap:8px;flex-wrap:wrap}
+body[data-host-view="lobby"] #lobbyTotal{display:inline-block;margin:0;color:#173b78}
+.summary-settings .pill{font-size:.88rem}
+#lobby .code{font-size:clamp(2.7rem,8vw,4.65rem);letter-spacing:.08em;margin-bottom:12px}
+#lobby .joinlink{display:block;color:#164e9f;margin-block:6px}
+#lobby #copyLink{min-height:44px;color:#173b78;background:#eaf2ff}
+#lobby .qr-block{text-align:center}#lobby .qr-block p{margin:0}
+#lobby .summary-actions{padding-top:17px;margin-top:17px;border-top:1px solid #dfe7f2}
+#lobby #startGame{background:#173b78;color:#fff;border:1px solid #173b78;min-height:46px;font-size:1rem}
+#lobby #startGame:disabled{background:#e4eaf4;color:#47566d;border-color:#e4eaf4;cursor:default}
+#lobby #backToBuilder{background:#fff;color:#173b78;border:1px solid #b9c8dc;min-height:46px}
+@media(max-width:550px){#lobby .summary-actions>.btn{flex:1 0 auto}}
 </style>
 </head>
 <body>
@@ -42,12 +57,10 @@ body[data-host-view="lobby"] #lobbyTotal{display:block;margin-top:8px;color:#526
     <p>Choose categories, question types, difficulty and time — then open a live room for the class.</p>
     <div class="toolbar">
       <button class="btn white" id="newRoom" disabled>New Room — Same Settings</button>
-      <button class="btn ghost" id="copyLink" disabled>Copy Student Link</button>
-      <button class="btn ghost" id="startGame" disabled>Start Game</button>
       <button class="btn ghost" id="revealBtn" disabled>Reveal Answer</button>
       <button class="btn ghost" id="nextBtn" disabled>Next Question</button>
       <button class="btn ghost" id="endGame" type="button" hidden>End Game</button>
-      <button class="btn white" id="backToBuilder" type="button" hidden>Back to Builder</button>
+      <button class="btn white" id="backAfterGame" type="button" hidden>Back to Builder</button>
     </div>
   </section>
 
@@ -92,15 +105,23 @@ body[data-host-view="lobby"] #lobbyTotal{display:block;margin-top:8px;color:#526
       <div id="emptyState"><h2>Open a room to begin</h2><p>A room code, QR code and student link will appear here.</p></div>
 
       <div id="lobby" class="hidden" tabindex="-1" aria-labelledby="lobbyTitle">
-        <h2 id="lobbyTitle">Game Lobby</h2>
+        <div class="summary-head">
+          <h2 id="lobbyTitle">Game Summary</h2>
+          <div class="summary-settings"><span class="pill" id="lobbyTotal"></span><span class="pill" id="lobbySettings"></span></div>
+        </div>
         <div class="room">
           <div>
-            <div class="small">ROOM CODE</div>
+            <div class="small">ROOM PIN / CODE</div>
             <div class="code" id="roomCode">------</div>
-            <div class="joinlink" id="joinLink"></div>
-            <p><b>Share the room code or scan the QR code.</b> <span id="lobbyTotal"></span></p>
+            <div class="small">STUDENT LINK</div>
+            <a class="joinlink" id="joinLink"></a>
+            <button class="btn" id="copyLink" type="button" disabled>Copy Student Link</button>
           </div>
-          <div class="qr" id="qr"></div>
+          <div class="qr-block"><p class="small">SCAN TO JOIN</p><div class="qr" id="qr"></div></div>
+        </div>
+        <div class="summary-actions">
+          <button class="btn summary-start" id="startGame" type="button" disabled>Start Game</button>
+          <button class="btn summary-back" id="backToBuilder" type="button">Back to Builder</button>
         </div>
       </div>
 
@@ -185,14 +206,14 @@ function setView(id){
   $('builderView').hidden=live||id==='lobby';
   $('startGame').hidden=live;
   $('endGame').hidden=!live||id==='finalView';
-  $('backToBuilder').hidden=id!=='finalView'&&id!=='lobby';
+  $('backAfterGame').hidden=id!=='finalView';
   ['emptyState','lobby','questionView','revealView','finalView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
   if(id==='lobby'){window.scrollTo(0,0);$('lobby').focus({preventScroll:true});}
   if(id==='questionView'||id==='revealView'||id==='finalView'){
     window.scrollTo(0,0);
     if(id==='questionView'&&previous!=='questionView')$('questionView').focus({preventScroll:true});
     if(id==='revealView')$('nextBtn').focus({preventScroll:true});
-    if(id==='finalView')$('backToBuilder').focus({preventScroll:true});
+    if(id==='finalView')$('backAfterGame').focus({preventScroll:true});
   }
 }
 function joinUrl(){const u=new URL('english-kahoot-join.html',location.href);u.searchParams.set('room',code);return u.href;}
@@ -246,8 +267,13 @@ function makeRoom(){
   connectRoom();
 }
 function connectRoom(){
-  setView('lobby');$('lobbyTotal').textContent=currentDeck.length+' questions';$('roomCode').textContent=code;$('joinLink').textContent=joinUrl();$('copyLink').disabled=false;$('startGame').disabled=true;$('nextBtn').disabled=true;$('revealBtn').disabled=true;
-  $('qr').innerHTML='';if(window.QRCode)new QRCode($('qr'),{text:joinUrl(),width:160,height:160});
+  setView('lobby');$('lobbyTotal').textContent=currentDeck.length+' questions';
+  const difficulty={mixed:'Mixed',easy:'Easy',medium:'Medium',hard:'Hard'}[generatedConfig?.difficulty];
+  const settings=[generatedConfig?.time?generatedConfig.time+' sec per question':'',difficulty||'',generatedConfig?.topic||''].filter(Boolean);
+  $('lobbySettings').hidden=!settings.length;$('lobbySettings').textContent=settings.join(' · ');
+  $('roomCode').textContent=code;const studentUrl=joinUrl();
+  $('joinLink').href=studentUrl;$('joinLink').textContent=studentUrl;$('copyLink').disabled=false;$('startGame').disabled=true;$('nextBtn').disabled=true;$('revealBtn').disabled=true;
+  $('qr').innerHTML='';if(window.QRCode)new QRCode($('qr'),{text:studentUrl,width:160,height:160});
   const room=code;
   const roomChannel=sb.channel(U.topic(room),{config:{broadcast:{ack:true,self:true},presence:{key:'host-'+hostId},private:false}});
   channel=roomChannel;
@@ -379,7 +405,7 @@ $('newRoom').onclick=makeRoom;
 $('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copyLink').textContent='Copied ✓';setTimeout(()=>$('copyLink').textContent='Copy Student Link',1200);}catch(e){prompt('Copy this link:',joinUrl());}};
 $('startGame').onclick=()=>{if(phase==='lobby'&&!$('startGame').disabled&&currentDeck.length)startQuestion(0);};
 $('endGame').onclick=()=>{if((phase==='question'||phase==='reveal')&&confirm('End this game and show the final scores?'))finish();};
-$('backToBuilder').onclick=()=>{
+$('backToBuilder').onclick=$('backAfterGame').onclick=()=>{
   if(phase!=='finished'&&phase!=='lobby')return;
   clearTimer();
   const oldChannel=channel;
