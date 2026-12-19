@@ -247,13 +247,10 @@ test('English lesson 4 teaches the approved subject and because vocabulary', asy
 });
 
 
-test('English library exposes a test-prep page for lessons 1 to 4', async () => {
+test('the test-prep page still exists but is not listed in the English library', async () => {
   const library = await read('english.html');
-  const prepUrl = new URL('../english-test-prep.html', import.meta.url);
-
-  assert.equal(existsSync(prepUrl), true);
-  assert.match(library, /href="english-test-prep\.html"/);
-  assert.match(library, /הכנה לבוחן/);
+  assert.ok(existsSync(new URL('../english-test-prep.html', import.meta.url)));
+  assert.doesNotMatch(library, /href="english-test-prep\.html"/);
 });
 
 test('English test-prep page reviews lessons 1 to 4 in one column', async () => {
@@ -375,16 +372,13 @@ test('English lesson 5 moves from teacher questions to activities and independen
 });
 
 
-test('English library exposes assessments and classwork inside the English page', async () => {
+test('assessment materials remain available without an assessment section in the English library', async () => {
   const library = await read('english.html');
-
-  assert.match(library, /בחינות ועבודות כיתה/);
-  assert.match(library, /href="english-test1\.html"/);
-  assert.match(library, /href="english-review-1-4\.html"/);
-  assert.match(library, /href="english-classwork5\.html"/);
-  assert.match(library, /מבחן 1/);
-  assert.match(library, /דף חזרה.*1–4/is);
-  assert.match(library, /עבודת כיתה 5/);
+  assert.doesNotMatch(library, /בחינות ועבודות כיתה/);
+  for (const path of ['english-test1.html', 'english-review-1-4.html', 'english-classwork5.html', 'english-classwork6.html']) {
+    assert.ok(existsSync(new URL('../' + path, import.meta.url)), path);
+    assert.ok(!library.includes('href="' + path + '"'), path + ' should not be listed');
+  }
 });
 
 test('English test 1 is printable and keeps word banks shuffled away from answer order', async () => {
@@ -421,3 +415,4 @@ test('English classwork 5 publishes the expanded My Family practice with shuffle
   assert.match(html, /14\. After school, we .* to music in the car/i);
   assert.match(html, /Teacher Key/i);
 });
+
