@@ -96,11 +96,11 @@ function runHost(){
   return base;
  }
  function sendState(){return publish(ch,'state',data());}
- function startRoom(mode,selected){
+ function startRoom(mode,selected,prepared=false){
   if(!selected.length){status('בחרו לפחות נושא אחד וסוג שאלה אחד שיש ביניהם התאמה.',true);return;}
   groups=B.rounds.map(r=>({...r,items:selected.filter(q=>q.round===r.id).map(q=>B.shuffleQuestion(q))})).filter(g=>g.items.length);
   gi=0;qi=0;seq=0;marks=[];players.clear();answers.clear();ready=false;
-  title=mode==='core'?'מסלול קצר':mode==='full'?'מסלול מלא':'בחירה ידנית';
+  title=prepared?'משחק מוכן':mode==='core'?'מסלול קצר':mode==='full'?'מסלול מלא':'בחירה ידנית';
   room=window.EnglishKahootLive.roomCode();state='lobby';
   $('summary').textContent=title+' · '+total()+' שאלות · '+groups.length+' סבבים';
   $('pin').textContent=room;
@@ -174,6 +174,8 @@ function runHost(){
    add(box,el('h2','המשחק הסתיים'),el('p','עכשיו בונים הרגל אחד: '+goal));board(box,ranking());
   }
  }
+ if(new URLSearchParams(location.search).get('builder')==='1')show('builder',true);
+ else startRoom('full',B.select('full'),true);
 }
 
 function runGuest(){

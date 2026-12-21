@@ -38,5 +38,5 @@ test('teacher, player and projector entry exist without leaking keys in projecto
  const h=readFileSync('habits-live.html','utf8'), p=readFileSync('habits-live-player.html','utf8'),l=readFileSync('lesson-habits.html','utf8');
  for(const x of ['autoBuild','manualBuild','startGame','backToBuilder','joinLink','projectLink','qr','playerList'])assert.match(h,new RegExp('id="'+x+'"'));
  assert.match(p,/id="joinForm"/);assert.doesNotMatch(p,/habits-live-bank\.js/);
- assert.match(l,/href="habits-live\.html"/);
+ assert.match(l,/href="habits-live\.html\?ready=1"/);
 });

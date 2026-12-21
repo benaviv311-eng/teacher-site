@@ -39,7 +39,17 @@ test('host, two guest roles, auto advance, scoring, manual round review, final a
   if(bank)vm.runInContext(readFileSync('habits-live-bank.js','utf8'),c);
   vm.runInContext(readFileSync('habits-live.js','utf8'),c);return {elements,c};
  }
- const h=page('habits-live.html','https://example.test/habits-live.html','host',true);
+ const ready=page('habits-live.html','https://example.test/habits-live.html?ready=1','host',true);
+ await settle();
+ assert.equal(ready.elements.lobby.hidden,false);
+ assert.equal(ready.elements.builder.hidden,true);
+ assert.match(ready.elements.summary.textContent,/40 שאלות/);
+ assert.match(ready.elements.pin.textContent,/^\d{6}$/);
+ assert.ok(ready.elements.qr.children.length);
+ assert.equal(ready.elements.startGame.disabled,true);
+ ready.elements.backToBuilder.onclick();
+ const h=page('habits-live.html','https://example.test/habits-live.html?builder=1','host',true);
+ assert.equal(h.elements.builder.hidden,false);
  const H=h.elements;
  H.manualBuild.onclick();assert.match(H.status.textContent,/בחרו/);
  H.route.value='full';H.autoBuild.onclick();
