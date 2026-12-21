@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 
 class Element {
- constructor(tag='div'){this.tagName=tag.toUpperCase();this.children=[];this.attrs={};this.value='';}
+ constructor(tag='div'){this.tagName=tag.toUpperCase();this.children=[];this.attrs={};this.style={};this.value='';}
  append(...nodes){this.children.push(...nodes);}
  replaceChildren(...nodes){this.children=nodes;}
  setAttribute(k,v){this.attrs[k]=v;}
@@ -12,7 +12,7 @@ class Element {
  querySelectorAll(q){return this.children.flatMap(n=>n instanceof Element?n.children.filter(x=>x instanceof Element&&x.tagName==='INPUT'&&x.checked):[]);}
 }
 const settle=async()=>{for(let i=0;i<12;i++)await Promise.resolve();};
-test('host, two guest roles, auto advance, scoring, manual round review, final and return',async()=>{
+test('English-style live question reveal, manual next, scoring, timer and podium',async()=>{
  const rooms=new Map(),states=[],timers=new Map();
  let ts=1000,serial=0;
  function client(){
@@ -63,28 +63,38 @@ test('host, two guest roles, auto advance, scoring, manual round review, final a
  assert.equal(H.playersCount.textContent,1);
  assert.equal(H.startGame.disabled,false);
  H.startGame.onclick();assert.equal(H.hostGame.hidden,false);
- assert.match(p.elements.guestContent.children[1].textContent,/נועה/);
- assert.match(s.elements.guestContent.children[1].textContent,/נועה/);
+ assert.equal(p.elements.guestContent.children[1].textContent,states.at(-1).question.q);
+ assert.equal(s.elements.guestContent.children[1].textContent,states.at(-1).question.q);
  const active=()=>states.findLast(x=>x.phase==='active');
  assert.ok(!('c' in active().question)&&!('e' in active().question));
  H.hostKey.onclick();assert.equal(H.hostContent.children.at(-1).className,'teacher-key');
  assert.equal(s.elements.guestContent.children.find(x=>x.className==='teacher-key'),undefined);
- const btn=p.elements.guestContent.children[2].children.find(x=>x.textContent==='ביצוע התנועות');
+ const q=h.c.HabitsBank.bank.find(q=>q.id===states.at(-1).question.id);
+ const btn=p.elements.guestContent.children[2].children.find(x=>x.children?.some(y=>y.textContent===q.a[q.c]));
  assert.ok(btn);await btn.onclick();assert.match(H.hostContent.children.find(x=>x.id==='answerCount').textContent,/^1 /);
  function step(){
   const t=[...timers].find(([,x])=>x.c===h.c && x.ms>5000);
   assert.ok(t,'host timer scheduled');
   ts+=t[1].ms;t[1].fn();
  }
- step();assert.match(p.elements.guestContent.children[1].textContent,/תמר/);
- step();const first=states.at(-1);
- assert.equal(first.phase,'review');assert.equal(first.rows[0].correctCount,1);
- assert.equal(first.rows.length,2);assert.ok(first.leaderboard[0].points>=1000);
- for(let i=1;i<=5;i++){H.nextRound.onclick();while(states.at(-1).phase==='active')step();}
- assert.equal(states.at(-1).phase,'review');
- assert.equal(states.at(-1).rows.length,3);
+ const early=[...timers].find(([,x])=>x.c===h.c && x.ms===350);
+ assert.ok(early,'all answers lead to an automatic reveal');
+ ts+=350;early[1].fn();
+ const first=states.at(-1);assert.equal(first.phase,'reveal');
+ assert.equal(first.result.correctCount,1);
+ assert.equal(first.result.distribution.reduce((a,b)=>a+b,0),1);
+ assert.ok(first.result.points[first.leaderboard[0].id]>500);
+ assert.equal(first.index,1);
+ assert.match(p.elements.guestMeta.textContent,/1 מתוך 13/);
+ assert.match(p.elements.guestContent.children[0].textContent,/נכון/);
+ H.nextRound.onclick();
+ assert.equal(states.at(-1).index,2);
+ assert.equal(p.elements.guestContent.children[1].textContent,states.at(-1).question.q);
+ step();assert.equal(states.at(-1).phase,'reveal');assert.equal(states.at(-1).result.answered,0);
+ for(let i=2;i<13;i++){H.nextRound.onclick();step();assert.equal(states.at(-1).phase,'reveal');}
  H.nextRound.onclick();assert.equal(states.at(-1).phase,'finished');
  assert.equal(p.elements.guestContent.children[0].textContent,'המשחק הסתיים');
  assert.equal(s.elements.guestContent.children[0].textContent,'המשחק הסתיים');
+ assert.ok(H.hostContent.children.some(x=>x.className==='podium'));
  H.backAfter.onclick();assert.equal(H.builder.hidden,false);
 });

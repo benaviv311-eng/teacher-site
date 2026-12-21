@@ -59,7 +59,22 @@ function shuffleQuestion(q,rng=Math.random){
  for(let i=x.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[x[i],x[j]]=[x[j],x[i]];}
  return {...q,a:x.map(y=>y.v),c:x.findIndex(y=>y.ok)};
 }
+function mix(values,rng){
+ const out=[...values];for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;
+}
+function arrange(deck,rng=Math.random){
+ const slots=mix(Array.from({length:deck.length},(_,i)=>i%3),rng);
+ let offset=0;
+ return rounds.map(r=>{
+  const batch=deck.filter(q=>q.round===r.id);
+  const ordered=mix(batch.filter(q=>q.id!==40),rng).concat(batch.filter(q=>q.id===40));
+  return {...r,items:ordered.map(source=>{
+   const q=shuffleQuestion(source,rng),next=slots[offset++];
+   [q.a[next],q.a[q.c]]=[q.a[q.c],q.a[next]];q.c=next;return q;
+  })};
+ }).filter(r=>r.items.length);
+}
 function publicQuestion(q){return {id:q.id,q:q.q,a:q.a,t:q.t};}
-function score(ok,remaining,duration){return ok?1000+Math.round(100*Math.max(0,Math.min(1,remaining/duration))):0;}
-globalThis.HabitsBank={rounds,types,bank,select,shuffleQuestion,publicQuestion,score};
+function score(ok,remaining,duration){return ok?500+Math.round(500*Math.max(0,Math.min(1,remaining/duration))):0;}
+globalThis.HabitsBank={rounds,types,bank,select,shuffleQuestion,publicQuestion,score,arrange};
 })();

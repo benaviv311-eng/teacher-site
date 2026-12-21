@@ -32,11 +32,20 @@ test('shuffling preserves keys and active payload omits answer and explanation',
  assert.equal(Object.hasOwn(p,'c'),false);assert.equal(Object.hasOwn(p,'e'),false);
  assert.equal(h.score(false,1000,20000),0);
  assert.ok(h.score(true,20000,20000)>h.score(true,0,20000));
- assert.ok(h.score(true,20000,20000)-h.score(true,0,20000)<=100);
+ assert.equal(h.score(true,20000,20000),1000);assert.equal(h.score(true,0,20000),500);
 });
 test('teacher, player and projector entry exist without leaking keys in projector HTML',()=>{
  const h=readFileSync('habits-live.html','utf8'), p=readFileSync('habits-live-player.html','utf8'),l=readFileSync('lesson-habits.html','utf8');
- for(const x of ['autoBuild','manualBuild','startGame','backToBuilder','joinLink','projectLink','qr','playerList'])assert.match(h,new RegExp('id="'+x+'"'));
- assert.match(p,/id="joinForm"/);assert.doesNotMatch(p,/habits-live-bank\.js/);
+ for(const x of ['autoBuild','manualBuild','startGame','backToBuilder','joinLink','projectLink','qr','playerList','revealNow','newRoom','hostTimeBar','questionLimit','paceOverride','difficulty'])assert.match(h,new RegExp('id="'+x+'"'));
+ assert.match(p,/id="joinForm"/);assert.match(p,/id="guestTimeBar"/);assert.doesNotMatch(p,/habits-live-bank\.js/);
  assert.match(l,/href="habits-live\.html\?ready=1"/);
+});
+
+test('room order varies within a round, answer positions stay balanced and final stays last',()=>{
+ const h=load(),g=h.arrange(h.select('full'),()=>0.23),qs=g.flatMap(x=>[...x.items]);
+ assert.equal(qs.length,40);assert.equal(qs.at(-1).id,40);
+ assert.notDeepEqual(qs.map(x=>x.id),[...h.bank.map(x=>x.id)]);
+ const counts=[0,0,0];
+ for(const q of qs){counts[q.c]++;const original=h.bank[q.id-1];assert.equal(q.a[q.c],original.a[original.c]);}
+ assert.equal(Math.max(...counts)-Math.min(...counts),1);
 });
