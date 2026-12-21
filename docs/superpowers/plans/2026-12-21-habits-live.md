@@ -1,0 +1,2 @@
+# Habits Live Implementation Plan
+Use existing English Realtime credentials and QR convention, isolated channel name, no database changes. Register a self-contained Hebrew experience from lesson 2. First test the 40 item bank, core route, blank manual filters, shuffle and answer visibility. Then test builder to lobby to student/board with browser. Verify old suite and publish entry point only after assets are available.
