@@ -25,3 +25,12 @@ test('nutrition library links the advertising presentation',()=>{
   assert.match(library,/href="nutrition-advertising-slides\.html"/);
   assert.match(library,/אוכל ופרסום — מה מנסים למכור לנו\?/);
 });
+
+
+test('food advertising deck contains readable lesson text and images',()=>{
+  assert.ok((html.match(/":\`<p>/g)||[]).length>=35,'expected deep readable text on most content slides');
+  assert.ok((html.match(/credit:"Pexels/g)||[]).length>=6,'expected meaningful images across the deck');
+  assert.match(html,/deepText\[s\.title\]/);
+  assert.match(html,/imageByTitle\[s\.title\]/);
+  assert.match(html,/textOnly\(extra\)/);
+});
