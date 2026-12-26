@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Day | Going to the Mall</title>
+<link rel="stylesheet" href="mall-game-day.css?v=1">
+</head>
+<body>
+<header class="top"><a class="brand" href="english.html" aria-label="Back to English">← BenAviv Games</a><span class="badge" id="roleBadge">TEACHER</span><button class="secondary screen" id="fullscreen" title="Full screen">⛶ Full screen</button><a class="link" id="switchMode" href="?role=student">Student screen ↗</a></header>
+<main>
+<section class="hero" id="hero"><div class="eyebrow">ENGLISH · LESSON 10</div><h1>Game Day <span>🏆</span></h1><p>Going to the Mall · Ready, set, shop!</p><div class="chips"><span>35 Translation</span><span>15 Opposite pairs</span><span>10 Sentences</span><span>10 Odd One Out</span></div></section>
+<section id="setup" class="panel">
+<h2 id="setupTitle">Create a live game</h2>
+<div id="hostSetup"><label for="questionSeconds">Time per question</label><select id="questionSeconds"><option value="12">12 seconds</option><option value="18" selected>18 seconds</option><option value="25">25 seconds</option></select><p class="muted">Matching: 60 seconds · 15 pairs · Four rounds in sequence.</p><button class="primary" id="create">Create room</button></div>
+<div id="studentSetup" hidden><label for="room">Room code</label><input id="room" maxlength="6" inputmode="numeric" placeholder="123456" autocomplete="off"><label for="name">Your nickname</label><input id="name" maxlength="24" placeholder="Name" autocomplete="off"><button class="primary" id="join">Join game</button></div>
+<p id="connection" role="status" class="muted"></p></section>
+<section id="lobby" class="panel" hidden>
+<div id="teacherLobby" class="lobby-grid"><div><p class="eyebrow">ROOM CODE</p><strong id="code" class="room-code">------</strong><p class="muted">Students scan or type the code.</p><a id="joinLink" class="link" href="?role=student" target="_blank" rel="noopener">Open student link</a> <button id="copy" class="secondary">Copy link</button><div id="qr" aria-label="Student QR code"></div></div><div><h2>Players <span id="count" class="badge">0</span></h2><div id="players" class="ranks"></div><button id="start" class="primary" disabled>Start game</button></div></div>
+<div id="studentLobby" hidden><div class="waiting-icon">🎮</div><h2>Waiting for the teacher</h2><p id="hello"></p><p class="muted">You're in! Keep this screen open.</p></div></section>
+<section id="game" hidden>
+<div class="roundbar"><span id="round" class="round">Translation</span><span id="counter"></span><span id="ownScore" class="score"></span></div>
+<div class="layout"><div class="panel game-panel">
+<div class="timer-row" id="timerRow"><span class="eyebrow">TIME LEFT</span><strong id="timer" aria-live="off">18</strong><div class="track"><div id="timeBar"></div></div></div>
+<h2 id="prompt"></h2><div id="board" class="board" aria-label="Game choices"></div>
+<div id="status" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls" hidden><button class="primary" id="reveal">Reveal</button><button class="primary" id="next" hidden>Next</button><button class="secondary" id="skip" hidden>Skip to matching round</button><button class="secondary" id="end">End game</button></div>
+</div><aside class="panel standings"><h2>Leaderboard 🏅</h2><div id="leaderboard" class="ranks"></div><p id="participation" class="muted"></p></aside></div>
+</section>
+<section id="final" class="panel" hidden><div class="eyebrow">GAME COMPLETE</div><h2>Final results 🏆</h2><div id="podium"></div><div id="finalRanks" class="ranks"></div><p id="finalScore"></p><a class="primary" id="again" href="mall-game-day.html">Play again</a></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="english-kahoot-live-common.js"></script>
+<script src="mall-game-day-bank.js?v=1"></script>
+<script src="mall-game-day-engine.js?v=1"></script>
+<script src="mall-game-day-ui.js?v=1"></script>
+</body>
+</html>
