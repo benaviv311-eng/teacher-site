@@ -9,3 +9,5 @@ body[data-role=student] .layout{grid-template-columns:minmax(0,1fr)}body[data-ro
 @media(max-width:390px){.board:not(.match-board){grid-template-columns:1fr}.word-card{font-size:12px;min-height:50px}}
 
 .screen{min-height:34px;padding:7px 10px;font-size:13px}.screen[hidden]{display:none!important}
+
+.round-review{margin:16px 0;padding:16px;background:#e8f0ff;border:2px solid #b8ccf8;border-radius:14px}.round-review h3{margin:0 0 8px;color:#13254c}.round-review p{line-height:1.6}.round-review details{background:white;border-radius:10px;padding:10px}.round-review summary{cursor:pointer;font-weight:800}.round-review ol{max-height:300px;overflow:auto;margin:10px 0;padding-inline-start:25px}.round-review li{padding:8px 0;border-bottom:1px solid #e0e7f2}.round-review small{color:#626e83;display:block}.round-review div{font-weight:700}#autoNext{background:#eef4ff;font-weight:800}

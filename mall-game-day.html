@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Game Day | Going to the Mall</title>
-<link rel="stylesheet" href="mall-game-day.css?v=1">
+<link rel="stylesheet" href="mall-game-day.css?v=2">
 </head>
 <body>
 <header class="top"><a class="brand" href="english.html" aria-label="Back to English">← BenAviv Games</a><span class="badge" id="roleBadge">TEACHER</span><button class="secondary screen" id="fullscreen" title="Full screen">⛶ Full screen</button><a class="link" id="switchMode" href="?role=student">Student screen ↗</a></header>
@@ -23,6 +23,7 @@
 <div class="timer-row" id="timerRow"><span class="eyebrow">TIME LEFT</span><strong id="timer" aria-live="off">18</strong><div class="track"><div id="timeBar"></div></div></div>
 <h2 id="prompt"></h2><div id="board" class="board" aria-label="Game choices"></div>
 <div id="status" class="feedback" role="status" aria-live="polite"></div>
+<div id="autoNext" class="feedback" hidden></div><section id="roundReview" class="round-review" hidden></section>
 <div id="controls" class="controls" hidden><button class="primary" id="reveal">Reveal</button><button class="primary" id="next" hidden>Next</button><button class="secondary" id="skip" hidden>Skip to matching round</button><button class="secondary" id="end">End game</button></div>
 </div><aside class="panel standings"><h2>Leaderboard 🏅</h2><div id="leaderboard" class="ranks"></div><p id="participation" class="muted"></p></aside></div>
 </section>
@@ -32,7 +33,7 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="english-kahoot-live-common.js"></script>
 <script src="mall-game-day-bank.js?v=1"></script>
-<script src="mall-game-day-engine.js?v=1"></script>
-<script src="mall-game-day-ui.js?v=1"></script>
+<script src="mall-game-day-engine.js?v=2"></script>
+<script src="mall-game-day-ui.js?v=2"></script>
 </body>
 </html>

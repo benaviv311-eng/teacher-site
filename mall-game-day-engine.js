@@ -14,12 +14,12 @@ function buildDeck(bank,opts={}){
  ];
 }
 class Game{
- constructor(deck,clock=Date.now){if(!Array.isArray(deck)||!deck.length)throw Error('Empty deck');this.deck=deck;this.clock=clock;this.players=new Map;this.phase='lobby';this.index=-1;this.endsAt=0;this.startedAt=0;this.responses=new Map;this.points=new Map;}
+ constructor(deck,clock=Date.now){if(!Array.isArray(deck)||!deck.length)throw Error('Empty deck');this.deck=deck;this.clock=clock;this.players=new Map;this.phase='lobby';this.index=-1;this.endsAt=0;this.startedAt=0;this.responses=new Map;this.points=new Map;this.advanceAt=0;this.roundReview=[];}
  join(id,name){if(typeof id!=='string'||id.length<1||id.length>100||typeof name!=='string'||!name.trim()||name.length>40)return false;const p=this.players.get(id);if(p){p.name=name.trim();return true;}if(this.phase!=='lobby')return false;this.players.set(id,{name:name.trim(),score:0});return true;}
  leave(id){if(this.phase==='lobby')this.players.delete(id);}
  get current(){return this.deck[this.index];}
  start(){if(this.phase!=='lobby'||!this.players.size)return false;return this.begin(0);}
- begin(i){if(i>=this.deck.length){this.phase='finished';return true;}this.index=i;this.phase='question';this.startedAt=this.clock();this.endsAt=this.startedAt+this.current.seconds*1000;this.responses=new Map;this.points=new Map;return true;}
+ begin(i){if(i>=this.deck.length){this.phase='finished';return true;}if(this.current?.kind!==this.deck[i].kind)this.roundReview=[];this.index=i;this.phase='question';this.advanceAt=0;this.startedAt=this.clock();this.endsAt=this.startedAt+this.current.seconds*1000;this.responses=new Map;this.points=new Map;return true;}
  active(id,i){return this.phase==='question'&&this.index===i&&this.players.has(id)&&this.clock()<=this.endsAt;}
  answer(id,i,choice){const q=this.current;if(!this.active(id,i)||q.kind==='match'||this.responses.has(id)||!Number.isInteger(choice)||choice<0||choice>=q.options.length)return {ok:false};
   this.responses.set(id,{choice,at:this.clock()});return {ok:true};}
@@ -37,7 +37,13 @@ class Game{
    if(q.kind==='match'&&r){pts=(r.matched.size/2)*100;if(r.completedAt!==null)pts+=Math.round(Math.max(0,Math.min(1,(this.endsAt-r.completedAt)/(q.seconds*1000)))*500);}
    else if(r&&q.options[r.choice]===q.correct){pts=500+Math.round(Math.max(0,Math.min(1,(this.endsAt-r.at)/(q.seconds*1000)))*500);}
    this.points.set(id,pts);p.score+=pts;
-  }return true;}
+  }
+  const correctCount=q.kind==='match'?[...this.responses.values()].reduce((n,r)=>n+(r.matched?.size||0)/2,0):[...this.responses.values()].filter(r=>q.options[r.choice]===q.correct).length;
+  const words=q.kind==='match'?new Map(q.cards.map(c=>[c.id,c.word])):null;
+  this.roundReview.push({prompt:q.prompt,correct:q.kind==='match'?q.pairs.map(p=>p.map(id=>words.get(id)).join(' ↔ ')).join(' · '):q.correct,explanation:q.explanation||'',correctCount,possible:this.players.size*(q.kind==='match'?q.pairs.length:1)});
+  this.advanceAt=this.deck[this.index+1]?.kind===q.kind?this.clock()+3500:0;
+  return true;}
+ tick(){if(this.phase==='question'&&this.clock()>=this.endsAt)return this.reveal();if(this.phase==='reveal'&&this.advanceAt&&this.clock()>=this.advanceAt)return this.next();return false;}
  next(){if(this.phase!=='reveal')return false;return this.begin(this.index+1);}
  finish(){if(this.phase==='question')this.reveal();this.phase='finished';}
  leaderboard(){return [...this.players].map(([id,p])=>({id,name:p.name,score:p.score})).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));}
@@ -45,7 +51,8 @@ class Game{
   if(q){question={kind:q.kind,prompt:q.prompt,seconds:q.seconds};if(q.kind==='match'){question.cards=q.cards;if(reveal)question.pairs=q.pairs;}
    else{question.options=q.options;if(reveal){question.correct=q.correct;question.explanation=q.explanation;}}}
   const dist=q&&q.kind!=='match'&&reveal?q.options.map((_,i)=>[...this.responses.values()].filter(r=>r.choice===i).length):null;
-  return {phase:this.phase,index:this.index,total:this.deck.length,endsAt:this.endsAt,question,leaderboard:this.leaderboard(),count:this.players.size,submitted:q?.kind==='match'?[...this.responses.values()].filter(r=>r.completedAt!==null).length:this.responses.size,selected:own?.choice??null,matched:[...(own?.matched||[])],myPoints:this.points.get(id)||0,score:this.players.get(id)?.score||0,distribution:dist,joined:this.players.has(id),round:q?names[q.kind]:''};
+  const roundSummary=reveal&&!this.advanceAt?{kind:q.kind,questions:this.roundReview.length,review:this.roundReview}:null;
+  return {phase:this.phase,index:this.index,total:this.deck.length,endsAt:this.endsAt,advanceAt:this.advanceAt,roundSummary,question,leaderboard:this.leaderboard(),count:this.players.size,submitted:q?.kind==='match'?[...this.responses.values()].filter(r=>r.completedAt!==null).length:this.responses.size,selected:own?.choice??null,matched:[...(own?.matched||[])],myPoints:this.points.get(id)||0,score:this.players.get(id)?.score||0,distribution:dist,joined:this.players.has(id),round:q?names[q.kind]:''};
  }
 }
 const api={shuffle,buildDeck,Game,names};if(typeof module==='object'&&module.exports)module.exports=api;else root.MallGameDayEngine=api;

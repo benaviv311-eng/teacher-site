@@ -101,6 +101,17 @@ function receiveSync(p){
    else if(n.selected!==null)status('Answer sent ✓','success');else status('Time is up.');}
  }else render(n,changed);
 }
+const explanations={
+ translation:{title:'Translation · תרגום',text:'מזהים את המשמעות המדויקת של מילה או ביטוי. למשל: receipt = קבלה; refund = החזר כספי. שימו לב להבדל ביניהם.'},
+ match:{title:'Opposites · הפכים',text:'הפכים עוזרים לזכור מילים בזוגות: tight ↔ loose, in stock ↔ out of stock. התאמה נכונה חשובה יותר מניחוש מהיר.'},
+ sentence:{title:'Complete the Sentence · השלמת משפט',text:'משתמשים ברמזים במשפט כדי להבין מה חסר. אם המוצר לא עובד ורוצים את הכסף חזרה, הביטוי הוא get a refund.'},
+ semantic:{title:'Odd One Out · שדה סמנטי',text:'מחפשים מה משותף לשלוש מילים. לדוגמה, affordable, overpriced, bargain קשורות למחיר; crowded קשורה לעומס אנשים.'}
+};
+function renderReview(n){
+ const el=$('roundReview'),r=n.roundSummary;el.hidden=!r;if(!r)return;
+ const info=explanations[r.kind],rows=r.review.map(v=>'<li><b>'+esc(v.prompt)+'</b><div dir="auto">'+esc(v.correct)+'</div>'+(v.explanation&&v.explanation!==v.correct?'<small dir="auto">'+esc(v.explanation)+'</small>':'')+'<small> · '+v.correctCount+' / '+v.possible+' correct</small></li>').join('');
+ el.innerHTML='<h3>'+esc(info.title)+'</h3><p dir="rtl">'+esc(info.text)+'</p><details'+(!student?' open':'')+'><summary>Review answers · '+r.questions+' question'+(r.questions===1?'':'s')+'</summary><ol>'+rows+'</ol></details><p class="muted">'+(student?'Waiting for the teacher to continue.':'Explain the results, then start the next game.')+'</p>';
+}
 function renderHostParticipation(n){$('participation').textContent=n.question?.kind==='match'?n.submitted+' / '+n.count+' completed all pairs':n.submitted+' / '+n.count+' answered';}
 function render(n,changed=true){
  if(!n)return;s=n;
@@ -118,7 +129,7 @@ function render(n,changed=true){
  $('ownScore').textContent=student?n.score+' pts':'Room '+code;
  $('timerRow').hidden=n.phase!=='question';$('prompt').textContent=q.prompt;
  $('controls').hidden=student;$('reveal').hidden=n.phase!=='question';$('next').hidden=n.phase!=='reveal';$('skip').hidden=student||n.phase!=='reveal'||q.kind!=='translation';
- $('next').textContent='Next';ranks($('leaderboard'),n.leaderboard);if(!student)renderHostParticipation(n);
+ $('next').textContent=n.roundSummary?(n.index===n.total-1?'Final results':'Next game'):'Next now';renderReview(n);$('autoNext').hidden=n.phase!=='reveal'||!n.advanceAt;ranks($('leaderboard'),n.leaderboard);if(!student)renderHostParticipation(n);
  renderBoard(n);drawTimer();
  if(n.phase==='reveal'){
   if(student){
@@ -153,8 +164,10 @@ function submit(type,fields){
 }
 function selectCard(id){if(pending||wrong.size||!s||Date.now()>s.endsAt)return;if(selection===id){selection=null;renderBoard(s);return;}if(!selection){selection=id;renderBoard(s);return;}submit('match',{a:selection,b:id});}
 function drawTimer(){
- if(!s||s.phase!=='question'||!s.question)return;const ms=Math.max(0,s.endsAt-Date.now());$('timer').textContent=Math.ceil(ms/1000);$('timeBar').style.width=(100*ms/(s.question.seconds*1000))+'%';
- if(ms<=0){if(!student&&game?.phase==='question'){game.reveal();broadcastState();}else if(student){for(const x of $('board').querySelectorAll('button'))x.disabled=true;if(!pending&&s.selected===null&&s.matched.length!==30)status('Time is up!');}}
+ if(!s||!s.question)return;
+ if(s.phase==='reveal'){$('autoNext').hidden=!s.advanceAt;if(s.advanceAt)$('autoNext').textContent='Next question in '+Math.max(0,Math.ceil((s.advanceAt-Date.now())/1000))+'s';if(!student&&game?.tick())broadcastState();return;}
+ if(s.phase!=='question')return;const ms=Math.max(0,s.endsAt-Date.now());$('timer').textContent=Math.ceil(ms/1000);$('timeBar').style.width=(100*ms/(s.question.seconds*1000))+'%';
+ if(ms<=0){if(!student&&game?.tick()){broadcastState();}else if(student){for(const x of $('board').querySelectorAll('button'))x.disabled=true;if(!pending&&s.selected===null&&s.matched.length!==30)status('Time is up!');}}
 }
 setInterval(drawTimer,150);
 $('create').onclick=createRoom;$('join').onclick=joinRoom;$('name').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom();});$('room').addEventListener('keydown',e=>{if(e.key==='Enter')$('name').focus();});
