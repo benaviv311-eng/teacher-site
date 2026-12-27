@@ -4,8 +4,8 @@ const E=window.MallGameDayEngine,B=window.MallGameDayBank,U=window.EnglishKahoot
 const params=new URLSearchParams(location.search),student=params.get('role')==='student',role=student?'student':'host';
 document.body.dataset.role=role;$('roleBadge').textContent=role==='host'?'TEACHER':'STUDENT';
 $('hostSetup').hidden=student;$('studentSetup').hidden=!student;$('teacherLobby').hidden=student;$('studentLobby').hidden=!student;
-$('setupTitle').textContent=student?'Join the game':'Create a live game';$('switchMode').href=student?'mall-game-day.html?v=3':'?role=student&v=3';$('switchMode').textContent=student?'Teacher screen ↗':'Student screen ↗';
-$('again').href=student?'?role=student&v=3':'mall-game-day.html?v=3';
+$('setupTitle').textContent=student?'Join the game':'Create a live game';$('switchMode').href=student?'mall-game-day.html?v=4':'?role=student&v=4';$('switchMode').textContent=student?'Teacher screen ↗':'Student screen ↗';
+$('again').href=student?'?role=student&v=4':'mall-game-day.html?v=4';
 const safe=(key,value)=>{try{if(value===undefined)return sessionStorage.getItem(key)||'';sessionStorage.setItem(key,value);}catch{}return '';};
 const pid=safe('mallDayPlayerId')||U.id();safe('mallDayPlayerId',pid);
 $('room').value=params.get('room')||safe('mallDayRoom');$('name').value=params.get('name')||safe('mallDayName');
@@ -16,7 +16,7 @@ function show(phase){document.body.dataset.phase=phase;for(const x of ['setup','
 function status(t,kind=''){$('status').textContent=t;$('status').className='feedback '+kind;}
 function conn(t){$('connection').textContent=t;}
 function ranks(el,list){el.innerHTML=(list||[]).slice(0,50).map((p,i)=>'<div class="rank '+(p.id===pid?'me':'')+'"><b>#'+(i+1)+'</b><span>'+esc(p.name)+'</span><b>'+p.score+'</b></div>').join('')||'<p class="muted">No players yet.</p>';}
-function joinLink(){const u=new URL('mall-game-day.html',location.href);u.searchParams.set('role','student');u.searchParams.set('room',code);u.searchParams.set('v','3');return u.href;}
+function joinLink(){const u=new URL('mall-game-day.html',location.href);u.searchParams.set('role','student');u.searchParams.set('room',code);u.searchParams.set('v','4');return u.href;}
 function reportConnectionError(){connected=false;if(student){show('setup');$('join').disabled=false;conn('Could not connect to the teacher. Check the code and try again.');}else{show('setup');$('create').disabled=false;conn('Connection failed. Please try creating the room again.');}}
 function connectRoom(){
  if(!window.supabase){conn('Game connection unavailable. Reload and try again.');return;}
@@ -71,7 +71,7 @@ function handleAction(p){
  syncTo(p.id,'',{feedback:{...result,requestId:p.requestId,type:p.type,a:p.a,b:p.b}});
  // Host view updates participation without resending a public state on each click.
  renderHostParticipation(publicState());
- if(game.allDone())setTimeout(()=>{if(game?.phase==='question'&&game.allDone()){game.reveal();broadcastState();}},400);
+ // The teacher's full countdown is authoritative: never reveal on early submissions.
 }
 function acceptGameMessage(p){if(!p||typeof p.host!=='string'||!p.state)return false;if(currentHost&&currentHost!==p.host)return false;return true;}
 function receiveState(p){
