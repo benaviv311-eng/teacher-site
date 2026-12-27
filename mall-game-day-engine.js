@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function remainingTime(state,field='endsAt',elapsed=0){const deadline=Number(state?.[field]);if(!deadline)return 0;const now=Number(state?.hostNow);return Math.max(0,deadline-(Number.isFinite(now)?now+Math.max(0,elapsed):Date.now()));}
 const names={translation:'Translation',match:'Match the Opposites',sentence:'Complete the Sentence',semantic:'Odd One Out'};
 function buildDeck(bank,opts={}){
  const mix=opts.shuffle||shuffle,sec=Math.max(8,Math.min(60,Number(opts.questionSeconds)||18));
@@ -52,8 +53,8 @@ class Game{
    else{question.options=q.options;if(reveal){question.correct=q.correct;question.explanation=q.explanation;}}}
   const dist=q&&q.kind!=='match'&&reveal?q.options.map((_,i)=>[...this.responses.values()].filter(r=>r.choice===i).length):null;
   const roundSummary=reveal&&!this.advanceAt?{kind:q.kind,questions:this.roundReview.length,review:this.roundReview}:null;
-  return {phase:this.phase,index:this.index,total:this.deck.length,endsAt:this.endsAt,advanceAt:this.advanceAt,roundSummary,question,leaderboard:this.leaderboard(),count:this.players.size,submitted:q?.kind==='match'?[...this.responses.values()].filter(r=>r.completedAt!==null).length:this.responses.size,selected:own?.choice??null,matched:[...(own?.matched||[])],myPoints:this.points.get(id)||0,score:this.players.get(id)?.score||0,distribution:dist,joined:this.players.has(id),round:q?names[q.kind]:''};
+  return {phase:this.phase,index:this.index,total:this.deck.length,endsAt:this.endsAt,hostNow:this.clock(),advanceAt:this.advanceAt,roundSummary,question,leaderboard:this.leaderboard(),count:this.players.size,submitted:q?.kind==='match'?[...this.responses.values()].filter(r=>r.completedAt!==null).length:this.responses.size,selected:own?.choice??null,matched:[...(own?.matched||[])],myPoints:this.points.get(id)||0,score:this.players.get(id)?.score||0,distribution:dist,joined:this.players.has(id),round:q?names[q.kind]:''};
  }
 }
-const api={shuffle,buildDeck,Game,names};if(typeof module==='object'&&module.exports)module.exports=api;else root.MallGameDayEngine=api;
+const api={shuffle,buildDeck,Game,names,remainingTime};if(typeof module==='object'&&module.exports)module.exports=api;else root.MallGameDayEngine=api;
 })(typeof window==='undefined'?globalThis:window);

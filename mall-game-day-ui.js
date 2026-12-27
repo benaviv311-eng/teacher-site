@@ -4,8 +4,8 @@ const E=window.MallGameDayEngine,B=window.MallGameDayBank,U=window.EnglishKahoot
 const params=new URLSearchParams(location.search),student=params.get('role')==='student',role=student?'student':'host';
 document.body.dataset.role=role;$('roleBadge').textContent=role==='host'?'TEACHER':'STUDENT';
 $('hostSetup').hidden=student;$('studentSetup').hidden=!student;$('teacherLobby').hidden=student;$('studentLobby').hidden=!student;
-$('setupTitle').textContent=student?'Join the game':'Create a live game';$('switchMode').href=student?'mall-game-day.html':'?role=student';$('switchMode').textContent=student?'Teacher screen ↗':'Student screen ↗';
-$('again').href=student?'?role=student':'mall-game-day.html';
+$('setupTitle').textContent=student?'Join the game':'Create a live game';$('switchMode').href=student?'mall-game-day.html?v=3':'?role=student&v=3';$('switchMode').textContent=student?'Teacher screen ↗':'Student screen ↗';
+$('again').href=student?'?role=student&v=3':'mall-game-day.html?v=3';
 const safe=(key,value)=>{try{if(value===undefined)return sessionStorage.getItem(key)||'';sessionStorage.setItem(key,value);}catch{}return '';};
 const pid=safe('mallDayPlayerId')||U.id();safe('mallDayPlayerId',pid);
 $('room').value=params.get('room')||safe('mallDayRoom');$('name').value=params.get('name')||safe('mallDayName');
@@ -16,7 +16,7 @@ function show(phase){document.body.dataset.phase=phase;for(const x of ['setup','
 function status(t,kind=''){$('status').textContent=t;$('status').className='feedback '+kind;}
 function conn(t){$('connection').textContent=t;}
 function ranks(el,list){el.innerHTML=(list||[]).slice(0,50).map((p,i)=>'<div class="rank '+(p.id===pid?'me':'')+'"><b>#'+(i+1)+'</b><span>'+esc(p.name)+'</span><b>'+p.score+'</b></div>').join('')||'<p class="muted">No players yet.</p>';}
-function joinLink(){const u=new URL('mall-game-day.html',location.href);u.searchParams.set('role','student');u.searchParams.set('room',code);return u.href;}
+function joinLink(){const u=new URL('mall-game-day.html',location.href);u.searchParams.set('role','student');u.searchParams.set('room',code);u.searchParams.set('v','3');return u.href;}
 function reportConnectionError(){connected=false;if(student){show('setup');$('join').disabled=false;conn('Could not connect to the teacher. Check the code and try again.');}else{show('setup');$('create').disabled=false;conn('Connection failed. Please try creating the room again.');}}
 function connectRoom(){
  if(!window.supabase){conn('Game connection unavailable. Reload and try again.');return;}
@@ -113,8 +113,9 @@ function renderReview(n){
  el.innerHTML='<h3>'+esc(info.title)+'</h3><p dir="rtl">'+esc(info.text)+'</p><details'+(!student?' open':'')+'><summary>Review answers · '+r.questions+' question'+(r.questions===1?'':'s')+'</summary><ol>'+rows+'</ol></details><p class="muted">'+(student?'Waiting for the teacher to continue.':'Explain the results, then start the next game.')+'</p>';
 }
 function renderHostParticipation(n){$('participation').textContent=n.question?.kind==='match'?n.submitted+' / '+n.count+' completed all pairs':n.submitted+' / '+n.count+' answered';}
+function remaining(n,field='endsAt'){return student?E.remainingTime(n,field,performance.now()-(n.receivedAt??performance.now())):Math.max(0,Number(n[field])-Date.now());}
 function render(n,changed=true){
- if(!n)return;s=n;
+ if(!n)return;if(student)n.receivedAt=performance.now();s=n;
  show(n.phase);
  if(n.phase==='lobby'){
   if(student){$('hello').textContent='Hi, '+nick+'! Room '+code;}
@@ -146,27 +147,27 @@ function renderBoard(n){
   if(reveal){el.classList.remove('match-board');const words=new Map(q.cards.map(c=>[c.id,c.word]));for(const p of q.pairs||[]){const div=document.createElement('div');div.className='word-card';div.textContent=words.get(p[0])+' ↔ '+words.get(p[1]);el.append(div);}return;}
   const matched=new Set(n.matched||[]);for(const c of q.cards){
    if(student&&matched.has(c.id))continue;
-   const b=document.createElement(student?'button':'div');b.className='word-card'+(selection===c.id?' active':'')+(wrong.has(c.id)?' error':'');b.textContent=c.word;b.dataset.card=c.id;if(student){b.type='button';b.disabled=pending||Date.now()>n.endsAt;b.onclick=()=>selectCard(c.id);}el.append(b);
+   const b=document.createElement(student?'button':'div');b.className='word-card'+(selection===c.id?' active':'')+(wrong.has(c.id)?' error':'');b.textContent=c.word;b.dataset.card=c.id;if(student){b.type='button';b.disabled=pending||remaining(n)<=0;b.onclick=()=>selectCard(c.id);}el.append(b);
   }return;
  }
  q.options.forEach((word,i)=>{
   const b=document.createElement(student&&!reveal?'button':'div');b.className='choice c'+i+(reveal&&word===q.correct?' correct':reveal?' wrong':'')+(student&&n.selected===i?' selected':'');
   const mark=document.createElement('span');mark.className='shape';mark.setAttribute('aria-hidden','true');mark.textContent=['▲','◆','●','■'][i];const t=document.createElement('span');t.textContent=word;t.dir='auto';b.append(mark,t);
-  if(student&&!reveal){b.type='button';b.disabled=pending||n.selected!==null||Date.now()>n.endsAt;b.onclick=()=>submit('answer',{choice:i});}
+  if(student&&!reveal){b.type='button';b.disabled=pending||n.selected!==null||remaining(n)<=0;b.onclick=()=>submit('answer',{choice:i});}
   if(!student&&reveal&&Array.isArray(n.distribution)){const c=document.createElement('small');c.textContent=' · '+n.distribution[i];b.append(c);}el.append(b);
  });
 }
 function submit(type,fields){
- if(!student||pending||!s||s.phase!=='question'||Date.now()>s.endsAt)return;
+ if(!student||pending||!s||s.phase!=='question'||remaining(s)<=0)return;
  pending=true;pendingId=pid+'-'+(++requestSeq);renderBoard(s);const idx=s.index;
  send('action',{id:pid,index:idx,type,requestId:pendingId,...fields}).then(res=>{if(res!=='ok'&&pending&&s?.index===idx)send('state_request',{id:pid});});
  clearTimeout(timeoutId);timeoutId=setTimeout(()=>{if(s?.index===idx&&pending){pending=false;pendingId=null;selection=null;send('state_request',{id:pid});renderBoard(s);status('Connection slow — try again or wait for the teacher.');}},4000);
 }
-function selectCard(id){if(pending||wrong.size||!s||Date.now()>s.endsAt)return;if(selection===id){selection=null;renderBoard(s);return;}if(!selection){selection=id;renderBoard(s);return;}submit('match',{a:selection,b:id});}
+function selectCard(id){if(pending||wrong.size||!s||remaining(s)<=0)return;if(selection===id){selection=null;renderBoard(s);return;}if(!selection){selection=id;renderBoard(s);return;}submit('match',{a:selection,b:id});}
 function drawTimer(){
  if(!s||!s.question)return;
- if(s.phase==='reveal'){$('autoNext').hidden=!s.advanceAt;if(s.advanceAt)$('autoNext').textContent='Next question in '+Math.max(0,Math.ceil((s.advanceAt-Date.now())/1000))+'s';if(!student&&game?.tick())broadcastState();return;}
- if(s.phase!=='question')return;const ms=Math.max(0,s.endsAt-Date.now());$('timer').textContent=Math.ceil(ms/1000);$('timeBar').style.width=(100*ms/(s.question.seconds*1000))+'%';
+ if(s.phase==='reveal'){$('autoNext').hidden=!s.advanceAt;if(s.advanceAt)$('autoNext').textContent='Next question in '+Math.ceil(remaining(s,'advanceAt')/1000)+'s';if(!student&&game?.tick())broadcastState();return;}
+ if(s.phase!=='question')return;const ms=remaining(s);$('timer').textContent=Math.ceil(ms/1000);$('timeBar').style.width=(100*ms/(s.question.seconds*1000))+'%';
  if(ms<=0){if(!student&&game?.tick()){broadcastState();}else if(student){for(const x of $('board').querySelectorAll('button'))x.disabled=true;if(!pending&&s.selected===null&&s.matched.length!==30)status('Time is up!');}}
 }
 setInterval(drawTimer,150);
