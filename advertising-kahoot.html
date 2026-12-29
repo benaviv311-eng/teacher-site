@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אוכל ופרסום | קהוט מדעי התזונה</title>
+<link rel="stylesheet" href="mall-game-day.css?v=2">
+<style>html{direction:rtl}.top .link,.score{margin-inline-start:auto;margin-left:0}.hero{background:linear-gradient(125deg,#10453a,#147c6a 80%,#35a478)}.choice{line-height:1.35}.choice.correct{background:#157543;outline-color:#35cf65}.choice.wrong{opacity:.55}.room-code{direction:ltr;text-align:right}.eyebrow{letter-spacing:.03em}body[data-role=student] .choice{min-height:65px}body[data-role=student] #prompt{font-size:clamp(22px,4.5vw,32px)}@media(max-width:480px){.board:not(.match-board){grid-template-columns:1fr}.choice{font-size:17px;min-height:62px}.game-panel{padding:12px}.timer-row{margin-bottom:12px}#prompt{margin-bottom:12px}}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="nutrition-science.html" aria-label="חזרה למדעי התזונה">← בית אור · מדעי התזונה</a><span class="badge" id="roleBadge">מורה</span><button class="secondary screen" id="fullscreen" title="מסך מלא">⛶ מסך מלא</button><a class="link" id="switchMode" href="?role=student">מסך תלמיד ↗</a></header>
+<main>
+<section class="hero" id="hero"><div class="eyebrow">מדעי התזונה · משחק חזרה</div><h1>אוכל ופרסום <span>🏆</span></h1><p>מה מנסים למכור לנו? משחק חזרה על כל הנושאים.</p><div class="chips"><span>50 שאלות</span><span>5 סבבים</span><span>4 תשובות</span><span>ניקוד חי</span></div></section>
+<section id="setup" class="panel">
+<h2 id="setupTitle">פתיחת משחק חי</h2>
+<div id="hostSetup"><label for="questionLimit">מספר שאלות</label><select id="questionLimit"><option value="20">20 שאלות · קצר</option><option value="30">30 שאלות · בינוני</option><option value="50" selected>50 שאלות · מלא</option></select><label for="questionSeconds">זמן לשאלה</label><select id="questionSeconds"><option value="15">15 שניות</option><option value="20">20 שניות</option><option value="25" selected>25 שניות</option><option value="30">30 שניות</option><option value="45">45 שניות</option></select><p class="muted">הטיימר נשאר פתוח לכל התלמידים עד סוף הזמן. אחרי כל שאלה תשובה והסבר; בסוף כל סבב עוצרים לסיכום.</p><button class="primary" id="create">פתח חדר</button></div>
+<div id="studentSetup" hidden><label for="room">קוד חדר</label><input id="room" maxlength="6" inputmode="numeric" dir="ltr" placeholder="123456" autocomplete="off"><label for="name">שם פרטי או כינוי</label><input id="name" maxlength="24" placeholder="שם" autocomplete="off"><button class="primary" id="join">הצטרף למשחק</button></div>
+<p id="connection" role="status" class="muted"></p></section>
+<section id="lobby" class="panel" hidden>
+<div id="teacherLobby" class="lobby-grid"><div><p class="eyebrow">קוד חדר</p><strong id="code" class="room-code" dir="ltr">------</strong><p class="muted">התלמידים סורקים או מזינים את הקוד.</p><a id="joinLink" class="link" href="?role=student" target="_blank" rel="noopener">פתח קישור לתלמיד</a> <button id="copy" class="secondary">העתק קישור</button><div id="qr" aria-label="קוד QR לתלמידים"></div></div><div><h2>תלמידים <span id="count" class="badge">0</span></h2><div id="players" class="ranks"></div><button id="start" class="primary" disabled>התחל משחק</button></div></div>
+<div id="studentLobby" hidden><div class="waiting-icon">🎮</div><h2>ממתינים למורה</h2><p id="hello"></p><p class="muted">התחברת! יש להשאיר את המסך פתוח.</p></div></section>
+<section id="game" hidden>
+<div class="roundbar"><span id="round" class="round">סבב</span><span id="counter"></span><span id="ownScore" class="score"></span></div>
+<div class="layout"><div class="panel game-panel">
+<div class="timer-row" id="timerRow"><span class="eyebrow">זמן נותר</span><strong id="timer" aria-live="off">25</strong><div class="track"><div id="timeBar"></div></div></div>
+<h2 id="prompt"></h2><div id="board" class="board" aria-label="אפשרויות תשובה"></div>
+<div id="status" class="feedback" role="status" aria-live="polite"></div>
+<div id="autoNext" class="feedback" hidden></div><section id="roundReview" class="round-review" hidden></section>
+<div id="controls" class="controls" hidden><button class="primary" id="reveal">חשוף תשובה</button><button class="primary" id="next" hidden>הבא</button><button class="secondary" id="end">סיים משחק</button></div>
+</div><aside class="panel standings"><h2>לוח מובילים 🏅</h2><div id="leaderboard" class="ranks"></div><p id="participation" class="muted"></p></aside></div>
+</section>
+<section id="final" class="panel" hidden><div class="eyebrow">המשחק הסתיים</div><h2>תוצאות סופיות 🏆</h2><div id="podium"></div><div id="finalRanks" class="ranks"></div><p id="finalScore"></p><a class="primary" id="again" href="advertising-kahoot.html">משחק חדש</a></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="english-kahoot-live-common.js"></script>
+<script src="advertising-kahoot-bank.js?v=1"></script>
+<script src="mall-game-day-engine.js?v=4"></script>
+<script src="advertising-kahoot-ui.js?v=1"></script>
+</body>
+</html>
