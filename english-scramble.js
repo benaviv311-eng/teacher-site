@@ -1,6 +1,6 @@
 import {
   chooseWords, evaluateAnswer, pointsForCorrect, shuffleLetters, teamForTurn,
-} from './english-scramble-core.mjs';
+} from './english-scramble-core.mjs?v=20261230-scramble';
 
 const LEVELS = {
   easy: { title: 'Easy', range: '3–4 letters', icon: '🌱' },
@@ -21,6 +21,19 @@ export function mountScramble(doc, clock = globalThis, random = Math.random) {
   const settings = { mode: 'solo', level: 'easy', teamCount: 2 };
   let state = null;
   let timerId = null;
+  const lastRounds = {};
+  // Remember the last round, even after reloading, where browser storage is permitted.
+  function previousRound(level) {
+    if (lastRounds[level]) return lastRounds[level];
+    try {
+      const saved = JSON.parse(doc.defaultView?.localStorage?.getItem('scramble-last-' + level) || '[]');
+      return Array.isArray(saved) ? saved.filter(word => typeof word === 'string') : [];
+    } catch { return []; }
+  }
+  function rememberRound(level, words) {
+    lastRounds[level] = words.map(item => item.word);
+    try { doc.defaultView?.localStorage?.setItem('scramble-last-' + level, JSON.stringify(lastRounds[level])); } catch {}
+  }
 
   function clearTimer() {
     if (timerId !== null) clock.clearInterval(timerId);
@@ -31,7 +44,7 @@ export function mountScramble(doc, clock = globalThis, random = Math.random) {
   function currentTeam() { return state.mode === 'teams' ? teamForTurn(state.turn, state.teamCount) : 0; }
   function answerText() {
     const byId = new Map(state.tiles.map(tile => [tile.id, tile.letter]));
-    return state.selectedIds.map(id => byId.get(id)).join('');
+    return state.slots.map(id => byId.get(id) || '');
   }
 
   function startGame({ mode = settings.mode, level = settings.level, teamCount = settings.teamCount } = {}) {
@@ -42,12 +55,16 @@ export function mountScramble(doc, clock = globalThis, random = Math.random) {
     settings.mode = mode;
     settings.level = level;
     settings.teamCount = Number(teamCount);
-    const words = chooseWords(level, mode === 'teams' ? 12 : 10, random);
+    const words = chooseWords(level, mode === 'teams' ? 12 : 10, random, previousRound(level));
+    rememberRound(level, words);
     state = {
       mode, level, teamCount: Number(teamCount), words, turn: 0,
-      tiles: shuffleLetters(words[0].word, random), selectedIds: [],
+      tiles: shuffleLetters(words[0].word, random),
+      slots: Array(words[0].word.length).fill(null),
+      lockedSlots: new Set(),
+      get selectedIds() { return this.slots.filter(id => id !== null); },
       scores: Array.from({ length: mode === 'teams' ? Number(teamCount) : 1 }, () => 0),
-      phase: 'playing', hintUsed: false, translationShown: false, letterGiven: false, paused: false, secondsLeft: mode === 'teams' ? 45 : null,
+      phase: 'playing', hintUsed: false, translationShown: false, paused: false, secondsLeft: mode === 'teams' ? 45 : null,
       result: null, awarded: 0, message: '',
     };
     if (mode === 'teams') {
@@ -73,7 +90,9 @@ export function mountScramble(doc, clock = globalThis, random = Math.random) {
     if (!canEdit()) return;
     const numericId = Number(id);
     if (state.tiles.some(tile => tile.id === numericId) && !state.selectedIds.includes(numericId)) {
-      state.selectedIds.push(numericId);
+      const emptyIndex = state.slots.indexOf(null);
+      if (emptyIndex < 0) return;
+      state.slots[emptyIndex] = numericId;
       state.message = '';
       render();
     }
@@ -81,14 +100,19 @@ export function mountScramble(doc, clock = globalThis, random = Math.random) {
 
   function undoTile() {
     if (!canEdit()) return;
-    state.selectedIds.pop();
+    for (let i = state.slots.length - 1; i >= 0; i--) {
+      if (!state.lockedSlots.has(i) && state.slots[i] !== null) {
+        state.slots[i] = null;
+        break;
+      }
+    }
     state.message = '';
     render();
   }
 
   function clearTiles() {
     if (!canEdit()) return;
-    state.selectedIds = [];
+    state.slots = state.slots.map((id, index) => state.lockedSlots.has(index) ? id : null);
     state.message = '';
     render();
   }
@@ -102,14 +126,28 @@ export function mountScramble(doc, clock = globalThis, random = Math.random) {
   }
 
   function giveLetter() {
-    if (!canEdit() || state.letterGiven || state.selectedIds.length >= currentWord().word.length) return;
-    const nextLetter = currentWord().word[state.selectedIds.length];
-    const tile = state.tiles.find(item => item.letter === nextLetter && !state.selectedIds.includes(item.id));
-    if (!tile) return;
-    state.selectedIds.push(tile.id);
-    state.letterGiven = true;
+    if (!canEdit()) return;
+    const word = currentWord().word;
+    const candidates = [...word].map((_, i) => i).filter(i => !state.lockedSlots.has(i));
+    if (!candidates.length) return;
+    const index = candidates[Math.min(candidates.length - 1, Math.max(0, Math.floor(random() * candidates.length)))];
+    const positionId = state.slots[index];
+    const letter = word[index];
+    const lockedIds = new Set([...state.lockedSlots].map(i => state.slots[i]));
+    const tile = state.tiles.find(t => t.id === positionId && t.letter === letter)
+      || state.tiles.find(t => t.letter === letter && !state.selectedIds.includes(t.id))
+      || state.tiles.find(t => t.letter === letter && !lockedIds.has(t.id));
+    if (!tile) return; // A valid bank word always has an available matching tile.
+    const priorIndex = state.slots.indexOf(tile.id);
+    if (priorIndex !== -1 && priorIndex !== index) state.slots[priorIndex] = null;
+    state.slots[index] = tile.id;
+    state.lockedSlots.add(index);
     state.hintUsed = true;
-    state.message = 'גילינו אות אחת! המשיכו להרכיב את המילה.';
+    if (state.lockedSlots.size === word.length) {
+      reveal('revealed', 'כל האותיות נחשפו · 0 נקודות');
+      return;
+    }
+    state.message = 'אות נכונה נחשפה! אפשר לקבל עוד אות או להשלים את המילה.';
     render();
   }
 
@@ -153,10 +191,10 @@ export function mountScramble(doc, clock = globalThis, random = Math.random) {
     if (state.turn === state.words.length - 1) return finishGame();
     state.turn += 1;
     state.tiles = shuffleLetters(currentWord().word, random);
-    state.selectedIds = [];
+    state.slots = Array(currentWord().word.length).fill(null);
+    state.lockedSlots = new Set();
     state.hintUsed = false;
     state.translationShown = false;
-    state.letterGiven = false;
     state.paused = false;
     state.secondsLeft = state.mode === 'teams' ? 45 : null;
     state.phase = 'playing';
@@ -200,7 +238,7 @@ export function mountScramble(doc, clock = globalThis, random = Math.random) {
 
   function answerHTML() {
     const answer = answerText();
-    return `<div class="answer-slots" dir="ltr" aria-label="Your answer">${Array.from({ length: currentWord().word.length }, (_, index) => `<span class="answer-slot ${answer[index] ? 'has-letter' : ''}">${answer[index] || '·'}</span>`).join('')}</div>`;
+    return `<div class="answer-slots" dir="ltr" aria-label="Your answer">${Array.from({ length: currentWord().word.length }, (_, index) => `<span class="answer-slot ${answer[index] ? 'has-letter' : ''} ${state.lockedSlots.has(index) ? 'is-given' : ''}">${answer[index] || '·'}</span>`).join('')}</div>`;
   }
 
   function playHTML() {
@@ -214,8 +252,8 @@ export function mountScramble(doc, clock = globalThis, random = Math.random) {
       ${isTeams ? `<div class="timer-row"><span class="timer-pill ${state.secondsLeft <= 10 ? 'is-urgent' : ''}" aria-label="Time remaining">⏱ <b data-timer>${timer}</b></span><button type="button" class="pause-button" data-action="pause" ${state.phase !== 'playing' ? 'disabled' : ''}>${state.paused ? '▶ Resume' : 'Ⅱ Pause'}</button></div>` : ''}
       <div class="puzzle-card"><div class="puzzle-top"><span class="puzzle-label">UNSCRAMBLE THE LETTERS</span><span class="word-length">${currentWord().word.length} letters</span></div><div class="free-clue"><span>CLUE</span>${escapeHTML(currentWord().clue)}</div>${tilesHTML()}<div class="puzzle-divider"><span>YOUR ANSWER</span></div>${answerHTML()}
       ${state.translationShown ? `<div class="hint-box" role="note">💡 פירוש בעברית: <span>${escapeHTML(currentWord().he)}</span></div>` : ''}
-      <div class="feedback ${state.result === 'correct' ? 'is-correct' : state.result ? 'is-revealed' : ''}" role="status" aria-live="polite">${escapeHTML(state.message || (state.paused ? 'הזמן נעצר. לחצו Resume כדי להמשיך.' : 'Tap the letters in the right order.'))}</div>
-      ${state.phase === 'revealed' ? `<div class="reveal-box"><span>The word is</span><strong dir="ltr">${currentWord().word}</strong><small>${escapeHTML(currentWord().he)}</small></div><button type="button" class="start-button" data-action="next">${progress === total ? 'See Results' : 'Next Word'} <span>←</span></button>` : `<div class="action-grid"><button type="button" class="main-action" data-action="check" ${state.paused ? 'disabled' : ''}>✓ Check Answer</button><button type="button" class="soft-action" data-action="undo" ${state.paused ? 'disabled' : ''}>↶ Undo</button><button type="button" class="soft-action" data-action="clear" ${state.paused ? 'disabled' : ''}>✕ Clear</button><button type="button" class="soft-action" data-action="hint" ${state.paused || state.translationShown ? 'disabled' : ''}>💡 Hint</button><button type="button" class="soft-action" data-action="letter" ${state.paused || state.letterGiven || state.selectedIds.length === currentWord().word.length ? 'disabled' : ''}>🔤 תן אות</button><button type="button" class="soft-action skip-action" data-action="reveal" style="grid-column:span 4" ${state.paused ? 'disabled' : ''}>👁️ גלה תשובה</button></div>`}</div>
+      <div class="feedback ${state.result === 'correct' ? 'is-correct' : state.result ? 'is-revealed' : ''}" role="status" aria-live="polite">${escapeHTML(state.message || (state.paused ? 'הזמן נעצר. לחצו Resume כדי להמשיך.' : 'Tap the letters in the right order. Revealed letters stay in place.'))}</div>
+      ${state.phase === 'revealed' ? `<div class="reveal-box"><span>The word is</span><strong dir="ltr">${currentWord().word}</strong><small>${escapeHTML(currentWord().he)}</small></div><button type="button" class="start-button" data-action="next">${progress === total ? 'See Results' : 'Next Word'} <span>←</span></button>` : `<div class="action-grid"><button type="button" class="main-action" data-action="check" ${state.paused ? 'disabled' : ''}>✓ Check Answer</button><button type="button" class="soft-action" data-action="undo" ${state.paused ? 'disabled' : ''}>↶ Undo</button><button type="button" class="soft-action" data-action="clear" ${state.paused ? 'disabled' : ''}>✕ Clear</button><button type="button" class="soft-action" data-action="hint" ${state.paused || state.translationShown ? 'disabled' : ''}>💡 Hint</button><button type="button" class="soft-action" data-action="letter" ${state.paused || state.lockedSlots.size === currentWord().word.length ? 'disabled' : ''}>🔤 תן אות (${state.lockedSlots.size}/${currentWord().word.length})</button><button type="button" class="soft-action skip-action" data-action="reveal" style="grid-column:span 4" ${state.paused ? 'disabled' : ''}>👁️ גלה תשובה</button></div>`}</div>
       <p class="keyboard-tip">⌨️ אפשר גם להקליד אותיות, למחוק ב־Backspace ולאשר ב־Enter.</p></section>`;
   }
 

@@ -12,7 +12,7 @@ import {
 test('word banks contain enough distinct single English words in their difficulty ranges', () => {
   for (const [level, min, max] of [['easy', 3, 4], ['medium', 5, 7], ['hard', 8, 11]]) {
     const bank = WORD_BANK[level];
-    assert.ok(bank.length >= 12, `${level} needs twelve team words`);
+    assert.ok(bank.length >= 60, `${level} needs sixty words`);
     assert.equal(new Set(bank.map(entry => entry.word)).size, bank.length);
     for (const entry of bank) {
       assert.match(entry.word, /^[A-Z]+$/);
