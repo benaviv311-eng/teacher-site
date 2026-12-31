@@ -1,0 +1,7 @@
+# Scattergories implementation plan
+Goal: teacher-drawn letters, synchronized student inputs and fair scores in the existing English games site.
+Architecture: isolated static page and deterministic game engine, dedicated existing Supabase broadcast namespace. No database changes; pseudonyms only. 
+- Bank: 12 letters x 7 categories, >=3 curated English–Hebrew entries each, explicit aliases without blind plural stripping.
+- Engine: 6 rounds by default, 90s per round, teacher starts a 3s countdown then full timer. Track revisioned drafts, final submissions, no early closure; reject late/stale/unknown-player actions. Unknown words enter review; teacher accepts once per category and normalized word with Hebrew translation, then score 10/5/0; duplicate counting and scoring only when review is complete. No repeat letters. Preserve state on refresh.
+- UI: teacher QR/copy, students join and type, full timer and saved drafts, teacher review, per-player explanations, leaderboard and podium. Link from English library. Student input and actions keyboard/mobile accessible.
+- Tests first: bank coverage, letter uniqueness, time before/after deadline, early submit, incompatible input, case/plural aliases, review grouping, idempotence, scores across rounds, recovery, stale requests. UI smoke test two students across join/draw/draft/submission/timer/review/final, refresh and touch-size layout. Run existing suite and compare to baseline before publishing.
